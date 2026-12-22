@@ -1,0 +1,47 @@
+  <%# =========================== MODAL: INVENTORY =========================== %>
+  <%# Styles won on spins or from codes wait here until used (37-inventory-market.js,
+       server/routes/inventory.js). %>
+  <div class="modal-overlay" id="inventory-overlay">
+    <div class="modal inv-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Inventory</h3>
+        <button class="modal-close" id="inventory-close">✕</button>
+      </div>
+      <div class="opt-section">
+        <div class="inv-balances">
+          <span class="inv-balance"><img class="coin-icon" src="/images/coins/praise-coin.webp" alt="" aria-hidden="true">Praise <b id="inventory-praise">0</b></span>
+          <span class="inv-balance"><img class="coin-icon" src="/images/coins/spin-coin.webp" alt="" aria-hidden="true">Spins <b id="inventory-spins">0</b></span>
+          <button type="button" class="inv-link-btn" id="inventory-open-market">Marketplace →</button>
+        </div>
+        <p class="db-hint inv-hint">Styles from spins, codes and gifts land here. <b>Use</b> adds one to your account (Options → Appearance); a style you already have can be gifted, traded on the Marketplace or salvaged for Praise.</p>
+        <p class="db-hint inv-msg inv-msg-error" id="inventory-error" hidden></p>
+        <p class="db-hint inv-msg inv-msg-ok" id="inventory-success" hidden></p>
+        <div id="inventory-gifts" class="inv-gifts" hidden></div>
+        <div id="inventory-gift-form" class="inv-gift-form" hidden>
+          <div class="inv-gift-form-head"><span>Send a gift</span><span id="gift-style-name"></span></div>
+          <div class="inv-gift-form-grid">
+            <label class="inv-gift-field">
+              <span class="admin-field-label">To</span>
+              <input type="text" id="gift-to-search" class="login-input" placeholder="Search a player…" autocomplete="off" maxlength="40">
+              <span class="inv-gift-picked" id="gift-to-picked" hidden><b id="gift-to-picked-name"></b><button type="button" class="inv-link-btn" id="gift-to-change">Change</button></span>
+              <span class="gift-results" id="gift-to-results"></span>
+            </label>
+            <label class="inv-gift-field inv-gift-qty">
+              <span class="admin-field-label">Qty (max <span id="gift-qty-max">1</span>)</span>
+              <input type="number" id="gift-qty" class="login-input" min="1" max="1" step="1" value="1">
+            </label>
+            <label class="inv-gift-field inv-gift-note-field">
+              <span class="admin-field-label">Note (optional)</span>
+              <input type="text" id="gift-note" class="login-input" maxlength="140" placeholder="Enjoy!">
+            </label>
+          </div>
+          <div class="inv-actions">
+            <button type="button" class="inv-btn inv-btn-primary" id="gift-send" disabled>Send gift</button>
+            <button type="button" class="inv-btn inv-btn-ghost" id="gift-cancel">Cancel</button>
+          </div>
+          <p class="db-hint">The player accepts or declines it. Until then the styles stay here (marked “in a gift”) and you can cancel the gift.</p>
+        </div>
+        <div id="inventory-list" class="inv-list"></div>
+      </div>
+    </div>
+  </div>

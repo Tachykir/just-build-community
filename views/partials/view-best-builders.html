@@ -1,0 +1,61 @@
+  <%# =========================== VIEW: LEADERBOARD =========================== %>
+  <section class="tab-view" id="view-best-builders">
+
+    <%# Builders / Groups (sharing groups by upvotes). The Raids list
+         stays out of sight, as it was. %>
+    <div class="leaderboard-range-tabs leaderboard-mode-tabs" id="leaderboard-mode-tabs">
+      <button type="button" class="leaderboard-range-tab leaderboard-mode-tab active" data-mode="builders">Builders</button>
+      <button type="button" class="leaderboard-range-tab leaderboard-mode-tab" data-mode="raids" style="display:none">Raids</button>
+      <button type="button" class="leaderboard-range-tab leaderboard-mode-tab" data-mode="groups">Groups</button>
+    </div>
+
+    <div class="leaderboard-range-tabs" id="leaderboard-range-tabs">
+      <button type="button" class="leaderboard-range-tab active" data-range="allTime">All Time</button>
+      <button type="button" class="leaderboard-range-tab" data-range="thisWeek">This Week</button>
+    </div>
+    <p class="leaderboard-week-hint" id="leaderboard-week-hint" style="display:none;"></p>
+
+    <%# Filters whichever list is showing: builder names in Builders
+         mode, raid names and their owner in Raids mode. Client-side over
+         the already-fetched rows (see 13-best-builders.js) - both lists
+         are small and already in memory, so there is nothing to ask the
+         server for. %>
+    <div class="leaderboard-search-row">
+      <input type="search" class="items-search leaderboard-search" id="leaderboard-search"
+             placeholder="Search builders…" autocomplete="off">
+    </div>
+
+    <div class="leaderboard-list" id="leaderboard-list">
+      <div class="local-builds-empty" id="leaderboard-empty">
+        <span class="local-builds-empty-icon" aria-hidden="true">☐</span>
+        <p class="local-builds-empty-title">No upvotes yet</p>
+        <p class="local-builds-empty-sub">Once Community Builds start getting upvoted, top builders will show up here.</p>
+      </div>
+      <div class="local-builds-empty" id="leaderboard-loading" style="display:none;">
+        <p class="local-builds-empty-title">Loading leaderboard…</p>
+      </div>
+      <div class="local-builds-empty" id="leaderboard-no-match" style="display:none;">
+        <span class="local-builds-empty-icon" aria-hidden="true">☐</span>
+        <p class="local-builds-empty-title">Nothing matches that search</p>
+        <p class="local-builds-empty-sub">Try a shorter name, or clear the search box.</p>
+      </div>
+      <div class="local-builds-empty" id="leaderboard-error" style="display:none;">
+        <p class="local-builds-empty-title">Couldn't load the leaderboard</p>
+        <p class="local-builds-empty-sub" id="leaderboard-error-detail"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <%# Template for a single leaderboard row, cloned by 13-best-builders.js. %>
+  <template id="leaderboard-row-template">
+    <div class="leaderboard-row themed-panel">
+      <span class="leaderboard-row-bg" aria-hidden="true"></span>
+      <span class="leaderboard-rank"></span>
+      <span class="leaderboard-builder-name"></span>
+      <span class="leaderboard-upvotes">
+        <span class="leaderboard-upvotes-icon" aria-hidden="true">▲</span>
+        <span class="leaderboard-upvotes-count"></span>
+      </span>
+    </div>
+  </template>

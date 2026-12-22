@@ -1,0 +1,61 @@
+  <%# =========================== MODAL: SAVE / EDIT BUILD =========================== %>
+  <div class="modal-overlay" id="save-build-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="save-build-title">Save Build</h3>
+        <button class="modal-close" id="save-build-close">✕</button>
+      </div>
+
+      <form id="save-build-form">
+        <div class="opt-section">
+          <p class="opt-section-title">Name</p>
+          <input type="text" class="login-input modal-field-input" id="save-build-name-input" placeholder="Untitled Build" maxlength="60" autocomplete="off">
+        </div>
+
+        <div class="opt-section">
+          <p class="opt-section-title">Description</p>
+          <textarea class="notes-textarea modal-field-textarea" id="save-build-description-input" placeholder="Optional description…" maxlength="200"></textarea>
+          <p class="db-hint modal-field-counter" id="save-build-description-counter">0 / 200</p>
+        </div>
+
+        <%# PvP / Dungeon lineup only (46-equipment-lineup.js). %>
+        <div class="opt-section" id="save-build-as-section" hidden>
+          <p class="opt-section-title">Save as</p>
+          <div class="save-build-tag-tabs" role="radiogroup" aria-label="Save as">
+            <button type="button" class="save-build-as-btn active" data-save-as="lineup" role="radio" aria-checked="true">Lineup (<span class="save-as-kits">3</span> kits)</button>
+            <button type="button" class="save-build-as-btn" data-save-as="split" role="radio" aria-checked="false"><span class="save-as-kits">3</span> builds</button>
+            <button type="button" class="save-build-as-btn" data-save-as="kit" role="radio" aria-checked="false">This kit</button>
+          </div>
+          <p class="db-hint" id="save-build-as-hint"></p>
+        </div>
+
+        <div class="opt-section">
+          <p class="opt-section-title">Group</p>
+          <%# Type a new group or pick one (11-local-builds.js). %>
+          <div class="craft-combo save-build-folder-combo" id="save-build-folder-combo">
+            <input type="text" class="login-input modal-field-input" id="save-build-folder-input" maxlength="40" placeholder="Optional - pick a group or type a new one" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="save-build-folder-list">
+            <span class="combo-arrow" aria-hidden="true">▾</span>
+            <div class="combo-dropdown" id="save-build-folder-list" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="opt-section">
+          <p class="opt-section-title">Tag</p>
+          <div class="save-build-tag-tabs" role="radiogroup" aria-label="Build tag">
+            <button type="button" class="save-build-tag-btn active" data-tag="" role="radio" aria-checked="true">None</button>
+            <button type="button" class="save-build-tag-btn" data-tag="pvp" role="radio" aria-checked="false">PvP</button>
+            <button type="button" class="save-build-tag-btn" data-tag="pve" role="radio" aria-checked="false">PvE</button>
+            <button type="button" class="save-build-tag-btn" data-tag="dung" role="radio" aria-checked="false">DUNG</button>
+            <button type="button" class="save-build-tag-btn" data-tag="raid" role="radio" aria-checked="false" title="Raid Wars (Season 2)">RAID</button>
+            <button type="button" class="save-build-tag-btn" data-tag="map" role="radio" aria-checked="false" title="World Map bosses (Season 2)">MAP</button>
+            <button type="button" class="save-build-tag-btn" data-tag="hunt" role="radio" aria-checked="false" title="This week's Hunt - the build keeps its Hunt number">HUNT</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="login-btn modal-secondary-btn" id="save-build-cancel">Cancel</button>
+          <button type="submit" class="login-btn modal-primary-btn" id="save-build-submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>

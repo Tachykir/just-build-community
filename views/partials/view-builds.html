@@ -1,0 +1,126 @@
+  <%# =========================== VIEW: LOCAL BUILDS =========================== %>
+  <section class="tab-view" id="view-builds">
+
+    <div class="local-builds-header themed-panel">
+      <h2 class="panel-heading section-heading">Local Builds</h2>
+      <%# Where the builds are kept, Sync devices, Recently deleted (11-local-builds.js) %>
+      <div class="local-builds-sync" id="local-builds-sync"></div>
+    </div>
+
+    <%# My builds / Sharing groups (52-sharing-groups.js); shown when logged in. %>
+    <div class="local-builds-views" id="local-builds-views" role="tablist" hidden>
+      <button type="button" class="local-builds-view-btn active" data-lb-view="mine" role="tab" aria-selected="true">My builds</button>
+      <button type="button" class="local-builds-view-btn" data-lb-view="groups" role="tab" aria-selected="false">Sharing groups <span class="local-builds-view-count" id="sharing-groups-count"></span></button>
+    </div>
+
+    <div id="local-builds-mine">
+    <%# Search + grouping (11-local-builds.js). Hidden until there is a build. %>
+    <div class="community-builds-filters local-builds-filters" id="local-builds-filters" hidden>
+      <input
+        type="text"
+        class="items-search community-builds-search"
+        id="local-builds-search"
+        placeholder="Search name, group, tag, effect, mastery..."
+        data-placeholder-phone="Name, group, tag, effect…"
+        aria-label="Search your local builds by name, group, tag, effect or mastery">
+      <div class="community-builds-sort" role="group" aria-label="Group local builds by">
+        <button type="button" class="community-builds-sort-btn active" data-group-by="folder" aria-pressed="true">Group</button>
+        <button type="button" class="community-builds-sort-btn" data-group-by="tag" aria-pressed="false">Tag</button>
+        <button type="button" class="community-builds-sort-btn" data-group-by="mastery" aria-pressed="false">Mastery</button>
+        <button type="button" class="community-builds-sort-btn" data-group-by="none" aria-pressed="false">None</button>
+      </div>
+      <button type="button" class="community-builds-sort-btn local-builds-new-group-btn" id="local-builds-new-group">+ New group</button>
+    </div>
+
+    <%# New / rename group (11-local-builds.js). %>
+    <form class="local-builds-group-editor themed-panel" id="local-builds-group-editor" hidden>
+      <label class="local-builds-group-editor-label" for="local-builds-group-input" id="local-builds-group-editor-title">New group</label>
+      <input type="text" class="login-input" id="local-builds-group-input" maxlength="40" placeholder="e.g. Depth push, Arena, Week 13" autocomplete="off">
+      <button type="submit" class="local-build-action-btn" id="local-builds-group-save">Create</button>
+      <button type="button" class="local-build-action-btn" id="local-builds-group-cancel">Cancel</button>
+      <p class="local-builds-group-editor-hint" id="local-builds-group-hint"></p>
+    </form>
+
+    <div class="local-builds-list" id="local-builds-list">
+      <div class="local-builds-empty" id="local-builds-no-match" style="display:none;">
+        <p class="local-builds-empty-title">No builds match your search</p>
+        <p class="local-builds-empty-sub">Try a different name, group, tag, effect or mastery.</p>
+      </div>
+      <div class="local-builds-empty" id="local-builds-empty">
+        <span class="local-builds-empty-icon" aria-hidden="true">☐</span>
+        <p class="local-builds-empty-title">No saved builds yet</p>
+        <p class="local-builds-empty-sub">Builds you save will show up here - with their mastery, equipped gear, items, and notes.</p>
+      </div>
+    </div>
+
+    <div class="community-builds-load-more-row">
+      <button type="button" class="local-build-action-btn" id="local-builds-load-more" style="display:none;">
+        Load more
+        <span id="local-builds-load-more-count"></span>
+      </button>
+    </div>
+    </div>
+
+    <%# Sharing groups: Discord accounts that share Local Builds with each other. %>
+    <div class="sharing-groups" id="sharing-groups-view" hidden>
+      <p class="sharing-groups-intro">A sharing group is a set of Discord accounts you choose. Its members see the Local Builds shared with it, and share their own unless the owner keeps that to themselves. Shared builds stay private to the group.</p>
+      <form class="sharing-groups-new themed-panel" id="sharing-groups-new">
+        <label class="local-builds-group-editor-label" for="sharing-groups-name">New sharing group</label>
+        <input type="text" class="login-input" id="sharing-groups-name" maxlength="40" placeholder="e.g. Arena team, Dungeon friends" autocomplete="off">
+        <button type="submit" class="local-build-action-btn local-build-load-btn">Create</button>
+      </form>
+      <p class="local-builds-group-editor-hint sharing-groups-hint" id="sharing-groups-hint" role="status"></p>
+      <div class="sharing-groups-list" id="sharing-groups-list"></div>
+    </div>
+
+  </section>
+
+  <template id="local-build-card-template">
+    <article class="local-build-card themed-panel" data-build-id="">
+      <header class="local-build-card-head">
+        <div class="local-build-card-title-group">
+          <h3 class="local-build-card-name"></h3>
+          <span class="local-build-card-mastery"></span>
+          <span class="local-build-lineup-badge" style="display:none;" title="PvP / Dungeon lineup: 3 kits">LINEUP</span>
+          <span class="local-build-tag-badge" data-tag="" style="display:none;"></span>
+          <span class="build-site-tag" style="display:none;"></span>
+          <button type="button" class="local-build-folder-chip" style="display:none;" title="Change group"></button>
+          <span class="local-build-shared-chip" style="display:none;" title="Shared with these sharing groups"></span>
+          <span class="access-row-status status-unused local-build-published-badge" style="display:none;" title="This build is live on Community Builds">Published</span>
+        </div>
+        <div class="local-build-card-actions">
+          <button type="button" class="local-build-action-btn local-build-publish-btn" title="Publish this build to Community Builds">Make Public</button>
+          <button type="button" class="local-build-action-btn local-build-unpublish-btn" title="Take this build off Community Builds (this Local Build is kept)" style="display:none;">Remove Public</button>
+          <button type="button" class="local-build-action-btn local-build-update-gear-btn" title="Overwrite this build's gear/items/notes with what's currently equipped in the Equipment tab">Update Gear</button>
+          <button type="button" class="local-build-action-btn local-build-load-btn" title="Load this build">Load</button>
+          <button type="button" class="local-build-action-btn local-build-copy-link-btn" title="Copy a link that opens this build (the same link Export makes)">Copy Link</button>
+          <button type="button" class="local-build-action-btn local-build-share-chat-btn" title="Share this build to chat">Share to Chat</button>
+          <button type="button" class="local-build-action-btn local-build-group-share-btn" title="Share this build with a sharing group">Share to Group</button>
+          <button type="button" class="local-build-action-btn local-build-edit-btn" title="Edit this build's name and description">Edit</button>
+          <button type="button" class="local-build-action-btn local-build-archive-btn" title="Move this build to Archived: kept, but out of the list and not offered as an enemy">Archive</button>
+          <button type="button" class="local-build-action-btn local-build-delete-btn" title="Delete this build">Delete</button>
+        </div>
+      </header>
+
+      <p class="local-build-card-meta">
+        <span class="local-build-card-dpr" style="display:none;"></span>
+        <span class="local-build-card-score" style="display:none;"></span>
+        <span class="local-build-card-date"></span>
+        <span class="local-build-card-count"></span>
+      </p>
+
+      <div class="local-build-lineup-kits" style="display:none;"></div>
+      <p class="local-build-card-description"></p>
+
+      <div class="local-build-card-section">
+        <h4 class="local-build-card-section-heading">Active Effects</h4>
+        <div class="local-build-card-effects"></div>
+        <div class="local-build-card-pet-row" style="display:none;"></div>
+      </div>
+
+      <div class="local-build-card-section local-build-card-mastery-tags-section" style="display:none;">
+        <h4 class="local-build-card-section-heading">Build Masteries</h4>
+        <div class="local-build-card-mastery-tags"></div>
+      </div>
+    </article>
+  </template>

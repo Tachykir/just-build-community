@@ -1,0 +1,25 @@
+{
+  "name": "just-build",
+  "version": "1.0.0",
+  "description": "Just Build - Loot planner with Postgres-backed Legendary/Mythic catalog",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --max-old-space-size=384 server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "esbuild": "^0.28.2",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "ws": "^8.21.3"
+  }
+}

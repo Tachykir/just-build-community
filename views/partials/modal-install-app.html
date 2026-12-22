@@ -1,0 +1,38 @@
+  <%# Install steps, opened from the install banner (36-pwa.js) when the
+       browser has no install dialog of its own - always on iPhone/iPad. %>
+  <div class="modal-overlay" id="install-app-overlay">
+    <div class="modal install-app-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Install App</h3>
+        <button class="modal-close" id="close-install-app" aria-label="Close">✕</button>
+      </div>
+
+      <div class="install-app-intro">
+        <img class="install-app-icon" src="/icons/app/icon-192.png" alt="" width="56" height="56">
+        <p class="db-hint">Put Just Build on your home screen. It opens full screen like an app and updates itself.</p>
+      </div>
+
+      <div class="opt-section install-app-steps" data-platform="android" hidden>
+        <p class="opt-section-title">Android (Chrome)</p>
+        <ol class="install-app-list">
+          <li>Tap the <b>⋮</b> menu (top right).</li>
+          <li>Tap <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
+          <li>Confirm. The icon appears on your home screen.</li>
+        </ol>
+        <p class="db-hint">Samsung Internet: <b>☰</b> → <b>Add page to</b> → <b>Home screen</b>.</p>
+      </div>
+
+      <div class="opt-section install-app-steps" data-platform="ios" hidden>
+        <p class="opt-section-title">iPhone / iPad (Safari)</p>
+        <ol class="install-app-list">
+          <li>Tap <b>Share</b> <span class="install-app-share" aria-hidden="true">⬆︎</span> (bottom bar on iPhone, top on iPad). On iOS 26: tap <b>⋯</b> first, then <b>Share</b>.
+            <img class="install-app-shot" src="/images/install/ios-1.webp" alt="Safari's bar with the Share button" width="424" height="160" loading="lazy"></li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>.
+            <img class="install-app-shot" src="/images/install/ios-2.webp" alt="The share menu with Add to Home Screen" width="426" height="277" loading="lazy"></li>
+          <li>Tap <b>Add</b> (on iOS 26 leave <b>Open as Web App</b> on).
+            <img class="install-app-shot" src="/images/install/ios-3.webp" alt="The Add to Home Screen page with the Add button" width="413" height="272" loading="lazy"></li>
+        </ol>
+        <p class="db-hint">On iOS 16.4 or newer this also works from Chrome and Edge.</p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,2556 @@
+{
+  "Helm": [
+    {
+      "name": "Bone King's Crown",
+      "rarity": "Legendary",
+      "effect": "SHATTER",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Crown of Eternal Flame",
+      "rarity": "Legendary",
+      "effect": "INFERNO",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Helm of the First Hunter",
+      "rarity": "Legendary",
+      "effect": "EXECUTE",
+      "element": "execute",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Miasma Crown",
+      "rarity": "Legendary",
+      "effect": "MIASMA",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Crown of Gore",
+      "rarity": "Legendary",
+      "effect": "LACERATE",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Helm of Sanctuary",
+      "rarity": "Legendary",
+      "effect": "SANCTUARY",
+      "element": "holy",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Holy Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Bloodfeast Crown",
+      "rarity": "Legendary",
+      "effect": "BLOODFEAST",
+      "element": "vampire",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Briar Crown",
+      "rarity": "Legendary",
+      "effect": "BRIARSKIN",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Crown of the Endless Winter",
+      "rarity": "Mythic",
+      "effect": "ABSOLUTE ZERO",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Glacier's Toll",
+      "rarity": "Legendary",
+      "effect": "GLACIER'S TOLL",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Bone King's Crown"
+    },
+    {
+      "name": "Crown of Black Ice",
+      "rarity": "Legendary",
+      "effect": "BLACK ICE",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Bone King's Crown"
+    },
+    {
+      "name": "Crown of Wildfire",
+      "rarity": "Legendary",
+      "effect": "WILDFIRE",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Crown of Eternal Flame"
+    },
+    {
+      "name": "Lingering Miasma",
+      "rarity": "Legendary",
+      "effect": "LINGERING MIASMA",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Miasma Crown"
+    },
+    {
+      "name": "Helm of the Patient Hunter",
+      "rarity": "Legendary",
+      "effect": "PATIENT HUNTER",
+      "element": "execute",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Helm of the First Hunter"
+    },
+    {
+      "name": "Executioner's Oath",
+      "rarity": "Legendary",
+      "effect": "EXECUTIONER'S OATH",
+      "element": "execute",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Helm of the First Hunter"
+    },
+    {
+      "name": "Crown of Thorns",
+      "rarity": "Legendary",
+      "effect": "CROWN OF THORNS",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Briar Crown"
+    },
+    {
+      "name": "Helm of the Rising Sanctuary",
+      "rarity": "Legendary",
+      "effect": "RISING SANCTUARY",
+      "element": "holy",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Holy Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Helm of Sanctuary"
+    },
+    {
+      "name": "Butcher's Hood",
+      "rarity": "Legendary",
+      "effect": "BUTCHER",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Crown of Gore"
+    },
+    {
+      "name": "Wintercrown Diadem",
+      "rarity": "Legendary",
+      "effect": "WINTERCROWN",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Bone King's Crown"
+    },
+    {
+      "name": "Cinderthrone Brand",
+      "rarity": "Legendary",
+      "effect": "CINDERTHRONE",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Crown of Eternal Flame"
+    },
+    {
+      "name": "Last Verdict",
+      "rarity": "Legendary",
+      "effect": "LAST VERDICT",
+      "element": "execute",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Helm of the First Hunter"
+    },
+    {
+      "name": "Briarthrone Bulwark",
+      "rarity": "Legendary",
+      "effect": "BRIARTHRONE",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Briar Crown"
+    }
+  ],
+  "Shoulders": [
+    {
+      "name": "Storm Mantle",
+      "rarity": "Legendary",
+      "effect": "OVERCHARGE",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Blooddrinker Pauldrons",
+      "rarity": "Legendary",
+      "effect": "BLOOD RUSH",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Void Shoulders",
+      "rarity": "Legendary",
+      "effect": "SHADOW ECHO",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Aegis Mantle",
+      "rarity": "Legendary",
+      "effect": "AEGIS",
+      "element": "holy",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Holy Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Spike Mantle",
+      "rarity": "Legendary",
+      "effect": "SPIKE MANTLE",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Titan's Burden",
+      "rarity": "Mythic",
+      "effect": "COLOSSUS",
+      "element": "neutral",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Resist Rating",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Grounding Mantle",
+      "rarity": "Legendary",
+      "effect": "GROUNDING DISCHARGE",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Storm Mantle"
+    },
+    {
+      "name": "Sanguine Pauldrons",
+      "rarity": "Legendary",
+      "effect": "SANGUINE RUSH",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Blooddrinker Pauldrons"
+    },
+    {
+      "name": "Hallowed Spikes",
+      "rarity": "Legendary",
+      "effect": "HALLOWED SPIKES",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Spike Mantle"
+    },
+    {
+      "name": "Pure Winter Mantle",
+      "rarity": "Legendary",
+      "effect": "PURE WINTER",
+      "element": "holy",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Holy Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Aegis Mantle"
+    }
+  ],
+  "Chest": [
+    {
+      "name": "Hollow Plate of Silence",
+      "rarity": "Legendary",
+      "effect": "THORNS",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Infernal Chestguard",
+      "rarity": "Legendary",
+      "effect": "LIVING FIRE",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Frostwoven Robe",
+      "rarity": "Legendary",
+      "effect": "ICE ARMOR",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Conductor's Plate",
+      "rarity": "Legendary",
+      "effect": "STORMHEART",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Plagueheart Carapace",
+      "rarity": "Legendary",
+      "effect": "PLAGUEHEART",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Sanguine Plate",
+      "rarity": "Legendary",
+      "effect": "BLOODLUST",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Shroud of Ambush",
+      "rarity": "Legendary",
+      "effect": "AMBUSH",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Sanguine Cuirass",
+      "rarity": "Legendary",
+      "effect": "SANGUINE FURY",
+      "element": "vampire",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Heart of the Mountain",
+      "rarity": "Mythic",
+      "effect": "UNBREAKABLE",
+      "element": "holy",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Holy Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Cuirass of the Bloodhunt",
+      "rarity": "Mythic",
+      "effect": "BLOODHUNT",
+      "element": "execute",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Sanctified Frostrobe",
+      "rarity": "Legendary",
+      "effect": "SANCTIFIED FROST",
+      "element": "frost",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Frost Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Frostwoven Robe"
+    },
+    {
+      "name": "Pyre Heart",
+      "rarity": "Legendary",
+      "effect": "PYRE HEART",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Infernal Chestguard"
+    },
+    {
+      "name": "Toxic Heart",
+      "rarity": "Legendary",
+      "effect": "TOXIC HEART",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Plagueheart Carapace"
+    },
+    {
+      "name": "Grand Conductor",
+      "rarity": "Legendary",
+      "effect": "GRAND CONDUCTOR",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Conductor's Plate"
+    },
+    {
+      "name": "Frenzied Plate",
+      "rarity": "Legendary",
+      "effect": "FRENZIED",
+      "element": "bleed",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Bleed Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Sanguine Plate"
+    },
+    {
+      "name": "Shroud of Patience",
+      "rarity": "Legendary",
+      "effect": "PATIENT SHADOW",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Shroud of Ambush"
+    },
+    {
+      "name": "Fevered Cuirass",
+      "rarity": "Legendary",
+      "effect": "FEVERED BLOOD",
+      "element": "vampire",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Sanguine Cuirass"
+    },
+    {
+      "name": "Hollow Vengeance",
+      "rarity": "Legendary",
+      "effect": "HOLLOW VENGEANCE",
+      "element": "thorns",
+      "affixes": [
+        "Health",
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Hollow Plate of Silence"
+    },
+    {
+      "name": "Nightfall Shroud",
+      "rarity": "Legendary",
+      "effect": "NIGHTFALL",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Shroud of Ambush"
+    }
+  ],
+  "Bracers": [
+    {
+      "name": "Venom Wraps",
+      "rarity": "Legendary",
+      "effect": "TOXIC",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Execution Bindings",
+      "rarity": "Legendary",
+      "effect": "FINISHER",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Arcane Cuffs",
+      "rarity": "Legendary",
+      "effect": "SPELL SURGE",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Timebinder Wraps",
+      "rarity": "Mythic",
+      "effect": "TEMPORAL LOOP",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Venomspire Vial",
+      "rarity": "Legendary",
+      "effect": "VENOMSPIRE",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Venom Wraps"
+    }
+  ],
+  "Gloves": [
+    {
+      "name": "Gloves of Embers",
+      "rarity": "Legendary",
+      "effect": "IGNITE",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Frozen Fingers",
+      "rarity": "Legendary",
+      "effect": "ICE LANCE",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Assassin Gloves",
+      "rarity": "Legendary",
+      "effect": "PRECISION",
+      "element": "crit",
+      "affixes": [
+        "Spell Power",
+        "Critical Rating",
+        "Crit Damage",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Voltaic Gauntlets",
+      "rarity": "Legendary",
+      "effect": "VOLTAIC TOUCH",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Bile-Tipped Gauntlets",
+      "rarity": "Legendary",
+      "effect": "BILE TOUCH",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Gauntlets of Mercy",
+      "rarity": "Legendary",
+      "effect": "LAY ON HANDS",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Nightshackle Gauntlets",
+      "rarity": "Legendary",
+      "effect": "NIGHTFALL",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Wardbreaker Gauntlets",
+      "rarity": "Legendary",
+      "effect": "WARDBREAKER",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Vampiric Grasp",
+      "rarity": "Legendary",
+      "effect": "VAMPIRIC TOUCH",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Razorwire Gauntlets",
+      "rarity": "Legendary",
+      "effect": "RAZORWIRE",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Hands of Infinity",
+      "rarity": "Mythic",
+      "effect": "OVERLOAD",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Stormlance Fingers",
+      "rarity": "Legendary",
+      "effect": "STORMLANCE",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Frozen Fingers"
+    },
+    {
+      "name": "Kindling Gloves",
+      "rarity": "Legendary",
+      "effect": "KINDLING",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Gloves of Embers"
+    },
+    {
+      "name": "Bile Bloom Gauntlets",
+      "rarity": "Legendary",
+      "effect": "BILE BLOOM",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Bile-Tipped Gauntlets"
+    },
+    {
+      "name": "Overloaded Grip",
+      "rarity": "Legendary",
+      "effect": "OVERLOADED GRIP",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Voltaic Gauntlets"
+    },
+    {
+      "name": "Night Grasp",
+      "rarity": "Legendary",
+      "effect": "NIGHT GRASP",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Vampiric Grasp"
+    },
+    {
+      "name": "Retaliator's Grip",
+      "rarity": "Legendary",
+      "effect": "RETALIATOR'S GRIP",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Wardbreaker Gauntlets"
+    },
+    {
+      "name": "Gauntlets of Penance",
+      "rarity": "Legendary",
+      "effect": "PENANCE",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Gauntlets of Mercy"
+    },
+    {
+      "name": "Nightdrinker Grips",
+      "rarity": "Legendary",
+      "effect": "NIGHTDRINKER",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Nightshackle Gauntlets"
+    },
+    {
+      "name": "Punisher's Wire",
+      "rarity": "Legendary",
+      "effect": "PUNISH",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Razorwire Gauntlets"
+    }
+  ],
+  "Waist": [
+    {
+      "name": "Girdle of the Bulwark",
+      "rarity": "Legendary",
+      "effect": "IRONBOUND",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Phantom Cord",
+      "rarity": "Legendary",
+      "effect": "EVASIVE FLOW",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Warlord's Belt",
+      "rarity": "Legendary",
+      "effect": "RETRIBUTION",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "First Blood Cord",
+      "rarity": "Mythic",
+      "effect": "FIRST BLOOD",
+      "element": "crit",
+      "affixes": [
+        "Spell Power",
+        "Critical Rating",
+        "Crit Damage",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Afterimage Cord",
+      "rarity": "Legendary",
+      "effect": "AFTERIMAGE",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Phantom Cord"
+    },
+    {
+      "name": "Headsman's Belt",
+      "rarity": "Legendary",
+      "effect": "HEADSMAN'S BELT",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Warlord's Belt"
+    }
+  ],
+  "Legs": [
+    {
+      "name": "Stormborn Legguards",
+      "rarity": "Legendary",
+      "effect": "STATIC",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Gravewalker Leggings",
+      "rarity": "Legendary",
+      "effect": "NECROTIC",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Flamestride Pants",
+      "rarity": "Legendary",
+      "effect": "COMBUSTION",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Shadowmarked Leggings",
+      "rarity": "Legendary",
+      "effect": "AFTERMATH",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Chrono Legguards",
+      "rarity": "Mythic",
+      "effect": "TIME DILATION",
+      "element": "neutral",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Resist Rating",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Umbral Leggings",
+      "rarity": "Legendary",
+      "effect": "UMBRAL ROT",
+      "element": "poison",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Poison Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Gravewalker Leggings"
+    },
+    {
+      "name": "Frozen Static Legguards",
+      "rarity": "Legendary",
+      "effect": "FROZEN STATIC",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Stormborn Legguards"
+    },
+    {
+      "name": "Plaguemarked Leggings",
+      "rarity": "Legendary",
+      "effect": "PLAGUE DAZE",
+      "element": "shadow",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Shadowmarked Leggings"
+    },
+    {
+      "name": "Plaguefire Legguards",
+      "rarity": "Legendary",
+      "effect": "PLAGUEFIRE",
+      "element": "burn",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Fire Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Flamestride Pants"
+    },
+    {
+      "name": "Stormcrown Coil",
+      "rarity": "Legendary",
+      "effect": "STORMCROWN",
+      "element": "lightning",
+      "affixes": [
+        "Health",
+        "Spell Power",
+        "Lightning Mastery",
+        "Resist Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "capstone",
+      "base": "Stormborn Legguards"
+    }
+  ],
+  "Boots": [
+    {
+      "name": "Frostwalkers",
+      "rarity": "Legendary",
+      "effect": "GLACIAL STEP",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Ash Boots",
+      "rarity": "Legendary",
+      "effect": "HOT PURSUIT",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Silent Boots",
+      "rarity": "Legendary",
+      "effect": "SHADOWSTEP",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Crimson Greaves",
+      "rarity": "Legendary",
+      "effect": "FRENZY",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Bulwark Greaves",
+      "rarity": "Legendary",
+      "effect": "BULWARK",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Greaves of the Final Blow",
+      "rarity": "Legendary",
+      "effect": "FLURRY",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Bloodthrill Treads",
+      "rarity": "Legendary",
+      "effect": "BLOODTHRILL",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Ironbark Greaves",
+      "rarity": "Legendary",
+      "effect": "IRONBARK",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Boots of Acceleration",
+      "rarity": "Mythic",
+      "effect": "RELENTLESS",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Toxic Pursuit Boots",
+      "rarity": "Legendary",
+      "effect": "TOXIC PURSUIT",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Ash Boots"
+    },
+    {
+      "name": "Crimson Sprinters",
+      "rarity": "Legendary",
+      "effect": "CRIMSON SPRINT",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Crimson Greaves"
+    },
+    {
+      "name": "Boots of the Shadow Pact",
+      "rarity": "Legendary",
+      "effect": "SHADOW PACT",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Dodge Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Silent Boots"
+    },
+    {
+      "name": "Bloodtide Treads",
+      "rarity": "Legendary",
+      "effect": "BLOODTIDE",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Bloodthrill Treads"
+    },
+    {
+      "name": "Bark of Ages",
+      "rarity": "Legendary",
+      "effect": "BARK OF AGES",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Block Rating",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Ironbark Greaves"
+    },
+    {
+      "name": "Winter's Bulwark",
+      "rarity": "Legendary",
+      "effect": "WINTER'S BULWARK",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "fused",
+      "base": "Bulwark Greaves"
+    }
+  ],
+  "Amulet": [
+    {
+      "name": "Stormborn Charm",
+      "rarity": "Legendary",
+      "effect": "THUNDERCALL",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Ancient Charm",
+      "rarity": "Legendary",
+      "effect": "ARCANE POWER",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Attack Power",
+        "Critical Rating"
+      ]
+    },
+    {
+      "name": "Crimson Charm",
+      "rarity": "Legendary",
+      "effect": "BLOOD MAGIC",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Beacon of Hope",
+      "rarity": "Legendary",
+      "effect": "BEACON",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Veilwalk Charm",
+      "rarity": "Legendary",
+      "effect": "VEILWALK",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Pendant of the Prey",
+      "rarity": "Legendary",
+      "effect": "DEATH MARK",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Living Briar",
+      "rarity": "Legendary",
+      "effect": "LIVING BRIAR",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Armor",
+        "Health"
+      ]
+    },
+    {
+      "name": "Soul Prism",
+      "rarity": "Mythic",
+      "effect": "ELEMENTAL ASCENSION",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Attack Power",
+        "Critical Rating"
+      ]
+    },
+    {
+      "name": "Arc Igniter",
+      "rarity": "Legendary",
+      "effect": "ARC IGNITER",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Stormborn Charm"
+    },
+    {
+      "name": "Veil of Night",
+      "rarity": "Legendary",
+      "effect": "VEIL OF NIGHT",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Veilwalk Charm"
+    },
+    {
+      "name": "Crimson Pact",
+      "rarity": "Legendary",
+      "effect": "CRIMSON PACT",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ],
+      "variant": "fused",
+      "base": "Crimson Charm"
+    },
+    {
+      "name": "Pendant of the Blood Mark",
+      "rarity": "Legendary",
+      "effect": "BLOOD MARK",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Health"
+      ],
+      "variant": "fused",
+      "base": "Pendant of the Prey"
+    },
+    {
+      "name": "Martyr's Beacon",
+      "rarity": "Legendary",
+      "effect": "MARTYR'S BEACON",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "cursed",
+      "base": "Beacon of Hope"
+    }
+  ],
+  "Ring": [
+    {
+      "name": "Frozen Band",
+      "rarity": "Legendary",
+      "effect": "DEEP FREEZE",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Burning Ring",
+      "rarity": "Legendary",
+      "effect": "SCORCH",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Poison Ring",
+      "rarity": "Legendary",
+      "effect": "DECAY",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Serrated Band",
+      "rarity": "Legendary",
+      "effect": "SERRATED EDGE",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ]
+    },
+    {
+      "name": "Void Band",
+      "rarity": "Legendary",
+      "effect": "VOID STRIKE",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Ring of Eternity",
+      "rarity": "Mythic",
+      "effect": "INFINITE LOOP",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Vampire Band",
+      "rarity": "Legendary",
+      "effect": "LEECH",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Holy Ring",
+      "rarity": "Legendary",
+      "effect": "DIVINE LIGHT",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Thunder Ring",
+      "rarity": "Legendary",
+      "effect": "SHOCK OVERCHARGE",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Band of the Kill",
+      "rarity": "Legendary",
+      "effect": "HUNT FOCUS",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Exsanguinate Band",
+      "rarity": "Legendary",
+      "effect": "EXSANGUINATE",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Ring of Chaos",
+      "rarity": "Mythic",
+      "effect": "CHAOS THEORY",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Iron Will Band",
+      "rarity": "Mythic",
+      "effect": "IRON WILL",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Attack Power",
+        "Critical Rating"
+      ]
+    },
+    {
+      "name": "Hoarfrost Band",
+      "rarity": "Legendary",
+      "effect": "HOARFROST",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "cursed",
+      "base": "Frozen Band"
+    },
+    {
+      "name": "Stormscorch Ring",
+      "rarity": "Legendary",
+      "effect": "STORMSCORCH",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Burning Ring"
+    },
+    {
+      "name": "Fever Ring",
+      "rarity": "Legendary",
+      "effect": "FEVER DECAY",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Poison Ring"
+    },
+    {
+      "name": "Butcher's Band",
+      "rarity": "Legendary",
+      "effect": "BUTCHER'S BAND",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ],
+      "variant": "fused",
+      "base": "Serrated Band"
+    },
+    {
+      "name": "Hungering Void",
+      "rarity": "Legendary",
+      "effect": "HUNGERING VOID",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "cursed",
+      "base": "Void Band"
+    },
+    {
+      "name": "Gorging Band",
+      "rarity": "Legendary",
+      "effect": "GORGING",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ],
+      "variant": "cursed",
+      "base": "Vampire Band"
+    },
+    {
+      "name": "Bloodied Band",
+      "rarity": "Legendary",
+      "effect": "BLOODIED",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Health"
+      ],
+      "variant": "cursed",
+      "base": "Band of the Kill"
+    },
+    {
+      "name": "Hemomancer's Ring",
+      "rarity": "Legendary",
+      "effect": "HEMOMANCY",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Health"
+      ],
+      "variant": "fused",
+      "base": "Exsanguinate Band"
+    },
+    {
+      "name": "Ring of Judgment",
+      "rarity": "Legendary",
+      "effect": "JUDGMENT",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Holy Ring"
+    }
+  ],
+  "Trinket": [
+    {
+      "name": "Frozen Crystal",
+      "rarity": "Legendary",
+      "effect": "ICE NOVA",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Burning Ember",
+      "rarity": "Legendary",
+      "effect": "METEOR CORE",
+      "element": "burn",
+      "affixes": [
+        "Spell Power",
+        "Fire Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Poison Idol",
+      "rarity": "Legendary",
+      "effect": "VENOM SURGE",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Adrenaline Idol",
+      "rarity": "Legendary",
+      "effect": "ADRENALINE",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ]
+    },
+    {
+      "name": "Consecrated Relic",
+      "rarity": "Legendary",
+      "effect": "CONSECRATION",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Eye of Creation",
+      "rarity": "Mythic",
+      "effect": "GENESIS",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Blood Relic",
+      "rarity": "Legendary",
+      "effect": "HEMORRHAGE",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ]
+    },
+    {
+      "name": "Arcane Orb",
+      "rarity": "Legendary",
+      "effect": "ARCANE ECHO",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Attack Power",
+        "Critical Rating"
+      ]
+    },
+    {
+      "name": "Storm Totem",
+      "rarity": "Legendary",
+      "effect": "TEMPEST",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Attack Power"
+      ]
+    },
+    {
+      "name": "Relic of the Last Breath",
+      "rarity": "Legendary",
+      "effect": "OVERKILL",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Health"
+      ]
+    },
+    {
+      "name": "Orb of Destiny",
+      "rarity": "Mythic",
+      "effect": "FATE",
+      "element": "crit",
+      "affixes": [
+        "Spell Power",
+        "Critical Rating",
+        "Crit Damage",
+        "Health"
+      ]
+    },
+    {
+      "name": "Arterial Relic",
+      "rarity": "Legendary",
+      "effect": "ARTERIAL",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ],
+      "variant": "cursed",
+      "base": "Blood Relic"
+    },
+    {
+      "name": "Hallowed Ground",
+      "rarity": "Legendary",
+      "effect": "HALLOWED GROUND",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Consecrated Relic"
+    },
+    {
+      "name": "Plasma Totem",
+      "rarity": "Legendary",
+      "effect": "PLASMA",
+      "element": "lightning",
+      "affixes": [
+        "Spell Power",
+        "Lightning Mastery",
+        "Attack Speed Rating",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Storm Totem"
+    },
+    {
+      "name": "Blight Idol",
+      "rarity": "Legendary",
+      "effect": "BLIGHT",
+      "element": "poison",
+      "affixes": [
+        "Spell Power",
+        "Poison Mastery",
+        "Health",
+        "Attack Power"
+      ],
+      "variant": "fused",
+      "base": "Poison Idol"
+    },
+    {
+      "name": "Bloodgate Cleaver",
+      "rarity": "Legendary",
+      "effect": "BLOODGATE",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Health",
+        "Spell Power"
+      ],
+      "variant": "capstone",
+      "base": "Blood Relic"
+    }
+  ],
+  "Main Hand": [
+    {
+      "name": "Crimson Sword of Frost",
+      "rarity": "Legendary",
+      "effect": "SHATTER STRIKE",
+      "element": "frost",
+      "affixes": [
+        "Attack Power",
+        "Frost Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Infernal Blade",
+      "rarity": "Legendary",
+      "effect": "HELLFIRE",
+      "element": "burn",
+      "affixes": [
+        "Attack Power",
+        "Fire Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Venom Fang",
+      "rarity": "Legendary",
+      "effect": "DEADLY TOXIN",
+      "element": "poison",
+      "affixes": [
+        "Attack Power",
+        "Poison Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Stormbreaker Blade",
+      "rarity": "Legendary",
+      "effect": "STORMBLADE",
+      "element": "lightning",
+      "affixes": [
+        "Attack Power",
+        "Lightning Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Bloodletter",
+      "rarity": "Legendary",
+      "effect": "OPEN WOUNDS",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Headsman's Blade",
+      "rarity": "Legendary",
+      "effect": "COUP DE GRACE",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Crimson Fang",
+      "rarity": "Legendary",
+      "effect": "CRIMSON STRIKE",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Thornlance",
+      "rarity": "Legendary",
+      "effect": "THORNLANCE",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Armor",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Worldbreaker",
+      "rarity": "Mythic",
+      "effect": "ANNIHILATION",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Blade of the Apex",
+      "rarity": "Mythic",
+      "effect": "APEX PREDATOR",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Cinderbrand",
+      "rarity": "Legendary",
+      "effect": "CINDERBRAND",
+      "element": "burn",
+      "affixes": [
+        "Attack Power",
+        "Fire Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "cursed",
+      "base": "Infernal Blade"
+    },
+    {
+      "name": "Rotfang",
+      "rarity": "Legendary",
+      "effect": "ROTFANG",
+      "element": "poison",
+      "affixes": [
+        "Attack Power",
+        "Poison Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "cursed",
+      "base": "Venom Fang"
+    },
+    {
+      "name": "Thunderstrike",
+      "rarity": "Legendary",
+      "effect": "THUNDERSTRIKE",
+      "element": "lightning",
+      "affixes": [
+        "Attack Power",
+        "Lightning Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "cursed",
+      "base": "Stormbreaker Blade"
+    },
+    {
+      "name": "Gutting Blade",
+      "rarity": "Legendary",
+      "effect": "GUTTING BLADE",
+      "element": "bleed",
+      "affixes": [
+        "Attack Power",
+        "Bleed Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "ancient",
+      "base": "Bloodletter"
+    },
+    {
+      "name": "Thirsting Fang",
+      "rarity": "Legendary",
+      "effect": "THIRSTING FANG",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Crit Damage"
+      ],
+      "variant": "ancient",
+      "base": "Crimson Fang"
+    },
+    {
+      "name": "Headsman's Rhythm",
+      "rarity": "Legendary",
+      "effect": "HEADSMAN'S RHYTHM",
+      "element": "execute",
+      "affixes": [
+        "Attack Power",
+        "Execute Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "ancient",
+      "base": "Headsman's Blade"
+    },
+    {
+      "name": "Spiteful Lance",
+      "rarity": "Legendary",
+      "effect": "SPITEFUL LANCE",
+      "element": "thorns",
+      "affixes": [
+        "Attack Power",
+        "Thorns Mastery",
+        "Armor",
+        "Crit Damage"
+      ],
+      "variant": "ancient",
+      "base": "Thornlance"
+    },
+    {
+      "name": "Stormshatter Blade",
+      "rarity": "Legendary",
+      "effect": "STORMSHATTER",
+      "element": "frost",
+      "affixes": [
+        "Attack Power",
+        "Frost Mastery",
+        "Critical Rating",
+        "Crit Damage"
+      ],
+      "variant": "fused",
+      "base": "Crimson Sword of Frost"
+    },
+    {
+      "name": "Sanguine Court Signet",
+      "rarity": "Legendary",
+      "effect": "SANGUINE COURT",
+      "element": "vampire",
+      "affixes": [
+        "Attack Power",
+        "Vampire Mastery",
+        "Life Steal Rating",
+        "Crit Damage"
+      ],
+      "variant": "capstone",
+      "base": "Crimson Fang"
+    }
+  ],
+  "Off Hand": [
+    {
+      "name": "Arcane Tome",
+      "rarity": "Legendary",
+      "effect": "SPELLCHAIN",
+      "element": "neutral",
+      "affixes": [
+        "Spell Power",
+        "Health",
+        "Armor",
+        "Attack Power",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Ice Shield",
+      "rarity": "Legendary",
+      "effect": "FROZEN WALL",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Blood Shield",
+      "rarity": "Legendary",
+      "effect": "LAST STAND",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Mirror of Worlds",
+      "rarity": "Mythic",
+      "effect": "REFLECTION",
+      "element": "shadow",
+      "affixes": [
+        "Spell Power",
+        "Shadow Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ]
+    },
+    {
+      "name": "Permafrost Ward",
+      "rarity": "Legendary",
+      "effect": "PERMAFROST WARD",
+      "element": "frost",
+      "affixes": [
+        "Spell Power",
+        "Frost Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "ancient",
+      "base": "Ice Shield"
+    },
+    {
+      "name": "Martyr's Bargain",
+      "rarity": "Legendary",
+      "effect": "MARTYR'S BARGAIN",
+      "element": "holy",
+      "affixes": [
+        "Spell Power",
+        "Holy Mastery",
+        "Health",
+        "Armor",
+        "Defense"
+      ],
+      "variant": "cursed",
+      "base": "Blood Shield"
+    }
+  ]
+}

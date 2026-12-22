@@ -1,0 +1,69 @@
+  <%# =========================== MODAL: MARKETPLACE =========================== %>
+  <%# Player-to-player offers: styles, Praise and Spins (37-inventory-market.js,
+       server/routes/market.js). %>
+  <div class="modal-overlay" id="market-overlay">
+    <div class="modal market-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Marketplace</h3>
+        <button class="modal-close" id="market-close">✕</button>
+      </div>
+      <div class="opt-section">
+        <div class="inv-balances">
+          <span class="inv-balance"><img class="coin-icon" src="/images/coins/praise-coin.webp" alt="" aria-hidden="true">Praise <b id="market-praise">0</b></span>
+          <span class="inv-balance"><img class="coin-icon" src="/images/coins/spin-coin.webp" alt="" aria-hidden="true">Spins <b id="market-spins">0</b></span>
+          <button type="button" class="inv-link-btn" id="market-open-inventory">Inventory →</button>
+        </div>
+        <div class="market-tabs" role="tablist">
+          <button type="button" class="market-tab active" data-market-tab="browse" role="tab">Offers</button>
+          <button type="button" class="market-tab" data-market-tab="mine" role="tab">My listings</button>
+          <button type="button" class="market-tab" data-market-tab="new" role="tab">New listing</button>
+        </div>
+        <p class="db-hint inv-msg inv-msg-error" id="market-error" hidden></p>
+        <p class="db-hint inv-msg inv-msg-ok" id="market-success" hidden></p>
+
+        <div class="market-pane" data-market-pane="browse">
+          <input type="search" class="market-search" id="market-search" placeholder="Search styles, sellers, notes…">
+          <label class="market-filter"><input type="checkbox" id="market-only-affordable"> Only offers I can take</label>
+          <div id="market-list" class="market-list"></div>
+        </div>
+
+        <div class="market-pane" data-market-pane="mine" hidden>
+          <div id="market-mine" class="market-list"></div>
+        </div>
+
+        <div class="market-pane" data-market-pane="new" hidden>
+          <form id="market-form" class="market-form" autocomplete="off">
+            <fieldset class="market-side">
+              <legend>You give</legend>
+              <p class="db-hint">Styles from your inventory (click to pick, up to <span data-limit="styles">6</span>):</p>
+              <div id="market-offer-items" class="market-chip-pick"></div>
+              <div class="market-amounts">
+                <label>Praise <input type="number" min="0" step="1" id="market-offer-praise" value="0"></label>
+                <label>Spins <input type="number" min="0" step="1" id="market-offer-spins" value="0"></label>
+              </div>
+            </fieldset>
+            <div class="market-arrow" aria-hidden="true">⇅</div>
+            <fieldset class="market-side">
+              <legend>You want</legend>
+              <div class="market-want-pick">
+                <%# Site-styled searchable picker (same .craft-combo as the Craft form). %>
+                <div class="craft-combo market-style-combo" id="market-want-combo">
+                  <input type="text" class="craft-input" id="market-want-input" placeholder="Search a style to add…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="market-want-dropdown">
+                  <span class="combo-arrow">▾</span>
+                  <div class="combo-dropdown market-style-dropdown" id="market-want-dropdown" role="listbox"></div>
+                </div>
+              </div>
+              <div id="market-want-styles" class="market-chip-pick"></div>
+              <div class="market-amounts">
+                <label>Praise <input type="number" min="0" step="1" id="market-want-praise" value="0"></label>
+                <label>Spins <input type="number" min="0" step="1" id="market-want-spins" value="0"></label>
+              </div>
+            </fieldset>
+            <label class="market-note">Note (optional) <input type="text" id="market-note" maxlength="140" placeholder="e.g. quick sale"></label>
+            <p class="db-hint">What you give is held while the listing is open (Praise and Spins leave your balance, styles are marked as listed) and comes back if you cancel.</p>
+            <button type="submit" class="inv-btn inv-btn-primary" id="market-submit">Post listing</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

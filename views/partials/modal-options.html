@@ -1,0 +1,1024 @@
+  <%# APPEARANCE OPTIONS
+     Tabs instead of stacked sections; only .opt-body scrolls. The Packs
+     tab, the samples drawn on every card, the tab counts and "Your look"
+     are built by public/js/29-options-panel.js from the cards below, so
+     the cards stay the single list of what exists. Pack cards carry the
+     pack's name in every tab. %>
+  <div class="modal-overlay" id="options-overlay">
+    <div class="modal opt-modal" role="dialog" aria-modal="true" aria-labelledby="options-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="options-title">Appearance</h3>
+        <button class="modal-close" id="close-options" aria-label="Close">✕</button>
+      </div>
+
+      <%# The tab row scrolls sideways on narrow screens; the two arrows
+         show there is more in that direction (29-options-panel.js
+         toggles them) and scroll it on a tap. %>
+      <div class="opt-tabs-wrap">
+      <button type="button" class="opt-tabs-arrow is-left" tabindex="-1" aria-hidden="true">&lsaquo;</button>
+      <div class="opt-tabs" role="tablist" aria-label="Appearance">
+        <button type="button" class="opt-tab" role="tab" data-tab="packs">Packs</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="theme">Theme</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="border">Border</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="corners">Corners</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="name">Font Color</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="font">Font</button>
+        <button type="button" class="opt-tab" role="tab" data-tab="sliders">Sliders</button>
+      </div>
+      <button type="button" class="opt-tabs-arrow is-right" tabindex="-1" aria-hidden="true">&rsaquo;</button>
+      </div>
+
+      <div class="opt-body">
+        <section class="opt-pane" data-pane="packs" role="tabpanel">
+          <p class="opt-pane-hint">One click puts on a whole pack. Mix single parts in the other tabs; the dots show which of a pack's five parts you are wearing.</p>
+          <div class="pack-grid" id="pack-grid"></div>
+        </section>
+
+        <section class="opt-pane" data-pane="theme" role="tabpanel" hidden>
+          <p class="opt-subsection-title">Background mode</p>
+        <div class="bgmode-switch-row" id="group-bgmode">
+          <span class="bgmode-switch-label" data-group="bgmode" data-value="color">
+            <span class="bgmode-switch-icon bgmode-switch-icon-color"></span>
+            One-Color
+          </span>
+          <button type="button" class="bgmode-switch" id="bgmode-switch" role="switch" aria-checked="false" data-group="bgmode" data-value-off="color" data-value-on="image">
+            <span class="bgmode-switch-knob"></span>
+          </button>
+          <span class="bgmode-switch-label" data-group="bgmode" data-value="image">
+            <span class="bgmode-switch-icon bgmode-switch-icon-image"></span>
+            Image
+          </span>
+        </div>
+
+          <p class="opt-subsection-title">Palette</p>
+        <div class="opt-grid" id="group-theme">
+          <button class="opt-card" data-swatch-color="gold" data-group="theme" data-value="dark">
+            <div class="opt-swatch" style="--swatch-accent:#f4c430;"></div>
+            <span class="opt-card-label">Dark</span>
+          </button>
+          <button class="opt-card" data-swatch-color="aurora" data-group="theme" data-value="aurora">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0c1a24 0%,#0c1a24 68%,#5ee7ff 68%,#5ee7ff 100%);"></div>
+            <span class="opt-card-label">Aurora</span>
+          </button>
+          <button class="opt-card" data-swatch-color="light" data-group="theme" data-value="light">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#ffffff 0%,#ffffff 68%,#e0a900 68%,#e0a900 100%);"></div>
+            <span class="opt-card-label">Light</span>
+          </button>
+          <button class="opt-card bloodweb-card" data-group="theme" data-value="bloodweb">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#1a0a0a 0%,#1a0a0a 68%,#e02c2c 68%,#e02c2c 100%);"></div>
+            <span class="opt-card-label">BLOODWEB</span>
+          </button>
+          <button class="opt-card" data-cosmetic="matrixcore" data-group="theme" data-value="matrixcore">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#071a0d 0%,#071a0d 68%,#00ff41 68%,#00ff41 100%);"></div>
+            <span class="opt-card-label">MATRIX CORE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="neonsakura" data-group="theme" data-value="neonsakura">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#180a24 0%,#180a24 68%,#ff6ec7 68%,#ff6ec7 100%);"></div>
+            <span class="opt-card-label">NEON SAKURA</span>
+          </button>
+          <button class="opt-card" data-cosmetic="interstellar" data-group="theme" data-value="interstellar">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0c1224 0%,#0c1224 68%,#ffb347 68%,#ffb347 100%);"></div>
+            <span class="opt-card-label">INTERSTELLAR</span>
+          </button>
+          <button class="opt-card" data-cosmetic="bloodknight" data-group="theme" data-value="bloodknight">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#100505 0%,#100505 68%,#b3161f 68%,#b3161f 100%);"></div>
+            <span class="opt-card-label">BLOOD KNIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="arcanecosmos" data-group="theme" data-value="arcanecosmos">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0b0d1e 0%,#0b0d1e 68%,#7c3aed 68%,#7c3aed 100%);"></div>
+            <span class="opt-card-label">ARCANE COSMOS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ancientwilds" data-group="theme" data-value="ancientwilds">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0b1509 0%,#0b1509 68%,#7cb342 68%,#7cb342 100%);"></div>
+            <span class="opt-card-label">ANCIENT WILDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cyberglitch" data-group="theme" data-value="cyberglitch">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0d0318 0%,#0d0318 68%,#ff2e97 68%,#ff2e97 100%);"></div>
+            <span class="opt-card-label">CYBER GLITCH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blazingembers" data-group="theme" data-value="blazingembers">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#1a0804 0%,#1a0804 68%,#ff6a00 68%,#ff2d1a 100%);"></div>
+            <span class="opt-card-label">BLAZING EMBERS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="etchedrunes" data-group="theme" data-value="etchedrunes">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#080e1b 0%,#080e1b 68%,#2f8bff 68%,#1f6bd8 100%);"></div>
+            <span class="opt-card-label">ETCHED RUNES</span>
+          </button>
+          <button class="opt-card" data-cosmetic="stormcaller" data-group="theme" data-value="stormcaller">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#05061a 0%,#05061a 68%,#6b4dff 68%,#7df9ff 100%);"></div>
+            <span class="opt-card-label">STORMCALLER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="midashoard" data-group="theme" data-value="midashoard">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#1a0509 0%,#1a0509 68%,#c8901e 68%,#ffe38a 100%);"></div>
+            <span class="opt-card-label">MIDAS HOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="holofoil" data-group="theme" data-value="holofoil">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0f0f1c 0%,#0f0f1c 68%,#ff8ad8 68%,#7ae8ff 100%);"></div>
+            <span class="opt-card-label">HOLO FOIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glacialshatter" data-group="theme" data-value="glacialshatter">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#061725 0%,#061725 68%,#8fd8ff 68%,#ffffff 100%);"></div>
+            <span class="opt-card-label">GLACIAL SHATTER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="abyssaltide" data-group="theme" data-value="abyssaltide">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#041826 0%,#041826 68%,#1fa7c9 68%,#3ff0e0 100%);"></div>
+            <span class="opt-card-label">ABYSSAL TIDE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="solareclipse" data-group="theme" data-value="solareclipse">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#0b0806 0%,#0b0806 68%,#ff9a2e 68%,#fff3dc 100%);"></div>
+            <span class="opt-card-label">SOLAR ECLIPSE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="phantomveil" data-group="theme" data-value="phantomveil">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#14131f 0%,#14131f 68%,#8f86c9 68%,#f1eeff 100%);"></div>
+            <span class="opt-card-label">PHANTOM VEIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="clockwork" data-group="theme" data-value="clockwork">
+            <div class="opt-swatch" style="background:linear-gradient(90deg,#1a120b 0%,#1a120b 68%,#8c6230 68%,#f1d08a 100%);"></div>
+            <span class="opt-card-label">CLOCKWORK</span>
+          </button>
+          <button class="opt-card" data-cosmetic="toxichazard" data-group="theme" data-value="toxichazard">
+            <div class="opt-swatch" style="background:repeating-linear-gradient(45deg,#c8ff1f 0 6px,#151b0b 6px 12px);"></div>
+            <span class="opt-card-label">TOXIC HAZARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sourcecode" data-group="theme" data-value="sourcecode">
+            <div class="opt-swatch" style="background:linear-gradient(#569cd6 0 0) 9px 5px/8px 2px no-repeat,linear-gradient(#4ec9b0 0 0) 9px 9px/11px 2px no-repeat,linear-gradient(#ce9178 0 0) 11px 13px/9px 2px no-repeat,linear-gradient(#6a9955 0 0) 9px 17px/10px 2px no-repeat,linear-gradient(90deg,#252526 0 7px,#1e1e1e 7px);"></div>
+            <span class="opt-card-label">SOURCE CODE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="inkbrush" data-group="theme" data-value="inkbrush">
+            <div class="opt-swatch" style="background:radial-gradient(28% 28% at 70% 32%,#e5463c 97%,transparent),linear-gradient(170deg,transparent 55%,#bdb4a2 56% 60%,transparent 61%),#0e0d0b;"></div>
+            <span class="opt-card-label">INK AND BRUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ironsentinel" data-group="theme" data-value="ironsentinel">
+            <div class="opt-swatch" style="background:radial-gradient(circle,transparent 32%,#ffb000 34% 38%,transparent 40%),#070909;"></div>
+            <span class="opt-card-label">IRON SENTINEL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="borealis" data-group="theme" data-value="borealis">
+            <div class="opt-swatch" style="background:linear-gradient(180deg,#051126,#37e3a6 55%,#7b4dff 80%,#0a0f24);"></div>
+            <span class="opt-card-label">AURORA BOREALIS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="lanternfest" data-group="theme" data-value="lanternfest">
+            <div class="opt-swatch" style="background:radial-gradient(30% 38% at 50% 45%,#ffe2a8,#ff9a3c 50%,transparent 80%),#0b1030;"></div>
+            <span class="opt-card-label">LANTERN FESTIVAL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="openingnight" data-group="theme" data-value="openingnight">
+            <div class="opt-swatch" style="background:radial-gradient(45% 55% at 50% 40%,rgba(255,236,190,.7),transparent 70%),repeating-linear-gradient(90deg,#5e0f1e 0 4px,#3b0712 4px 7px);"></div>
+            <span class="opt-card-label">OPENING NIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="origami" data-group="theme" data-value="origami">
+            <div class="opt-swatch" style="background:conic-gradient(from 45deg,#ff8b74 0 25%,#e0654f 0 50%,#ffb09f 0 75%,#c9503c 0);"></div>
+            <span class="opt-card-label">ORIGAMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sugarrush" data-group="theme" data-value="sugarrush">
+            <div class="opt-swatch" style="background:repeating-linear-gradient(-45deg,#ff9dd0 0 4px,#fff3fa 4px 8px);"></div>
+            <span class="opt-card-label">SUGAR RUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="vinyllounge" data-group="theme" data-value="vinyllounge">
+            <div class="opt-swatch" style="background:radial-gradient(circle,#b3261e 0 22%,transparent 24%),repeating-radial-gradient(circle,#1a1a1a 0 1px,#080808 1px 2px);"></div>
+            <span class="opt-card-label">VINYL LOUNGE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="chalkboard" data-group="theme" data-value="chalkboard">
+            <div class="opt-swatch" style="background:linear-gradient(160deg,#2c3e34,#141c18);"></div>
+            <span class="opt-card-label">CHALKBOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blueprint" data-group="theme" data-value="blueprint">
+            <div class="opt-swatch" style="background:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/5px 5px,#0d3360;"></div>
+            <span class="opt-card-label">BLUEPRINT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="dune" data-group="theme" data-value="dune">
+            <div class="opt-swatch" style="background:radial-gradient(90% 55% at 30% 110%,#6d3d1c 60%,transparent 61%),linear-gradient(180deg,#3a1e24,#c7702e);"></div>
+            <span class="opt-card-label">DUNE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="seraphim" data-group="theme" data-value="seraphim">
+            <div class="opt-swatch" style="background:radial-gradient(60% 30% at 50% 26%,transparent 52%,#ffe39a 57%,transparent 66%),linear-gradient(180deg,#fff3cf,#8d7fb8 55%,#15182a);"></div>
+            <span class="opt-card-label">SERAPHIM</span>
+          </button>
+          <button class="opt-card" data-cosmetic="zodiac" data-group="theme" data-value="zodiac">
+            <div class="opt-swatch" style="background:radial-gradient(circle,transparent 44%,#a9dcff 46%,transparent 49%),radial-gradient(circle at 34% 34%,#fff 0 1px,transparent 2px),radial-gradient(circle at 66% 58%,#fff 0 1px,transparent 2px),radial-gradient(circle,#1b3c7a,#040a1f);"></div>
+            <span class="opt-card-label">ZODIAC</span>
+          </button>
+          <button class="opt-card" data-cosmetic="eventhorizon" data-group="theme" data-value="eventhorizon">
+            <div class="opt-swatch" style="background:radial-gradient(circle,#000 26%,#fff1d8 30%,#ff9a4a 36%,transparent 48%),radial-gradient(80% 20% at 50% 50%,#ffb45e,#6b2fb0 60%,transparent 80%),#010103;"></div>
+            <span class="opt-card-label">EVENT HORIZON</span>
+          </button>
+          <button class="opt-card" data-cosmetic="tsukuyomi" data-group="theme" data-value="tsukuyomi">
+            <div class="opt-swatch" style="background:radial-gradient(circle at 70% 30%,#fffaf0 0 14%,rgba(255,236,200,.35) 17%,transparent 32%),linear-gradient(180deg,#05061a,#3a2552 62%,#1a1536 63%,#04040e);"></div>
+            <span class="opt-card-label">TSUKUYOMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="terrazzo" data-group="theme" data-value="terrazzo">
+            <div class="opt-swatch" style="background:radial-gradient(circle at 25% 30%,#e8896a 0 9%,transparent 10%),radial-gradient(circle at 70% 60%,#9fb89a 0 12%,transparent 13%),radial-gradient(circle at 45% 80%,#e0b85c 0 6%,transparent 7%),radial-gradient(circle at 82% 22%,#efe3cf 0 7%,transparent 8%),#2a272c;"></div>
+            <span class="opt-card-label">TERRAZZO</span>
+          </button>
+          <button class="opt-card" data-cosmetic="outrun" data-group="theme" data-value="outrun">
+            <div class="opt-swatch" style="background:radial-gradient(circle at 50% 58%,#ffe66d 0 10%,#ff8c42 16%,#ff2a6d 22%,transparent 23%),linear-gradient(180deg,#0d0221,#2b0a4a 45%,#8a1458 57%,#0d0221 58%),repeating-linear-gradient(90deg,transparent 0 9px,#ff2a6d 9px 10px);"></div>
+            <span class="opt-card-label">OUTRUN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="pharaoh" data-group="theme" data-value="pharaoh">
+            <div class="opt-swatch" style="background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(31,63,160,.6) 16px 18px,rgba(231,184,74,.5) 18px 19px),linear-gradient(180deg,#6b4a26,#3a2614);"></div>
+            <span class="opt-card-label">PHARAOH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="overseer" data-group="theme" data-value="overseer">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/overseer.jpg') center/cover no-repeat,#07040b;"></div>
+            <span class="opt-card-label">OVERSEER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="prismaticvoid" data-group="theme" data-value="prismaticvoid">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/prismaticvoid.jpg') center/cover no-repeat,#030208;"></div>
+            <span class="opt-card-label">PRISMATIC VOID</span>
+          </button>
+          <button class="opt-card" data-cosmetic="koipond" data-group="theme" data-value="koipond">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/koipond.jpg') center/cover no-repeat,#04201c;"></div>
+            <span class="opt-card-label">KOI POND</span>
+          </button>
+          <button class="opt-card" data-cosmetic="fireflymeadow" data-group="theme" data-value="fireflymeadow">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/fireflymeadow.jpg') center/cover no-repeat,#080b1d;"></div>
+            <span class="opt-card-label">FIREFLY MEADOW</span>
+          </button>
+          <button class="opt-card" data-cosmetic="butterflygarden" data-group="theme" data-value="butterflygarden">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/butterflygarden.jpg') center/cover no-repeat,#1c2a1c;"></div>
+            <span class="opt-card-label">BUTTERFLY GARDEN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="forestspirits" data-group="theme" data-value="forestspirits">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/forestspirits.jpg') center/cover no-repeat,#07110d;"></div>
+            <span class="opt-card-label">FOREST SPIRITS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cozycats" data-group="theme" data-value="cozycats">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/cozycats.jpg') center/cover no-repeat,#1c130f;"></div>
+            <span class="opt-card-label">COZY CATS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="winterbirds" data-group="theme" data-value="winterbirds">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/winterbirds.jpg') center/cover no-repeat,#0d1428;"></div>
+            <span class="opt-card-label">WINTER BIRDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="murmuration" data-group="theme" data-value="murmuration">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/murmuration.jpg') center/cover no-repeat,#1a0d26;"></div>
+            <span class="opt-card-label">STARLING MURMURATION</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glowingtide" data-group="theme" data-value="glowingtide">
+            <div class="opt-swatch" style="background:url('/images/backgrounds/spin/glowingtide.jpg') center/cover no-repeat,#060c1c;"></div>
+            <span class="opt-card-label">GLOWING TIDE</span>
+          </button>
+        </div>
+        </section>
+
+        <section class="opt-pane" data-pane="border" role="tabpanel" hidden>
+        <div class="opt-grid" id="group-border">
+          <button class="opt-card" data-group="border" data-value="none">
+            <div class="opt-swatch" style="background:transparent;border:1px solid var(--panel-border);"></div>
+            <span class="opt-card-label">None</span>
+          </button>
+          <button class="opt-card" data-swatch-color="gold" data-group="border" data-value="gold">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f4c430; --swatch-border:#7a5f10;"></div>
+            <span class="opt-card-label">Gold Trim</span>
+          </button>
+          <button class="opt-card" data-swatch-color="teal" data-group="border" data-value="teal">
+            <div class="opt-swatch border-only" style="--swatch-accent:#2dd4bf; --swatch-border:#157b70;"></div>
+            <span class="opt-card-label">Teal Trim</span>
+          </button>
+          <button class="opt-card bloodweb-card" data-group="border" data-value="blood">
+            <div class="opt-swatch border-only" style="--swatch-accent:#e02c2c; --swatch-border:#7a1a1a;"></div>
+            <span class="opt-card-label">BLOODWEB</span>
+          </button>
+          <button class="opt-card" data-cosmetic="matrixcore" data-group="border" data-value="matrixcore">
+            <div class="opt-swatch border-only" style="--swatch-accent:#00ff41; --swatch-border:#00ff41; border-style:dashed;"></div>
+            <span class="opt-card-label">MATRIX CORE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="neonsakura" data-group="border" data-value="neonsakura">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff6ec7; --swatch-border:#ff6ec7; box-shadow:0 0 6px 0 #ff6ec7aa;"></div>
+            <span class="opt-card-label">NEON SAKURA</span>
+          </button>
+          <button class="opt-card" data-cosmetic="interstellar" data-group="border" data-value="interstellar">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffb347; --swatch-border:#ffb347; box-shadow:0 0 6px 0 #ffb347aa;"></div>
+            <span class="opt-card-label">INTERSTELLAR</span>
+          </button>
+          <button class="opt-card" data-cosmetic="bloodknight" data-group="border" data-value="bloodknight">
+            <div class="opt-swatch border-only" style="--swatch-accent:#b3161f; --swatch-border:#6e0f16; box-shadow:0 0 6px 0 #6e0f16aa;"></div>
+            <span class="opt-card-label">BLOOD KNIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="arcanecosmos" data-group="border" data-value="arcanecosmos">
+            <div class="opt-swatch border-only" style="--swatch-accent:#7c3aed; --swatch-border:#7c3aed; box-shadow:0 0 6px 0 #7c3aedaa;"></div>
+            <span class="opt-card-label">ARCANE COSMOS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ancientwilds" data-group="border" data-value="ancientwilds">
+            <div class="opt-swatch border-only" style="--swatch-accent:#7cb342; --swatch-border:#5c7a3f;"></div>
+            <span class="opt-card-label">ANCIENT WILDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cyberglitch" data-group="border" data-value="cyberglitch">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff2e97; --swatch-border:#d61f7a; box-shadow:0 0 6px 0 #ff2e97aa;"></div>
+            <span class="opt-card-label">CYBER GLITCH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blazingembers" data-group="border" data-value="blazingembers">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff6a00; --swatch-border:#ff6a00; box-shadow:0 0 8px 0 #ff2d1aaa;"></div>
+            <span class="opt-card-label">BLAZING EMBERS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="etchedrunes" data-group="border" data-value="etchedrunes">
+            <div class="opt-swatch border-only" style="--swatch-accent:#6fb4ff; --swatch-border:#1f6bd8; box-shadow:0 0 10px 1px #2f8bffaa;"></div>
+            <span class="opt-card-label">ETCHED RUNES</span>
+          </button>
+          <button class="opt-card" data-cosmetic="stormcaller" data-group="border" data-value="stormcaller">
+            <div class="opt-swatch border-only" style="--swatch-accent:#7df9ff; --swatch-border:#6b4dff; box-shadow:0 0 10px 1px #7df9ffaa;"></div>
+            <span class="opt-card-label">STORMCALLER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="midashoard" data-group="border" data-value="midashoard">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffe38a; --swatch-border:#d4a017; box-shadow:0 0 10px 1px #ffc93caa;"></div>
+            <span class="opt-card-label">MIDAS HOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="holofoil" data-group="border" data-value="holofoil">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffb6e6; --swatch-border:#b9a7ff; box-shadow:0 0 10px 1px #b9a7ffaa;"></div>
+            <span class="opt-card-label">HOLO FOIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glacialshatter" data-group="border" data-value="glacialshatter">
+            <div class="opt-swatch border-only" style="--swatch-accent:#d6f3ff; --swatch-border:#8fd8ff; box-shadow:0 0 10px 1px #8fd8ffaa;"></div>
+            <span class="opt-card-label">GLACIAL SHATTER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="abyssaltide" data-group="border" data-value="abyssaltide">
+            <div class="opt-swatch border-only" style="--swatch-accent:#3ff0e0; --swatch-border:#1fa7c9; box-shadow:0 0 10px 1px #3ff0e088;"></div>
+            <span class="opt-card-label">ABYSSAL TIDE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="solareclipse" data-group="border" data-value="solareclipse">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffc56a; --swatch-border:#8a5a22; box-shadow:0 0 10px 1px #ffc56a88;"></div>
+            <span class="opt-card-label">SOLAR ECLIPSE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="phantomveil" data-group="border" data-value="phantomveil">
+            <div class="opt-swatch border-only" style="--swatch-accent:#cfc6ff; --swatch-border:#5d5689; box-shadow:0 0 10px 1px #cfc6ff88;"></div>
+            <span class="opt-card-label">PHANTOM VEIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="clockwork" data-group="border" data-value="clockwork">
+            <div class="opt-swatch border-only" style="--swatch-accent:#e3b15c; --swatch-border:#8c6230; box-shadow:0 0 10px 1px #e3b15c88;"></div>
+            <span class="opt-card-label">CLOCKWORK</span>
+          </button>
+          <button class="opt-card" data-cosmetic="toxichazard" data-group="border" data-value="toxichazard">
+            <div class="opt-swatch border-only" style="--swatch-accent:#c8ff1f; --swatch-border:#7ea81a; box-shadow:0 0 10px 1px #c8ff1f88;"></div>
+            <span class="opt-card-label">TOXIC HAZARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sourcecode" data-group="border" data-value="sourcecode">
+            <div class="opt-swatch border-only" style="--swatch-accent:#3794ff; --swatch-border:#3a3a3a; box-shadow:0 0 10px 1px #3794ff88;"></div>
+            <span class="opt-card-label">SOURCE CODE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="inkbrush" data-group="border" data-value="inkbrush">
+            <div class="opt-swatch border-only" style="--swatch-accent:#e5463c; --swatch-border:#4a443c; box-shadow:0 0 10px 1px #e5463c88;"></div>
+            <span class="opt-card-label">INK AND BRUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ironsentinel" data-group="border" data-value="ironsentinel">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffb000; --swatch-border:#3a3222; box-shadow:0 0 10px 1px #ffb00088;"></div>
+            <span class="opt-card-label">IRON SENTINEL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="borealis" data-group="border" data-value="borealis">
+            <div class="opt-swatch border-only" style="--swatch-accent:#6dffc7; --swatch-border:#22406a; box-shadow:0 0 10px 1px #6dffc788;"></div>
+            <span class="opt-card-label">AURORA BOREALIS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="lanternfest" data-group="border" data-value="lanternfest">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffb45c; --swatch-border:#6b5236; box-shadow:0 0 10px 1px #ffb45c88;"></div>
+            <span class="opt-card-label">LANTERN FESTIVAL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="openingnight" data-group="border" data-value="openingnight">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f2c96b; --swatch-border:#b8914a; box-shadow:0 0 10px 1px #f2c96b88;"></div>
+            <span class="opt-card-label">OPENING NIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="origami" data-group="border" data-value="origami">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff8b74; --swatch-border:#384578; box-shadow:0 0 10px 1px #ff8b7488;"></div>
+            <span class="opt-card-label">ORIGAMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sugarrush" data-group="border" data-value="sugarrush">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff78bf; --swatch-border:#ff9dd0; box-shadow:0 0 10px 1px #ff78bf88;"></div>
+            <span class="opt-card-label">SUGAR RUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="vinyllounge" data-group="border" data-value="vinyllounge">
+            <div class="opt-swatch border-only" style="--swatch-accent:#e8b55b; --swatch-border:#5c3f25; box-shadow:0 0 10px 1px #e8b55b88;"></div>
+            <span class="opt-card-label">VINYL LOUNGE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="chalkboard" data-group="border" data-value="chalkboard">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f3efd9; --swatch-border:#9aa79f; box-shadow:0 0 10px 1px #f3efd988;"></div>
+            <span class="opt-card-label">CHALKBOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blueprint" data-group="border" data-value="blueprint">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffffff; --swatch-border:#8fbfe8; box-shadow:0 0 10px 1px #ffffff88;"></div>
+            <span class="opt-card-label">BLUEPRINT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="dune" data-group="border" data-value="dune">
+            <div class="opt-swatch border-only" style="--swatch-accent:#eaa55e; --swatch-border:#85603d; box-shadow:0 0 10px 1px #eaa55e88;"></div>
+            <span class="opt-card-label">DUNE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="seraphim" data-group="border" data-value="seraphim">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffe39a; --swatch-border:#6b6388; box-shadow:0 0 10px 1px #ffe39a88;"></div>
+            <span class="opt-card-label">SERAPHIM</span>
+          </button>
+          <button class="opt-card" data-cosmetic="zodiac" data-group="border" data-value="zodiac">
+            <div class="opt-swatch border-only" style="--swatch-accent:#a9dcff; --swatch-border:#2f4a86; box-shadow:0 0 10px 1px #a9dcff88;"></div>
+            <span class="opt-card-label">ZODIAC</span>
+          </button>
+          <button class="opt-card" data-cosmetic="eventhorizon" data-group="border" data-value="eventhorizon">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ffc27a; --swatch-border:#2b2440; box-shadow:0 0 10px 1px #ffc27a88;"></div>
+            <span class="opt-card-label">EVENT HORIZON</span>
+          </button>
+          <button class="opt-card" data-cosmetic="tsukuyomi" data-group="border" data-value="tsukuyomi">
+            <div class="opt-swatch border-only" style="--swatch-accent:#d8e2ff; --swatch-border:#4a4270; box-shadow:0 0 10px 1px #b8c8ff88;"></div>
+            <span class="opt-card-label">TSUKUYOMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="terrazzo" data-group="border" data-value="terrazzo">
+            <div class="opt-swatch border-only" style="--swatch-accent:#e8896a; --swatch-border:#d9c6ad;"></div>
+            <span class="opt-card-label">TERRAZZO</span>
+          </button>
+          <button class="opt-card" data-cosmetic="outrun" data-group="border" data-value="outrun">
+            <div class="opt-swatch border-only" style="--swatch-accent:#05d9e8; --swatch-border:#ff2a6d; box-shadow:0 0 10px 1px #ff2a6d88;"></div>
+            <span class="opt-card-label">OUTRUN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="pharaoh" data-group="border" data-value="pharaoh">
+            <div class="opt-swatch border-only" style="--swatch-accent:#1f3fa0; --swatch-border:#c9962f; box-shadow:0 0 10px 1px #ffa03c66;"></div>
+            <span class="opt-card-label">PHARAOH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="overseer" data-group="border" data-value="overseer">
+            <div class="opt-swatch border-only" style="--swatch-accent:#ff3355; --swatch-border:#4a1a28; box-shadow:0 0 10px 1px #ff335588;"></div>
+            <span class="opt-card-label">OVERSEER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="prismaticvoid" data-group="border" data-value="prismaticvoid">
+            <div class="opt-swatch border-only" style="--swatch-accent:#cdb4ff; --swatch-border:#2c2250; border-image:linear-gradient(135deg,#ff4fd8,#9a6bff,#4fc3ff,#4fffc1,#fff04f,#ff9a4f) 1; box-shadow:0 0 12px 1px #9a6bff88;"></div>
+            <span class="opt-card-label">PRISMATIC VOID</span>
+          </button>
+          <button class="opt-card" data-cosmetic="koipond" data-group="border" data-value="koipond">
+            <div class="opt-swatch border-only" style="--swatch-accent:#7fd8c2; --swatch-border:#2a8a77; border:3px solid transparent; background:linear-gradient(#082622,#082622) padding-box,repeating-linear-gradient(135deg,#1a5e53 0,#2a8a77 8px,#effffa 10px,#2a8a77 12px,#1a5e53 20px) border-box; box-shadow:0 0 10px -2px #5fd0b888;"></div>
+            <span class="opt-card-label">KOI POND</span>
+          </button>
+          <button class="opt-card" data-cosmetic="fireflymeadow" data-group="border" data-value="fireflymeadow">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f2c14e; --swatch-border:#a8c24a; border:3px solid transparent; background:linear-gradient(#0f1328,#0f1328) padding-box,linear-gradient(135deg,#5a4a14,#a8c24a 35%,#fff6c4 50%,#a8c24a 65%,#c9952a) border-box; box-shadow:0 0 10px -2px rgba(226,240,120,.5);"></div>
+            <span class="opt-card-label">FIREFLY MEADOW</span>
+          </button>
+          <button class="opt-card" data-cosmetic="butterflygarden" data-group="border" data-value="butterflygarden">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f2a7cf; --swatch-border:#d48fc4; border:3px solid transparent; background:linear-gradient(#251b2e,#251b2e) padding-box,linear-gradient(135deg,#6a4a8c,#d48fc4 35%,#fff0f8 50%,#d48fc4 65%,#8fc47a) border-box; box-shadow:0 0 10px -2px rgba(242,167,207,.5);"></div>
+            <span class="opt-card-label">BUTTERFLY GARDEN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="forestspirits" data-group="border" data-value="forestspirits">
+            <div class="opt-swatch border-only" style="--swatch-accent:#8fe0b8; --swatch-border:#4a9468; border:3px solid transparent; background:linear-gradient(#0e1b15,#0e1b15) padding-box,linear-gradient(135deg,#1d4a33,#4a9468 35%,#e8fff2 50%,#4a9468 65%,#6dbb92) border-box; box-shadow:0 0 10px -2px rgba(160,240,200,.45);"></div>
+            <span class="opt-card-label">FOREST SPIRITS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cozycats" data-group="border" data-value="cozycats">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f0a24e; --swatch-border:#c9772f; border:3px solid transparent; background:linear-gradient(#2a1d16,#2a1d16) padding-box,linear-gradient(135deg,#6e4220,#c9772f 35%,#fff1d6 50%,#c9772f 65%,#a5622a) border-box; box-shadow:0 0 10px -2px rgba(240,162,78,.5);"></div>
+            <span class="opt-card-label">COZY CATS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="winterbirds" data-group="border" data-value="winterbirds">
+            <div class="opt-swatch border-only" style="--swatch-accent:#a6d4f7; --swatch-border:#93b8dc; border:3px solid transparent; background:linear-gradient(#131b30,#131b30) padding-box,linear-gradient(135deg,#2c3a5c,#93b8dc 35%,#f6faff 50%,#93b8dc 65%,#d4614a) border-box; box-shadow:0 0 10px -2px rgba(166,212,247,.45);"></div>
+            <span class="opt-card-label">WINTER BIRDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="murmuration" data-group="border" data-value="murmuration">
+            <div class="opt-swatch border-only" style="--swatch-accent:#f29a5c; --swatch-border:#c25a72; border:3px solid transparent; background:linear-gradient(#26142f,#26142f) padding-box,linear-gradient(135deg,#3d1f52,#c25a72 35%,#ffe2a8 50%,#c25a72 65%,#e9824f) border-box; box-shadow:0 0 10px -2px rgba(242,140,100,.5);"></div>
+            <span class="opt-card-label">STARLING MURMURATION</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glowingtide" data-group="border" data-value="glowingtide">
+            <div class="opt-swatch border-only" style="--swatch-accent:#3fd6ff; --swatch-border:#1f8fd6; border:3px solid transparent; background:linear-gradient(#0b1528,#0b1528) padding-box,linear-gradient(135deg,#0e3a66,#1f8fd6 35%,#c8f6ff 50%,#1f8fd6 65%,#ff7a5c) border-box; box-shadow:0 0 10px -2px rgba(79,227,255,.5);"></div>
+            <span class="opt-card-label">GLOWING TIDE</span>
+          </button>
+        </div>
+        </section>
+
+        <section class="opt-pane" data-pane="corners" role="tabpanel" hidden>
+        <div class="opt-grid" id="group-corners">
+          <button class="opt-card" data-group="corners" data-value="none">
+            <div class="opt-swatch" style="background:transparent;border:1px solid var(--panel-border);"></div>
+            <span class="opt-card-label">None</span>
+          </button>
+          <button class="opt-card bloodweb-card" data-group="corners" data-value="lshapes">
+            <div class="opt-swatch lshape-preview" style="--swatch-accent:#e02c2c;"></div>
+            <span class="opt-card-label">BLOODWEB</span>
+          </button>
+          <button class="opt-card" data-cosmetic="matrixcore" data-group="corners" data-value="sharp">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#00ff41;"></div>
+            <span class="opt-card-label">MATRIX CORE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="neonsakura" data-group="corners" data-value="round">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ff6ec7;"></div>
+            <span class="opt-card-label">NEON SAKURA</span>
+          </button>
+          <button class="opt-card" data-cosmetic="interstellar" data-group="corners" data-value="cut">
+            <div class="opt-swatch cut-preview" style="--swatch-accent:#ffb347;"></div>
+            <span class="opt-card-label">INTERSTELLAR</span>
+          </button>
+          <button class="opt-card" data-cosmetic="bloodknight" data-group="corners" data-value="bk-sharp">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#b3161f;"></div>
+            <span class="opt-card-label">BLOOD KNIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="arcanecosmos" data-group="corners" data-value="ac-round">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#7c3aed;"></div>
+            <span class="opt-card-label">ARCANE COSMOS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ancientwilds" data-group="corners" data-value="aw-cut">
+            <div class="opt-swatch cut-preview" style="--swatch-accent:#7cb342;"></div>
+            <span class="opt-card-label">ANCIENT WILDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cyberglitch" data-group="corners" data-value="cg-jagged">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ff2e97;"></div>
+            <span class="opt-card-label">CYBER GLITCH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blazingembers" data-group="corners" data-value="be-ember">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ff6a00;"></div>
+            <span class="opt-card-label">BLAZING EMBERS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="etchedrunes" data-group="corners" data-value="er-chisel">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#2f8bff;"></div>
+            <span class="opt-card-label">ETCHED RUNES</span>
+          </button>
+          <button class="opt-card" data-cosmetic="stormcaller" data-group="corners" data-value="sc-fork">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#6b4dff;"></div>
+            <span class="opt-card-label">STORMCALLER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="midashoard" data-group="corners" data-value="mh-vault">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#d4a017;"></div>
+            <span class="opt-card-label">MIDAS HOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="holofoil" data-group="corners" data-value="hf-card">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#b9a7ff;"></div>
+            <span class="opt-card-label">HOLO FOIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glacialshatter" data-group="corners" data-value="gs-shard">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#8fd8ff;"></div>
+            <span class="opt-card-label">GLACIAL SHATTER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="abyssaltide" data-group="corners" data-value="at-crest">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#3ff0e0;"></div>
+            <span class="opt-card-label">ABYSSAL TIDE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="solareclipse" data-group="corners" data-value="se-rim">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ffc56a;"></div>
+            <span class="opt-card-label">SOLAR ECLIPSE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="phantomveil" data-group="corners" data-value="pv-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#cfc6ff;"></div>
+            <span class="opt-card-label">PHANTOM VEIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="clockwork" data-group="corners" data-value="cw-chamfer">
+            <div class="opt-swatch cut-preview" style="--swatch-accent:#e3b15c;"></div>
+            <span class="opt-card-label">CLOCKWORK</span>
+          </button>
+          <button class="opt-card" data-cosmetic="toxichazard" data-group="corners" data-value="th-clip">
+            <div class="opt-swatch cut-preview" style="--swatch-accent:#c8ff1f;"></div>
+            <span class="opt-card-label">TOXIC HAZARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sourcecode" data-group="corners" data-value="sc-pane">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#3794ff;"></div>
+            <span class="opt-card-label">SOURCE CODE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="inkbrush" data-group="corners" data-value="ib-brush">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#e5463c;"></div>
+            <span class="opt-card-label">INK AND BRUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ironsentinel" data-group="corners" data-value="is-bracket">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ffb000;"></div>
+            <span class="opt-card-label">IRON SENTINEL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="borealis" data-group="corners" data-value="br-edge">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#6dffc7;"></div>
+            <span class="opt-card-label">AURORA BOREALIS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="lanternfest" data-group="corners" data-value="lf-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ffb45c;"></div>
+            <span class="opt-card-label">LANTERN FESTIVAL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="openingnight" data-group="corners" data-value="on-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f2c96b;"></div>
+            <span class="opt-card-label">OPENING NIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="origami" data-group="corners" data-value="or-fold">
+            <div class="opt-swatch cut-preview" style="--swatch-accent:#ff8b74;"></div>
+            <span class="opt-card-label">ORIGAMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sugarrush" data-group="corners" data-value="sr-round">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ff78bf;"></div>
+            <span class="opt-card-label">SUGAR RUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="vinyllounge" data-group="corners" data-value="vl-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#e8b55b;"></div>
+            <span class="opt-card-label">VINYL LOUNGE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="chalkboard" data-group="corners" data-value="ck-slate">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#f3efd9;"></div>
+            <span class="opt-card-label">CHALKBOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blueprint" data-group="corners" data-value="bp-square">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ffffff;"></div>
+            <span class="opt-card-label">BLUEPRINT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="dune" data-group="corners" data-value="du-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#eaa55e;"></div>
+            <span class="opt-card-label">DUNE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="seraphim" data-group="corners" data-value="sp-halo">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ffe39a;"></div>
+            <span class="opt-card-label">SERAPHIM</span>
+          </button>
+          <button class="opt-card" data-cosmetic="zodiac" data-group="corners" data-value="zd-chart">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#a9dcff;"></div>
+            <span class="opt-card-label">ZODIAC</span>
+          </button>
+          <button class="opt-card" data-cosmetic="eventhorizon" data-group="corners" data-value="eh-rim">
+            <div class="opt-swatch sharp-preview" style="--swatch-accent:#ffc27a;"></div>
+            <span class="opt-card-label">EVENT HORIZON</span>
+          </button>
+          <button class="opt-card" data-cosmetic="tsukuyomi" data-group="corners" data-value="ty-lacquer">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f5c77e;"></div>
+            <span class="opt-card-label">TSUKUYOMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="terrazzo" data-group="corners" data-value="tz-round">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#e8896a;"></div>
+            <span class="opt-card-label">TERRAZZO</span>
+          </button>
+          <button class="opt-card" data-cosmetic="outrun" data-group="corners" data-value="or-sharp">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ff2a6d;"></div>
+            <span class="opt-card-label">OUTRUN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="pharaoh" data-group="corners" data-value="ph-square">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#e7b84a;"></div>
+            <span class="opt-card-label">PHARAOH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="overseer" data-group="corners" data-value="ov-bracket">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ff3355;"></div>
+            <span class="opt-card-label">OVERSEER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="prismaticvoid" data-group="corners" data-value="prv-prism">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#cdb4ff;"></div>
+            <span class="opt-card-label">PRISMATIC VOID</span>
+          </button>
+          <button class="opt-card" data-cosmetic="koipond" data-group="corners" data-value="kp-pebble">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#ff8a3d;"></div>
+            <span class="opt-card-label">KOI POND</span>
+          </button>
+          <button class="opt-card" data-cosmetic="fireflymeadow" data-group="corners" data-value="ffm-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f2c14e;"></div>
+            <span class="opt-card-label">FIREFLY MEADOW</span>
+          </button>
+          <button class="opt-card" data-cosmetic="butterflygarden" data-group="corners" data-value="bgd-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f2a7cf;"></div>
+            <span class="opt-card-label">BUTTERFLY GARDEN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="forestspirits" data-group="corners" data-value="fsp-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#8fe0b8;"></div>
+            <span class="opt-card-label">FOREST SPIRITS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cozycats" data-group="corners" data-value="ccat-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f0a24e;"></div>
+            <span class="opt-card-label">COZY CATS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="winterbirds" data-group="corners" data-value="wbd-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#a6d4f7;"></div>
+            <span class="opt-card-label">WINTER BIRDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="murmuration" data-group="corners" data-value="smu-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#f29a5c;"></div>
+            <span class="opt-card-label">STARLING MURMURATION</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glowingtide" data-group="corners" data-value="gtd-soft">
+            <div class="opt-swatch round-preview" style="--swatch-accent:#3fd6ff;"></div>
+            <span class="opt-card-label">GLOWING TIDE</span>
+          </button>
+        </div>
+        </section>
+
+        <section class="opt-pane" data-pane="name" role="tabpanel" hidden>
+        <div class="opt-grid cols-3" id="group-name">
+          <button class="opt-card" data-swatch-color="gold" data-group="name" data-value="gold">
+            <div class="name-dot-row" style="--dot-color:#f4c430;"><span class="name-dot"></span><span class="opt-card-label">Gold</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="teal" data-group="name" data-value="teal">
+            <div class="name-dot-row" style="--dot-color:#2dd4bf;"><span class="name-dot"></span><span class="opt-card-label">Teal</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="aurora" data-group="name" data-value="aurora">
+            <div class="name-dot-row" style="--dot-color:#5ee7ff;"><span class="name-dot"></span><span class="opt-card-label">Aurora</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="cream" data-group="name" data-value="cream">
+            <div class="name-dot-row" style="--dot-color:#f2ecd8;"><span class="name-dot"></span><span class="opt-card-label">Cream</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="white" data-group="name" data-value="white">
+            <div class="name-dot-row" style="--dot-color:#ffffff;"><span class="name-dot"></span><span class="opt-card-label">White</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="crimson" data-group="name" data-value="crimson">
+            <div class="name-dot-row" style="--dot-color:#e0303f;"><span class="name-dot"></span><span class="opt-card-label">Crimson</span></div>
+          </button>
+          <button class="opt-card" data-swatch-color="violet" data-group="name" data-value="violet">
+            <div class="name-dot-row" style="--dot-color:#a463f2;"><span class="name-dot"></span><span class="opt-card-label">Violet</span></div>
+          </button>
+          <button class="opt-card blood-name" data-group="name" data-value="bloodweb">
+            <div class="name-dot-row" style="--dot-color:#ff3b3b;"><span class="name-dot"></span><span class="opt-card-label">BLOODWEB</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="matrixcore" data-group="name" data-value="matrixcore">
+            <div class="name-dot-row" style="--dot-color:#00ff41;"><span class="name-dot"></span><span class="opt-card-label">MATRIX CORE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="neonsakura" data-group="name" data-value="neonsakura">
+            <div class="name-dot-row" style="--dot-color:#ff6ec7;"><span class="name-dot"></span><span class="opt-card-label">NEON SAKURA</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="interstellar" data-group="name" data-value="interstellar">
+            <div class="name-dot-row" style="--dot-color:#ffb347;"><span class="name-dot"></span><span class="opt-card-label">INTERSTELLAR</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="bloodknight" data-group="name" data-value="bloodknight">
+            <div class="name-dot-row" style="--dot-color:#e04a42;"><span class="name-dot"></span><span class="opt-card-label">BLOOD KNIGHT</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="arcanecosmos" data-group="name" data-value="arcanecosmos">
+            <div class="name-dot-row" style="--dot-color:#22d3ee;"><span class="name-dot"></span><span class="opt-card-label">ARCANE COSMOS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="ancientwilds" data-group="name" data-value="ancientwilds">
+            <div class="name-dot-row" style="--dot-color:#7cb342;"><span class="name-dot"></span><span class="opt-card-label">ANCIENT WILDS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="cyberglitch" data-group="name" data-value="cyberglitch">
+            <div class="name-dot-row" style="--dot-color:#00fff9;"><span class="name-dot"></span><span class="opt-card-label">CYBER GLITCH</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="blazingembers" data-group="name" data-value="blazingembers">
+            <div class="name-dot-row" style="--dot-color:#ff7a18;"><span class="name-dot"></span><span class="opt-card-label">BLAZING EMBERS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="etchedrunes" data-group="name" data-value="etchedrunes">
+            <div class="name-dot-row" style="--dot-color:#6fb4ff;"><span class="name-dot"></span><span class="opt-card-label">ETCHED RUNES</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="stormcaller" data-group="name" data-value="stormcaller">
+            <div class="name-dot-row" style="--dot-color:#9feaff;"><span class="name-dot"></span><span class="opt-card-label">STORMCALLER</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="midashoard" data-group="name" data-value="midashoard">
+            <div class="name-dot-row" style="--dot-color:#ffd766;"><span class="name-dot"></span><span class="opt-card-label">MIDAS HOARD</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="holofoil" data-group="name" data-value="holofoil">
+            <div class="name-dot-row" style="--dot-color:#d9c8ff;"><span class="name-dot"></span><span class="opt-card-label">HOLO FOIL</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="glacialshatter" data-group="name" data-value="glacialshatter">
+            <div class="name-dot-row" style="--dot-color:#cdefff;"><span class="name-dot"></span><span class="opt-card-label">GLACIAL SHATTER</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="abyssaltide" data-group="name" data-value="abyssaltide">
+            <div class="name-dot-row" style="--dot-color:#7ff3ea;"><span class="name-dot"></span><span class="opt-card-label">ABYSSAL TIDE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="solareclipse" data-group="name" data-value="solareclipse">
+            <div class="name-dot-row" style="--dot-color:#ffd48a;"><span class="name-dot"></span><span class="opt-card-label">SOLAR ECLIPSE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="phantomveil" data-group="name" data-value="phantomveil">
+            <div class="name-dot-row" style="--dot-color:#ddd6ff;"><span class="name-dot"></span><span class="opt-card-label">PHANTOM VEIL</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="clockwork" data-group="name" data-value="clockwork">
+            <div class="name-dot-row" style="--dot-color:#e8c07a;"><span class="name-dot"></span><span class="opt-card-label">CLOCKWORK</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="toxichazard" data-group="name" data-value="toxichazard">
+            <div class="name-dot-row" style="--dot-color:#d4ff3a;"><span class="name-dot"></span><span class="opt-card-label">TOXIC HAZARD</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="sourcecode" data-group="name" data-value="sourcecode">
+            <div class="name-dot-row" style="--dot-color:#9cdcfe;"><span class="name-dot"></span><span class="opt-card-label">SOURCE CODE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="inkbrush" data-group="name" data-value="inkbrush">
+            <div class="name-dot-row" style="--dot-color:#efe9dc;"><span class="name-dot"></span><span class="opt-card-label">INK AND BRUSH</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="ironsentinel" data-group="name" data-value="ironsentinel">
+            <div class="name-dot-row" style="--dot-color:#ffc53d;"><span class="name-dot"></span><span class="opt-card-label">IRON SENTINEL</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="borealis" data-group="name" data-value="borealis">
+            <div class="name-dot-row" style="--dot-color:#6dffc7;"><span class="name-dot"></span><span class="opt-card-label">AURORA BOREALIS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="lanternfest" data-group="name" data-value="lanternfest">
+            <div class="name-dot-row" style="--dot-color:#ffc27a;"><span class="name-dot"></span><span class="opt-card-label">LANTERN FESTIVAL</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="openingnight" data-group="name" data-value="openingnight">
+            <div class="name-dot-row" style="--dot-color:#fff0d0;"><span class="name-dot"></span><span class="opt-card-label">OPENING NIGHT</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="origami" data-group="name" data-value="origami">
+            <div class="name-dot-row" style="--dot-color:#ff9a85;"><span class="name-dot"></span><span class="opt-card-label">ORIGAMI</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="sugarrush" data-group="name" data-value="sugarrush">
+            <div class="name-dot-row" style="--dot-color:#ff78bf;"><span class="name-dot"></span><span class="opt-card-label">SUGAR RUSH</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="vinyllounge" data-group="name" data-value="vinyllounge">
+            <div class="name-dot-row" style="--dot-color:#ffd48a;"><span class="name-dot"></span><span class="opt-card-label">VINYL LOUNGE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="chalkboard" data-group="name" data-value="chalkboard">
+            <div class="name-dot-row" style="--dot-color:#f6e38f;"><span class="name-dot"></span><span class="opt-card-label">CHALKBOARD</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="blueprint" data-group="name" data-value="blueprint">
+            <div class="name-dot-row" style="--dot-color:#a6e4ff;"><span class="name-dot"></span><span class="opt-card-label">BLUEPRINT</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="dune" data-group="name" data-value="dune">
+            <div class="name-dot-row" style="--dot-color:#f5b779;"><span class="name-dot"></span><span class="opt-card-label">DUNE</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="seraphim" data-group="name" data-value="seraphim">
+            <div class="name-dot-row" style="--dot-color:#ffe39a;"><span class="name-dot"></span><span class="opt-card-label">SERAPHIM</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="zodiac" data-group="name" data-value="zodiac">
+            <div class="name-dot-row" style="--dot-color:#a9dcff;"><span class="name-dot"></span><span class="opt-card-label">ZODIAC</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="eventhorizon" data-group="name" data-value="eventhorizon">
+            <div class="name-dot-row" style="--dot-color:#ffc27a;"><span class="name-dot"></span><span class="opt-card-label">EVENT HORIZON</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="tsukuyomi" data-group="name" data-value="tsukuyomi">
+            <div class="name-dot-row" style="--dot-color:#f5c77e;"><span class="name-dot"></span><span class="opt-card-label">TSUKUYOMI</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="terrazzo" data-group="name" data-value="terrazzo">
+            <div class="name-dot-row" style="--dot-color:#e8896a;"><span class="name-dot"></span><span class="opt-card-label">TERRAZZO</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="outrun" data-group="name" data-value="outrun">
+            <div class="name-dot-row" style="--dot-color:#ff8c42;"><span class="name-dot"></span><span class="opt-card-label">OUTRUN</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="pharaoh" data-group="name" data-value="pharaoh">
+            <div class="name-dot-row" style="--dot-color:#e7b84a;"><span class="name-dot"></span><span class="opt-card-label">PHARAOH</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="overseer" data-group="name" data-value="overseer">
+            <div class="name-dot-row" style="--dot-color:#ff3355;"><span class="name-dot"></span><span class="opt-card-label">OVERSEER</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="prismaticvoid" data-group="name" data-value="prismaticvoid">
+            <div class="name-dot-row" style="--dot-color:#cdb4ff;"><span class="name-dot" style="background:conic-gradient(#ff4fd8,#9a6bff,#4fc3ff,#4fffc1,#fff04f,#ff9a4f,#ff4fd8);"></span><span class="opt-card-label">PRISMATIC VOID</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="koipond" data-group="name" data-value="koipond">
+            <div class="name-dot-row" style="--dot-color:#ff8a3d;"><span class="name-dot" style="background:linear-gradient(135deg,#ff6a2c,#ffd9b0 50%,#e8452c);"></span><span class="opt-card-label">KOI POND</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="fireflymeadow" data-group="name" data-value="fireflymeadow">
+            <div class="name-dot-row" style="--dot-color:#f2c14e;"><span class="name-dot" style="background:linear-gradient(135deg,#a8761e,#fff0b0 50%,#f2c14e);"></span><span class="opt-card-label">FIREFLY MEADOW</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="butterflygarden" data-group="name" data-value="butterflygarden">
+            <div class="name-dot-row" style="--dot-color:#c99be8;"><span class="name-dot" style="background:linear-gradient(135deg,#d9649f,#efe4ff 50%,#c99be8);"></span><span class="opt-card-label">BUTTERFLY GARDEN</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="forestspirits" data-group="name" data-value="forestspirits">
+            <div class="name-dot-row" style="--dot-color:#8fd8a8;"><span class="name-dot" style="background:linear-gradient(135deg,#4f8a4a,#dcfff0 50%,#8fd8a8);"></span><span class="opt-card-label">FOREST SPIRITS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="cozycats" data-group="name" data-value="cozycats">
+            <div class="name-dot-row" style="--dot-color:#f0a24e;"><span class="name-dot" style="background:linear-gradient(135deg,#c9651f,#fbe6c4 50%,#f0a24e);"></span><span class="opt-card-label">COZY CATS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="winterbirds" data-group="name" data-value="winterbirds">
+            <div class="name-dot-row" style="--dot-color:#a9d4f6;"><span class="name-dot" style="background:linear-gradient(135deg,#5f8fc6,#f3f9ff 50%,#a9d4f6);"></span><span class="opt-card-label">WINTER BIRDS</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="murmuration" data-group="name" data-value="murmuration">
+            <div class="name-dot-row" style="--dot-color:#e06a8a;"><span class="name-dot" style="background:linear-gradient(135deg,#e8743f,#ffe3a3 50%,#e06a8a);"></span><span class="opt-card-label">STARLING MURMURATION</span></div>
+          </button>
+          <button class="opt-card" data-cosmetic="glowingtide" data-group="name" data-value="glowingtide">
+            <div class="name-dot-row" style="--dot-color:#3fd6ff;"><span class="name-dot" style="background:linear-gradient(135deg,#1e4fd8,#dff6ff 50%,#3fd6ff);"></span><span class="opt-card-label">GLOWING TIDE</span></div>
+          </button>
+        </div>
+        </section>
+
+        <section class="opt-pane" data-pane="font" role="tabpanel" hidden>
+        <div class="opt-grid cols-3" id="group-font">
+          <button class="opt-card" data-group="font" data-value="kode">
+            <span class="opt-card-label" style="font-family:'Kode Mono','Consolas',monospace;">Kode Mono</span>
+          </button>
+          <button class="opt-card bloodweb-card" data-group="font" data-value="newrocker">
+            <span class="opt-card-label" style="font-family:'New Rocker','Georgia',serif;">BLOODWEB</span>
+          </button>
+          <button class="opt-card" data-cosmetic="matrixcore" data-group="font" data-value="firacode">
+            <span class="opt-card-label" style="font-family:'Fira Code','Consolas',monospace;">MATRIX CORE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="neonsakura" data-group="font" data-value="dotgothic16">
+            <span class="opt-card-label" style="font-family:'DotGothic16','Consolas',monospace;">NEON SAKURA</span>
+          </button>
+          <button class="opt-card" data-cosmetic="interstellar" data-group="font" data-value="orbitron">
+            <span class="opt-card-label" style="font-family:'Orbitron','Consolas',sans-serif;">INTERSTELLAR</span>
+          </button>
+          <button class="opt-card" data-cosmetic="bloodknight" data-group="font" data-value="cinzel">
+            <span class="opt-card-label" style="font-family:'Cinzel','Georgia',serif;">BLOOD KNIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="arcanecosmos" data-group="font" data-value="exo2">
+            <span class="opt-card-label" style="font-family:'Exo 2','Consolas',sans-serif;">ARCANE COSMOS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ancientwilds" data-group="font" data-value="rajdhani">
+            <span class="opt-card-label" style="font-family:'Rajdhani','Consolas',sans-serif;">ANCIENT WILDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cyberglitch" data-group="font" data-value="rubikglitch">
+            <span class="opt-card-label" style="font-family:'Rubik Glitch','Share Tech Mono',monospace;">CYBER GLITCH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blazingembers" data-group="font" data-value="blazingembers">
+            <span class="opt-card-label" style="font-family:'JB Syne Tactile','Georgia',serif;">BLAZING EMBERS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="etchedrunes" data-group="font" data-value="etchedrunes">
+            <span class="opt-card-label" style="font-family:'Almendra SC','Georgia',serif;">ETCHED RUNES</span>
+          </button>
+          <button class="opt-card" data-cosmetic="stormcaller" data-group="font" data-value="stormcaller">
+            <span class="opt-card-label" style="font-family:'Russo One','Arial Black',sans-serif;">STORMCALLER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="midashoard" data-group="font" data-value="midashoard">
+            <span class="opt-card-label" style="font-family:'Marcellus SC','Georgia',serif;">MIDAS HOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="holofoil" data-group="font" data-value="holofoil">
+            <span class="opt-card-label" style="font-family:'JB Unbounded','Segoe UI',sans-serif;">HOLO FOIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glacialshatter" data-group="font" data-value="glacialshatter">
+            <span class="opt-card-label" style="font-family:'Josefin Sans','Segoe UI',sans-serif;">GLACIAL SHATTER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="abyssaltide" data-group="font" data-value="abyssaltide">
+            <span class="opt-card-label" style="font-family:'JB Comfortaa','Trebuchet MS',sans-serif;">ABYSSAL TIDE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="solareclipse" data-group="font" data-value="solareclipse">
+            <span class="opt-card-label" style="font-family:'Julius Sans One','Trebuchet MS',sans-serif;">SOLAR ECLIPSE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="phantomveil" data-group="font" data-value="phantomveil">
+            <span class="opt-card-label" style="font-family:'IM Fell English SC','Georgia',serif;">PHANTOM VEIL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="clockwork" data-group="font" data-value="clockwork">
+            <span class="opt-card-label" style="font-family:'Special Elite','Courier New',monospace;">CLOCKWORK</span>
+          </button>
+          <button class="opt-card" data-cosmetic="toxichazard" data-group="font" data-value="toxichazard">
+            <span class="opt-card-label" style="font-family:'JB Black Ops One',Impact,sans-serif;">TOXIC HAZARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sourcecode" data-group="font" data-value="sourcecode">
+            <span class="opt-card-label" style="font-family:Consolas,'JB Cascadia Mono',monospace;">SOURCE CODE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="inkbrush" data-group="font" data-value="inkbrush">
+            <span class="opt-card-label" style="font-family:'Shippori Mincho',Georgia,serif;">INK AND BRUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="ironsentinel" data-group="font" data-value="ironsentinel">
+            <span class="opt-card-label" style="font-family:'Chakra Petch','Segoe UI',sans-serif;">IRON SENTINEL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="borealis" data-group="font" data-value="borealis">
+            <span class="opt-card-label" style="font-family:Lexend,'Segoe UI',sans-serif;">AURORA BOREALIS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="lanternfest" data-group="font" data-value="lanternfest">
+            <span class="opt-card-label" style="font-family:Spectral,Georgia,serif;">LANTERN FESTIVAL</span>
+          </button>
+          <button class="opt-card" data-cosmetic="openingnight" data-group="font" data-value="openingnight">
+            <span class="opt-card-label" style="font-family:'Playfair Display',Georgia,serif;">OPENING NIGHT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="origami" data-group="font" data-value="origami">
+            <span class="opt-card-label" style="font-family:'Zen Maru Gothic','Trebuchet MS',sans-serif;">ORIGAMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="sugarrush" data-group="font" data-value="sugarrush">
+            <span class="opt-card-label" style="font-family:Fredoka,'Trebuchet MS',sans-serif;">SUGAR RUSH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="vinyllounge" data-group="font" data-value="vinyllounge">
+            <span class="opt-card-label" style="font-family:Righteous,'Trebuchet MS',sans-serif;">VINYL LOUNGE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="chalkboard" data-group="font" data-value="chalkboard">
+            <span class="opt-card-label" style="font-family:'Patrick Hand','Comic Sans MS',cursive;">CHALKBOARD</span>
+          </button>
+          <button class="opt-card" data-cosmetic="blueprint" data-group="font" data-value="blueprint">
+            <span class="opt-card-label" style="font-family:'Architects Daughter','Segoe Print',cursive;">BLUEPRINT</span>
+          </button>
+          <button class="opt-card" data-cosmetic="dune" data-group="font" data-value="dune">
+            <span class="opt-card-label" style="font-family:'Tenor Sans','Gill Sans',sans-serif;">DUNE</span>
+          </button>
+          <button class="opt-card" data-cosmetic="seraphim" data-group="font" data-value="seraphim">
+            <span class="opt-card-label" style="font-family:'Cormorant SC',Georgia,serif;">SERAPHIM</span>
+          </button>
+          <button class="opt-card" data-cosmetic="zodiac" data-group="font" data-value="zodiac">
+            <span class="opt-card-label" style="font-family:'Marcellus SC',Georgia,serif;">ZODIAC</span>
+          </button>
+          <button class="opt-card" data-cosmetic="eventhorizon" data-group="font" data-value="eventhorizon">
+            <span class="opt-card-label" style="font-family:Michroma,'Trebuchet MS',sans-serif;">EVENT HORIZON</span>
+          </button>
+          <button class="opt-card" data-cosmetic="tsukuyomi" data-group="font" data-value="tsukuyomi">
+            <span class="opt-card-label" style="font-family:'Zen Old Mincho',Georgia,serif;">TSUKUYOMI</span>
+          </button>
+          <button class="opt-card" data-cosmetic="terrazzo" data-group="font" data-value="terrazzo">
+            <span class="opt-card-label" style="font-family:'Fraunces',Georgia,serif;">TERRAZZO</span>
+          </button>
+          <button class="opt-card" data-cosmetic="outrun" data-group="font" data-value="outrun">
+            <span class="opt-card-label" style="font-family:'Audiowide',sans-serif;">OUTRUN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="pharaoh" data-group="font" data-value="pharaoh">
+            <span class="opt-card-label" style="font-family:'Cinzel Decorative',serif;">PHARAOH</span>
+          </button>
+          <button class="opt-card" data-cosmetic="overseer" data-group="font" data-value="overseer">
+            <span class="opt-card-label" style="font-family:'Oxanium',sans-serif;">OVERSEER</span>
+          </button>
+          <button class="opt-card" data-cosmetic="prismaticvoid" data-group="font" data-value="prismaticvoid">
+            <span class="opt-card-label" style="font-family:'Syncopate',sans-serif;">PRISMATIC VOID</span>
+          </button>
+          <button class="opt-card" data-cosmetic="koipond" data-group="font" data-value="koipond">
+            <span class="opt-card-label" style="font-family:'Kaisei Decol',serif;">KOI POND</span>
+          </button>
+          <button class="opt-card" data-cosmetic="fireflymeadow" data-group="font" data-value="fireflymeadow">
+            <span class="opt-card-label" style="font-family:'Lora',serif;">FIREFLY MEADOW</span>
+          </button>
+          <button class="opt-card" data-cosmetic="butterflygarden" data-group="font" data-value="butterflygarden">
+            <span class="opt-card-label" style="font-family:'Quicksand',sans-serif;">BUTTERFLY GARDEN</span>
+          </button>
+          <button class="opt-card" data-cosmetic="forestspirits" data-group="font" data-value="forestspirits">
+            <span class="opt-card-label" style="font-family:'Nunito',sans-serif;">FOREST SPIRITS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="cozycats" data-group="font" data-value="cozycats">
+            <span class="opt-card-label" style="font-family:'Nunito',sans-serif;">COZY CATS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="winterbirds" data-group="font" data-value="winterbirds">
+            <span class="opt-card-label" style="font-family:'Lora',serif;">WINTER BIRDS</span>
+          </button>
+          <button class="opt-card" data-cosmetic="murmuration" data-group="font" data-value="murmuration">
+            <span class="opt-card-label" style="font-family:'Exo 2',sans-serif;">STARLING MURMURATION</span>
+          </button>
+          <button class="opt-card" data-cosmetic="glowingtide" data-group="font" data-value="glowingtide">
+            <span class="opt-card-label" style="font-family:'Exo 2',sans-serif;">GLOWING TIDE</span>
+          </button>
+        </div>
+        </section>
+
+        <section class="opt-pane" data-pane="sliders" role="tabpanel" hidden>
+        <p class="opt-subsection-title">Panel Transparency</p>
+        <div class="opacity-slider-row">
+          <input type="range" id="panel-opacity-slider" min="50" max="100" step="5" value="100">
+          <span class="opacity-slider-value" id="panel-opacity-value">100%</span>
+        </div>
+
+        <p class="opt-subsection-title" id="bg-blur-title" hidden>Background Blur</p>
+        <div class="opacity-slider-row" id="bg-blur-row" hidden>
+          <input type="range" id="bg-blur-slider" min="0" max="30" step="1" value="0">
+          <span class="opacity-slider-value" id="bg-blur-value">0%</span>
+        </div>
+
+        <p class="opt-subsection-title">Text Size</p>
+        <div class="opacity-slider-row">
+          <input type="range" id="font-scale-slider" min="90" max="120" step="5" value="100" aria-label="Text size">
+          <span class="opacity-slider-value" id="font-scale-value">100%</span>
+        </div>
+        </section>
+      </div>
+
+      <div class="opt-look" aria-label="Your look">
+        <span class="opt-look-title">Your look</span>
+        <button type="button" class="look-chip" data-goto="theme"><span>Theme</span><b data-look="theme"></b></button>
+        <button type="button" class="look-chip" data-goto="border"><span>Border</span><b data-look="border"></b></button>
+        <button type="button" class="look-chip" data-goto="corners"><span>Corners</span><b data-look="corners"></b></button>
+        <button type="button" class="look-chip" data-goto="name"><span>Color</span><b data-look="name"></b></button>
+        <button type="button" class="look-chip" data-goto="font"><span>Font</span><b data-look="font"></b></button>
+      </div>
+    </div>
+  </div>

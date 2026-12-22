@@ -1,0 +1,28 @@
+  <%# =========================== MODAL: CHANGELOG =========================== %>
+  <div class="modal-overlay" id="changelog-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Changelog</h3>
+        <button class="modal-close" id="changelog-close">✕</button>
+      </div>
+
+      <div class="opt-section" id="changelog-list-section">
+        <div id="changelog-list"></div>
+        <p class="db-hint" id="changelog-error" style="color:#ff6b6b; display:none;"></p>
+      </div>
+
+      <%# ADMIN ONLY: hidden by default, shown by JS when SESSION.isAdmin %>
+      <div class="opt-section" id="changelog-admin-section" style="display:none;">
+        <p class="opt-section-title" style="color:#ff5b5b;">ADD ENTRY</p>
+        <form id="changelog-add-form">
+          <input type="text" class="login-input modal-field-input" id="changelog-title-input" placeholder="Title" maxlength="120" autocomplete="off">
+          <textarea class="notes-textarea modal-field-textarea" id="changelog-description-input" placeholder="What changed…" maxlength="4000" style="margin-top:10px;"></textarea>
+          <div class="modal-actions">
+            <button type="submit" class="login-btn modal-primary-btn" id="changelog-submit">Post Entry</button>
+          </div>
+        </form>
+        <p class="db-hint" id="changelog-admin-error" style="color:#ff6b6b; display:none;"></p>
+      </div>
+
+    </div>
+  </div>

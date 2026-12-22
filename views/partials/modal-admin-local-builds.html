@@ -1,0 +1,63 @@
+  <%# =========================== MODAL: ADMIN - USER'S LOCAL BUILDS =========================== %>
+  <div class="modal-overlay" id="admin-local-builds-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="admin-local-builds-title">User's Local Builds</h3>
+        <button class="modal-close" id="admin-local-builds-close">✕</button>
+      </div>
+
+      <p class="db-hint" id="admin-local-builds-subhead"></p>
+
+      <div class="opt-section">
+        <div class="local-builds-list" id="admin-local-builds-list">
+          <div class="local-builds-empty" id="admin-local-builds-loading">
+            <p class="local-builds-empty-title">Loading builds…</p>
+          </div>
+          <div class="local-builds-empty" id="admin-local-builds-error" style="display:none;">
+            <p class="local-builds-empty-title">Couldn't load this user's builds</p>
+            <p class="local-builds-empty-sub" id="admin-local-builds-error-detail"></p>
+          </div>
+          <div class="local-builds-empty" id="admin-local-builds-none" style="display:none;">
+            <p class="local-builds-empty-title">Nothing synced from this account yet</p>
+            <p class="local-builds-empty-sub">Builds this user saves locally will show up here once their browser syncs them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template id="admin-local-build-card-template">
+    <article class="local-build-card themed-panel">
+      <header class="local-build-card-head">
+        <div class="local-build-card-title-group">
+          <h3 class="local-build-card-name"></h3>
+          <span class="local-build-card-mastery"></span>
+          <span class="local-build-tag-badge" data-tag="" style="display:none;"></span>
+          <span class="build-site-tag" style="display:none;"></span>
+        </div>
+        <div class="local-build-card-actions">
+          <button type="button" class="local-build-action-btn local-build-load-btn admin-local-build-load-btn" title="Load this build into your own Equipment tab">Load</button>
+        </div>
+      </header>
+
+      <p class="local-build-card-meta">
+        <span class="local-build-card-dpr" style="display:none;"></span>
+        <span class="local-build-card-score" style="display:none;"></span>
+        <span class="local-build-card-date"></span>
+        <span class="local-build-card-count"></span>
+      </p>
+
+      <p class="local-build-card-description" style="display:none;"></p>
+
+      <div class="local-build-card-section">
+        <h4 class="local-build-card-section-heading">Active Effects</h4>
+        <div class="local-build-card-effects"></div>
+        <div class="local-build-card-pet-row" style="display:none;"></div>
+      </div>
+
+      <div class="local-build-card-section local-build-card-mastery-tags-section" style="display:none;">
+        <h4 class="local-build-card-section-heading">Build Masteries</h4>
+        <div class="local-build-card-mastery-tags"></div>
+      </div>
+    </article>
+  </template>

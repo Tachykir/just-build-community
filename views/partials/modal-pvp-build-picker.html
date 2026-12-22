@@ -1,0 +1,38 @@
+  <%# =========================== MODAL: PVP BUILD PICKER =========================== %>
+  <div class="modal-overlay" id="pvp-picker-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Choose PvP Opponent</h3>
+        <button class="modal-close" id="pvp-picker-close">✕</button>
+      </div>
+
+      <div class="enemy-pvp-tabs" role="radiogroup" aria-label="Build source" id="pvp-picker-tabs">
+        <button type="button" class="enemy-pvp-tab active" data-source="local" role="radio" aria-checked="true">Local Builds</button>
+        <button type="button" class="enemy-pvp-tab" data-source="public" role="radio" aria-checked="false">Community Builds</button>
+        <% if (session && session.loggedIn) { %><button type="button" class="enemy-pvp-tab" data-source="groups" role="radio" aria-checked="false">Sharing Groups</button><% } %>
+      </div>
+
+      <div class="opt-section">
+        <div class="pvp-picker-list" id="pvp-picker-list">
+          <div class="local-builds-empty" id="pvp-picker-loading">
+            <p class="local-builds-empty-title">Loading builds…</p>
+          </div>
+          <div class="local-builds-empty" id="pvp-picker-error" style="display:none;">
+            <p class="local-builds-empty-title">Couldn't load builds</p>
+            <p class="local-builds-empty-sub" id="pvp-picker-error-detail"></p>
+          </div>
+          <div class="local-builds-empty" id="pvp-picker-none" style="display:none;">
+            <p class="local-builds-empty-title" id="pvp-picker-none-title">No builds found</p>
+            <p class="local-builds-empty-sub" id="pvp-picker-none-sub"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template id="pvp-picker-row-template">
+    <button type="button" class="pvp-picker-row themed-panel">
+      <span class="pvp-picker-row-name"></span>
+      <span class="pvp-picker-row-meta"></span>
+    </button>
+  </template>

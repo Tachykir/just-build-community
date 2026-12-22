@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Just Build</title>
+<% if (typeof siteCardUrl !== 'undefined' && siteCardUrl) { %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Just Build">
+<meta property="og:title" content="Just Build">
+<meta property="og:description" content="Build the character before you grind for it.">
+<meta property="og:url" content="<%= siteUrl %>">
+<meta property="og:image" content="<%= siteCardUrl %>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Just Build">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Just Build">
+<meta name="twitter:description" content="Build the character before you grind for it.">
+<meta name="twitter:image" content="<%= siteCardUrl %>">
+<% } %>
+<%# Colours the browser chrome, and on some browsers the letterbox
+     strips a phone leaves beside the page in landscape. Deliberately
+     NOT paired with <meta name="color-scheme" content="dark">: that
+     gives the canvas an opaque background of its own, which paints
+     over the themed photo on body::before (z-index: -2) and leaves
+     every Image-mode theme flat black. Same trap as setting a
+     background on html - see the note above body{background} in
+     style.css. %>
+<meta name="theme-color" content="#0a0a0a">
+<%# Installable app (PWA): manifest, icons, iOS home-screen mode. The
+     service worker is registered by public/js/36-pwa.js. %>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/app/favicon-16.png">
+<link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Just Build">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=New+Rocker&family=Fira+Code:wght@400..700&family=DotGothic16&family=Orbitron:wght@400..900&family=Cinzel:wght@400..700&family=Exo+2:wght@400..700&family=Rajdhani:wght@400..700&family=Share+Tech+Mono&family=Rubik+Glitch&family=Almendra+SC&family=Noto+Sans+Runic&family=Russo+One&family=Marcellus+SC&family=Josefin+Sans:wght@400..700&family=Julius+Sans+One&family=IM+Fell+English+SC&family=Special+Elite&family=Patrick+Hand&family=Architects+Daughter&family=Tenor+Sans&family=Zen+Maru+Gothic:wght@400;700&family=Fredoka:wght@400..700&family=Righteous&family=Lexend:wght@300..700&family=Spectral:wght@400;600;700&family=Shippori+Mincho:wght@400;700;800&family=Chakra+Petch:wght@400;600;700&family=Playfair+Display:wght@400..900&family=Cormorant+SC:wght@500;600;700&family=Michroma&family=Zen+Old+Mincho:wght@400;600;700&family=Fraunces:wght@400;600;700&family=Audiowide&family=Cinzel+Decorative:wght@400;700&family=Oxanium:wght@400;600;700;800&family=Syncopate:wght@400;700&family=Kaisei+Decol:wght@400;700&family=Lora:wght@400;600;700&family=Quicksand:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=<%= assetVersion %>">
+<%# Phone layout. Two shapes, not one width: a narrow portrait screen,
+     and a handset turned sideways (wide but only ~390px tall). Both load
+     mobile.css; landscape.css then re-does what only makes sense in
+     portrait. The landscape condition is repeated in PHONE_LAYOUT_MQ
+     (01-ui-core.js), which every script tests - keep the two in step. %>
+<link rel="stylesheet" href="/css/mobile.css?v=<%= assetVersion %>" media="(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)">
+<%# Refreshed layout. Previous look: Just-Build-before-redesign.zip %>
+<link rel="stylesheet" href="/css/redesign.css?v=<%= assetVersion %>">
+<%# Landscape phone, loaded LAST: redesign.css restyles the same
+     elements at desktop scope, so anything the sideways layout
+     changes has to come after it to win the cascade. %>
+<link rel="stylesheet" href="/css/landscape.css?v=<%= assetVersion %>" media="(orientation: landscape) and (max-height: 500px) and (pointer: coarse)">
+</head>
+<body data-session="<%- encodeURIComponent(JSON.stringify(session)) %>">
+<script src="/js/00-session.js?v=<%= assetVersion %>"></script>
+<%# Install banner: phones and tablets only, never inside the installed
+     app, and gone for good once closed (36-pwa.js). %>
+<div class="install-banner" id="install-banner" role="region" aria-label="Install app" hidden>
+  <img class="install-banner-icon" src="/icons/app/icon-192.png" alt="" width="36" height="36">
+  <div class="install-banner-text">
+    <b>Install Just Build</b>
+  </div>
+  <button type="button" class="login-btn install-banner-btn" id="install-banner-btn">Install</button>
+  <button type="button" class="install-banner-close" id="install-banner-close" aria-label="Close">✕</button>
+</div>
+<%- include('partials/topbar-and-tabs.html') %>
+<%- include('partials/side-drawer.html') %>
+<%- include('partials/chat-drawer.html') %>
+<%- include('partials/view-equipment.html') %>
+<%- include('partials/view-items.html') %>
+<%- include('partials/view-builds.html') %>
+<%- include('partials/view-community-builds.html') %>
+<%- include('partials/view-best-builders.html') %>
+<%- include('partials/view-battle-simulations.html') %>
+<%# Admin-only markup and scripts are left out of the page entirely for
+     everyone else (not just hidden), see also /js-admin in server/index.js. %>
+<% if (session && session.isAdmin) { %><%- include('partials/view-database.html') %><% } %>
+<%- include('partials/modal-equip-picker.html') %>
+<%- include('partials/modal-pet-picker.html') %>
+<%- include('partials/modal-build-io.html') %>
+<%- include('partials/modal-justloot-roll.html') %>
+<%- include('partials/modal-options.html') %>
+<%- include('partials/modal-redeem.html') %>
+<%- include('partials/modal-install-app.html') %>
+<%- include('partials/modal-builder-profile.html') %>
+<% if (session && session.isAdmin) { %><%- include('partials/modal-admin-local-builds.html') %><% } %>
+<%- include('partials/modal-pvp-build-picker.html') %>
+<%- include('partials/modal-save-build.html') %>
+<%- include('partials/modal-changelog.html') %>
+<%- include('partials/modal-profile.html') %>
+<%- include('partials/modal-shop.html') %>
+<%- include('partials/modal-inventory.html') %>
+<%- include('partials/modal-market.html') %>
+<%- include('partials/modal-spin.html') %>
+<%- include('partials/modal-daily-reward.html') %>
+<%- include('partials/modal-share-build-chat.html') %>
+<%- include('partials/footer.html') %>
+
+<script src="/js/01-ui-core.js?v=<%= assetVersion %>"></script>
+<script src="/js/01b-tooltip-touch.js?v=<%= assetVersion %>"></script>
+<script src="/js/02a-game-item-formulas.js?v=<%= assetVersion %>"></script>
+<script src="/js/02b-legendary-variants.js?v=<%= assetVersion %>"></script>
+<script src="/js/02-craft-form.js?v=<%= assetVersion %>"></script>
+<script src="/js/03-quality-tiers.js?v=<%= assetVersion %>"></script>
+<script src="/js/04-equipment-slots.js?v=<%= assetVersion %>"></script>
+<script src="/js/05-build-import-export.js?v=<%= assetVersion %>"></script>
+<script src="/js/05b-justloot-format.js?v=<%= assetVersion %>"></script>
+<script src="/js/06-catalog-browse.js?v=<%= assetVersion %>"></script>
+<% if (session && session.isAdmin) { %><script src="/js-admin/07-database-page.js?v=<%= assetVersion %>"></script><% } %>
+<script src="/js/08-glossary.js?v=<%= assetVersion %>"></script>
+<script src="/js/09-app-init.js?v=<%= assetVersion %>"></script>
+<% if (session && session.isAdmin) { %><script src="/js-admin/10-access-panel.js?v=<%= assetVersion %>"></script><% } %>
+<script src="/js/11-local-builds.js?v=<%= assetVersion %>"></script>
+<script src="/js/12-community-builds.js?v=<%= assetVersion %>"></script>
+<script src="/js/13-best-builders.js?v=<%= assetVersion %>"></script>
+<script src="/js/14-footer-banner.js?v=<%= assetVersion %>"></script>
+<script src="/js/15-changelog.js?v=<%= assetVersion %>"></script>
+<script src="/js/16-battle-sims-enemy.js?v=<%= assetVersion %>"></script>
+<script src="/js/17-battle-sims-engine.js?v=<%= assetVersion %>"></script>
+<script src="/js/18-battle-sims-combat.js?v=<%= assetVersion %>"></script>
+<script src="/js/19-battle-sims-calcs.js?v=<%= assetVersion %>"></script>
+<script src="/js/20-profile.js?v=<%= assetVersion %>"></script>
+<script src="/js/22-shop.js?v=<%= assetVersion %>"></script>
+<script src="/js/23-side-drawer.js?v=<%= assetVersion %>"></script>
+<script src="/js/24-chat.js?v=<%= assetVersion %>"></script>
+<script src="/js/25-battle-pet.js?v=<%= assetVersion %>"></script>
+<script src="/js/26-redesign.js?v=<%= assetVersion %>"></script>
+<script src="/js/27-build-dpr.js?v=<%= assetVersion %>"></script>
+<script src="/js/44-battle-dungeons.js?v=<%= assetVersion %>"></script>
+<script src="/js/28-spins.js?v=<%= assetVersion %>"></script>
+<script src="/js/29-options-panel.js?v=<%= assetVersion %>"></script>
+<script src="/js/30-touch-list-scroll.js?v=<%= assetVersion %>"></script>
+<script src="/js/31-pack-scenes.js?v=<%= assetVersion %>"></script>
+<script src="/js/33-pack-scenes-2026.js?v=<%= assetVersion %>"></script>
+<script src="/js/38-pack-scenes-celestial.js?v=<%= assetVersion %>"></script>
+<script src="/js/39-pack-scenes-tiers.js?v=<%= assetVersion %>"></script>
+<script src="/js/40-pack-scenes-overseer.js?v=<%= assetVersion %>"></script>
+<script src="/js/41-pack-scenes-prismaticvoid.js?v=<%= assetVersion %>"></script>
+<script src="/js/42-jackpot-win.js?v=<%= assetVersion %>"></script>
+<script src="/js/43-pack-scenes-koipond.js?v=<%= assetVersion %>"></script>
+<script src="/js/45-pack-scenes-supporter.js?v=<%= assetVersion %>"></script>
+<script src="/js/46-equipment-lineup.js?v=<%= assetVersion %>"></script>
+<script src="/js/47-item-ocr.js?v=<%= assetVersion %>"></script>
+<script src="/js/48-items-inventory.js?v=<%= assetVersion %>"></script>
+<script src="/js/49-build-roll.js?v=<%= assetVersion %>"></script>
+<script src="/js/51-build-power.js?v=<%= assetVersion %>"></script>
+<script src="/js/52-sharing-groups.js?v=<%= assetVersion %>"></script>
+<script src="/js/34-daily-reward.js?v=<%= assetVersion %>"></script>
+<script src="/js/35-sourcecode-lines.js?v=<%= assetVersion %>"></script>
+<script src="/js/36-pwa.js?v=<%= assetVersion %>"></script>
+<script src="/js/37-inventory-market.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

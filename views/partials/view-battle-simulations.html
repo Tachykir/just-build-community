@@ -1,0 +1,244 @@
+  <%# =========================== VIEW: BATTLE SIMULATIONS =========================== %>
+  <section class="tab-view" id="view-battle-simulations">
+
+    <%# ============ SUB-TABS: Simulator / Calcs ============ %>
+    <div class="battle-sims-subtabs" role="tablist">
+      <button type="button" class="battle-sims-subtab-btn active" id="battle-sims-subtab-simulator" role="tab" aria-selected="true">Simulator</button>
+      <button type="button" class="battle-sims-subtab-btn" id="battle-sims-subtab-calcs" role="tab" aria-selected="false">Calculations</button>
+    </div>
+
+    <div class="battle-sims-layout" id="battle-sims-simulator-panel">
+
+      <div class="battle-sims-main themed-panel" id="battle-sims-main-panel">
+
+        <h2 class="panel-heading section-heading battle-sims-main-heading" id="battle-sims-main-heading" data-default="DUNGEON DELVER">DUNGEON DELVER</h2>
+
+        <div class="battle-sims-main-body" id="battle-sims-main-body">
+        <div class="battle-sims-main-body-inner">
+
+        <div id="battle-sims-main-secondary-stats">
+
+          <div class="stats-section">
+            <h2 class="panel-heading section-heading">Main Stats</h2>
+            <div class="stat-columns cols-3">
+              <div class="stat-col">
+                <div class="stat-line build-power-line" data-stat-line="score"><span class="stat-name">Power</span><span class="stat-value" data-build-power>-</span><span class="stat-sub" data-build-power-fit hidden></span></div>
+                <div class="stat-line"><span class="stat-name">Defense</span><span class="stat-value" data-stat="defense">-</span></div>
+              </div>
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Health</span><span class="stat-value" data-stat="health">-</span></div>
+                <div class="stat-line"><span class="stat-name">Armor</span><span class="stat-value" data-stat="armor">-</span></div>
+              </div>
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Attack</span><span class="stat-value" data-stat="attack">-</span></div>
+                <div class="stat-line"><span class="stat-name">Resist</span><span class="stat-value" data-stat="resist">-</span></div>
+              </div>
+            </div>
+            <div class="effective-defense-row">
+              <span class="stat-name">Effective Defense</span>
+              <span class="stat-value effective-defense-value" data-stat="effective-defense">-</span>
+            </div>
+          </div>
+
+          <div class="stats-section">
+            <h2 class="panel-heading section-heading">Secondary Stats</h2>
+            <div class="stat-columns cols-4">
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Dodge Chance</span><span class="stat-value" data-stat="dodge-chance">-</span></div>
+                <div class="stat-line"><span class="stat-name">Block Chance</span><span class="stat-value" data-stat="block-chance">-</span></div>
+              </div>
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Crit Chance</span><span class="stat-value" data-stat="crit-chance">-</span></div>
+                <div class="stat-line"><span class="stat-name">Crit Damage</span><span class="stat-value" data-stat="crit-damage">-</span></div>
+              </div>
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Attack Speed</span><span class="stat-value" data-stat="attack-speed">-</span></div>
+                <div class="stat-line"><span class="stat-name">Life Steal</span><span class="stat-value" data-stat="life-steal">-</span></div>
+              </div>
+              <div class="stat-col">
+                <div class="stat-line"><span class="stat-name">Barrier</span><span class="stat-value">-</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stats-section">
+          <h2 class="panel-heading section-heading">Mastery Chances</h2>
+          <table class="affix-ratio-table battle-sims-stat-table" id="battle-sims-mastery-table">
+            <thead>
+              <tr><th>Mastery</th><th>Chance</th><th>Raw</th></tr>
+            </thead>
+            <tbody>
+              <tr data-mastery="frost-mastery"><td class="affix-ratio-name">Frost Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+              <tr data-mastery="fire-mastery"><td class="affix-ratio-name">Fire Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+              <tr data-mastery="lightning-mastery"><td class="affix-ratio-name">Lightning Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+              <tr data-mastery="poison-mastery"><td class="affix-ratio-name">Poison Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+              <tr data-mastery="shadow-mastery"><td class="affix-ratio-name">Shadow Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+              <tr data-mastery="bleed-mastery"><td class="affix-ratio-name">Bleed Mastery</td><td data-col="chance">-</td><td data-col="raw">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stats-section" id="battle-sims-effects-section">
+          <h2 class="panel-heading section-heading">Active Effects</h2>
+          <div class="equipped-effects-tags" id="battle-sims-effects-tags"></div>
+          <p class="db-hint" id="battle-sims-effects-empty">No Legendary or Mythic effects equipped yet.</p>
+        </div>
+
+        </div>
+        </div>
+
+      </div>
+
+      <div class="enemy-stats-panel themed-panel" id="battle-sims-enemy-stats-panel">
+        <h2 class="panel-heading section-heading enemy-stats-heading" id="battle-sims-enemy-stats-heading">Enemy</h2>
+        <div class="enemy-stats-body" id="battle-sims-enemy-stats-body">
+          <div class="stats-section">
+            <p class="enemy-stats-name" id="battle-sims-enemy-stats-name">No enemy selected</p>
+            <p class="enemy-stats-sub" id="battle-sims-enemy-stats-sub">Enter a depth, pick Dummy, or pick PvP.</p>
+            <div class="stat-columns cols-3 enemy-stats-grid" id="battle-sims-enemy-stats-grid"></div>
+            <div class="enemy-region" id="battle-sims-enemy-region" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="battle-sims-sidebar">
+
+        <%# ============ ENEMY SETUP - depth-scaled enemy / Dummy / PvP ============ %>
+        <div class="enemy-setup-panel themed-panel" id="battle-sims-enemy-panel">
+
+          <h2 class="panel-heading section-heading">Enemy</h2>
+
+          <div class="enemy-setup-controls">
+            <button type="button" class="enemy-mode-btn active" data-enemy-mode="depth" id="battle-sims-mode-depth-btn">Depth</button>
+            <button type="button" class="enemy-mode-btn" data-enemy-mode="dummy" id="battle-sims-mode-dummy-btn">Dummy</button>
+            <button type="button" class="enemy-mode-btn" data-enemy-mode="pvp" id="battle-sims-mode-pvp-btn">PvP</button>
+            <button type="button" class="enemy-mode-btn" data-enemy-mode="dungeon" id="battle-sims-mode-dungeon-btn">Dungeons</button>
+          </div>
+
+          <div class="enemy-mode-subrow" id="battle-sims-subrow-depth">
+            <input type="number" min="1" step="1" inputmode="numeric" class="enemy-depth-input" id="battle-sims-depth-input" placeholder="Depth">
+            <button type="button" class="combat-log-start-btn" id="battle-sims-fight-depth-btn">Fight</button>
+          </div>
+
+          <div class="enemy-mode-subrow" id="battle-sims-subrow-dummy" style="display:none;">
+            <button type="button" class="combat-log-benchmark-btn" id="battle-sims-benchmark-btn">Calculate DPR</button>
+            <button type="button" class="combat-log-start-btn" id="battle-sims-fight-dummy-btn">Fight</button>
+          </div>
+
+          <div class="enemy-mode-subrow" id="battle-sims-subrow-pvp" style="display:none;">
+            <button type="button" class="combat-log-benchmark-btn" id="battle-sims-choose-enemy-btn">Choose an Enemy</button>
+            <button type="button" class="combat-log-start-btn" id="battle-sims-fight-pvp-btn">Fight</button>
+          </div>
+          <%# Opponent is a PvP lineup: series (3 kits vs 3 kits) or 1v1 against one of its kits %>
+          <div class="pvp-lineup-choice" id="battle-sims-pvp-lineup-choice" role="radiogroup" aria-label="Fight the lineup as" hidden></div>
+          <%# Your side of a 1v1 when you have a lineup: which of your kits fights (switches the Equipment kit) %>
+          <div class="pvp-lineup-choice pvp-my-kit" id="battle-sims-pvp-my-kit" role="radiogroup" aria-label="Your kit" hidden></div>
+
+          <%# Dungeons (Season 1) - party of 3 kits, plays in the Log panel; see public/js/44-battle-dungeons.js %>
+          <div class="enemy-mode-subrow dg-subrow" id="battle-sims-subrow-dungeon" style="display:none;">
+            <div class="dg-pick" id="dg-pick" role="group" aria-label="Dungeon" hidden></div>
+            <div class="dg-level" role="group" aria-label="Dungeon level">
+              <span class="dg-level-label">Level</span>
+              <button type="button" class="dg-level-btn" id="dg-level-down" aria-label="Lower dungeon level">−</button>
+              <span class="dg-level-value" id="dg-level-value">+1</span>
+              <button type="button" class="dg-level-btn" id="dg-level-up" aria-label="Raise dungeon level">+</button>
+            </div>
+            <div class="dg-kits" id="dg-kits"></div>
+            <button type="button" class="combat-log-start-btn" id="battle-sims-dungeon-enter-btn">Fight +1</button>
+            <label class="dg-auto dg-instant" title="On: the whole run at once - a summary of the chambers (won, lost, not reached), each chamber's log to read whole or round by round. Off: the run plays back chamber by chamber, as in the game."><input type="checkbox" id="dg-instant" checked> FULL RUN AT ONCE (summary + logs by round)</label>
+          </div>
+
+          <div class="enemy-summary" id="battle-sims-enemy-summary">
+            <p class="enemy-summary-name" id="battle-sims-enemy-name">No enemy selected</p>
+            <p class="enemy-summary-trait" id="battle-sims-enemy-trait" style="display:none;"></p>
+            <p class="enemy-summary-stats" id="battle-sims-enemy-stats">Enter a depth, pick Dummy, or pick PvP.</p>
+            <p class="enemy-summary-gear-depth" id="battle-sims-enemy-gear-depth"></p>
+          </div>
+
+        </div>
+
+        <%# ============ COMBAT LOG (style reference - see screenshot 1) ============ %>
+        <div class="combat-log-panel themed-panel" id="battle-sims-log-panel">
+
+          <div class="combat-log-heading-row">
+            <h2 class="panel-heading section-heading">Log</h2>
+          </div>
+
+          <div class="combat-log-rounds-row" id="combat-log-rounds-row">
+            <span class="combat-log-rounds-label">Rounds</span>
+            <div class="combat-log-rounds-options" role="radiogroup" aria-label="Number of rounds">
+              <button type="button" class="combat-log-round-btn" data-rounds="3" role="radio" aria-checked="false">3</button>
+              <button type="button" class="combat-log-round-btn" data-rounds="6" role="radio" aria-checked="false">6</button>
+              <button type="button" class="combat-log-round-btn active" data-rounds="10" role="radio" aria-checked="true">10</button>
+              <button type="button" class="combat-log-round-btn" data-rounds="20" role="radio" aria-checked="false">20</button>
+            </div>
+          </div>
+
+          <div class="combat-log-header">
+            <div class="combat-log-header-left">
+              <p class="combat-log-title" id="battle-sims-log-title">NO FIGHT YET</p>
+              <p class="combat-log-round-indicator" id="battle-sims-log-round-indicator">-</p>
+            </div>
+            <div class="combat-log-header-right">
+              <p class="combat-log-total-dmg" id="battle-sims-log-total-dmg">-</p>
+              <p class="combat-log-total-dmg-label">DMG</p>
+              <p class="combat-log-dmg-per-round" id="battle-sims-log-dmg-per-round">-</p>
+              <p class="combat-log-dmg-per-round-label">DMG/ROUND</p>
+            </div>
+          </div>
+
+          <%# Lineup vs Lineup: the series result and one button per round (16-battle-sims-enemy.js) %>
+          <div class="pvp-series" id="battle-sims-pvp-series" hidden></div>
+
+          <div class="combat-log-body" id="battle-sims-log-body">
+            <p class="cl-line cl-dim" id="battle-sims-log-empty">Run a Fight or Calculate DPR to see the round-by-round log here.</p>
+          </div>
+
+        </div>
+
+        <%# ============ DAMAGE BREAKDOWN (style reference - see screenshot 2) ============ %>
+        <div class="dmg-breakdown-panel themed-panel" id="battle-sims-breakdown-panel">
+
+          <div class="dmg-breakdown-panel-inner" id="battle-sims-breakdown-inner">
+
+          <h2 class="panel-heading section-heading">Damage Breakdown</h2>
+
+          <p class="dmg-breakdown-total" id="battle-sims-breakdown-total">-</p>
+          <p class="dmg-breakdown-subline dmg-breakdown-subline-accent" id="battle-sims-breakdown-dpr">— DMG/ROUND</p>
+          <p class="dmg-breakdown-subline dmg-breakdown-subline-accent" id="battle-sims-breakdown-barrier">— BARRIER</p>
+
+          <div class="dmg-breakdown-divider"></div>
+
+          <p class="db-hint dmg-breakdown-empty-hint" id="battle-sims-breakdown-empty">Run a Fight or Calculate DPR to see the full damage breakdown here.</p>
+
+          </div>
+
+          <button type="button" class="plus-gate-overlay" id="battle-sims-breakdown-plus-gate">
+            <span class="plus-gate-badge">+</span>
+            <span class="plus-gate-label">Redeem a PLUS code to unlock Damage Breakdown</span>
+          </button>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+    <%# ============ CALCS (reference sheet - see 19-battle-sims-calcs.js) ============ %>
+    <div class="calcs-panel themed-panel" id="battle-sims-calcs-panel" style="display:none;">
+
+      <div class="calcs-panel-inner" id="battle-sims-calcs-inner">
+        <h2 class="panel-heading section-heading">Calculations</h2>
+        <div id="battle-sims-calcs-body"><%# populated by renderBattleSimsCalcsTab() %></div>
+      </div>
+
+      <button type="button" class="plus-gate-overlay" id="battle-sims-calcs-plus-gate">
+        <span class="plus-gate-badge">+</span>
+        <span class="plus-gate-label">Redeem a PLUS code to unlock Calculations</span>
+      </button>
+
+    </div>
+
+  </section>

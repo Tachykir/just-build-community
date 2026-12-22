@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Just Build - Introduction</title>
+<meta name="description" content="Craft the gear you have, see the stats it gives you, and fight with it. Free, no account needed.">
+<%# Fact-strip numbers from Admin -> Site -> Introduction
+    (server/lib/intro-stats.js); the defaults cover a render without them. %>
+<% const stats = (typeof introStats !== 'undefined' && introStats) || { legendaryEffects: 74, mythicEffects: 17, petSpecies: 44, themes: 11 }; %>
+<% if (typeof siteCardUrl !== 'undefined' && siteCardUrl) { %>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Just Build - build the character before you grind for it">
+<meta property="og:description" content="A free build planner for Just Loot: craft the gear you have or the gear you are chasing, see the stats it gives you, and fight with it.">
+<meta property="og:url" content="<%= pageUrl %>">
+<meta property="og:image" content="<%= siteCardUrl %>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<%= siteCardUrl %>">
+<% } %>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kode+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icons/logo.png">
+<style>
+  :root{ --bg:#08080b; --panel:#101015; --line:#23232b; --line-2:#34343f; --text:#f1f1f4; --mid:#a6a6b3; --dim:#72727f; --gold:#f4c430; --gold-2:#ffdd6b; --mono:"Kode Mono", ui-monospace, monospace; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:72px; }
+  body{ margin:0; background:var(--bg); color:var(--mid); font-family:var(--sans); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 28px; }
+
+  .nav{ position:sticky; top:0; z-index:20; background:rgba(8,8,11,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  .nav .wrap{ display:flex; align-items:center; gap:28px; height:64px; }
+  .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--text); font-family:var(--mono); font-weight:700; letter-spacing:.2em; font-size:14px; }
+  .brand-logo{ width:26px; height:26px; background:var(--gold); -webkit-mask:url(/icons/logo.png) center/contain no-repeat; mask:url(/icons/logo.png) center/contain no-repeat; }
+  .nav-links{ display:flex; gap:26px; margin-left:auto; font-size:14px; }
+  .nav-links a{ text-decoration:none; color:var(--mid); transition:color .15s; }
+  .nav-links a:hover{ color:var(--text); }
+  .btn{ display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:8px; border:1px solid var(--gold); background:var(--gold); color:#14110a; font-family:var(--sans); font-size:15px; font-weight:600; text-decoration:none; transition:transform .15s, box-shadow .15s, background .15s; }
+  .btn:hover{ background:var(--gold-2); transform:translateY(-1px); box-shadow:0 10px 30px rgba(244,196,48,.22); }
+  .btn svg{ width:17px; height:17px; }
+  .btn.ghost{ background:transparent; color:var(--text); border-color:var(--line-2); }
+  .btn.ghost:hover{ border-color:var(--gold); color:var(--gold); box-shadow:none; background:transparent; }
+  .btn.small{ padding:9px 16px; font-size:14px; }
+
+  .hero{ position:relative; overflow:hidden; padding:84px 0 0; }
+  .hero::before{ content:""; position:absolute; inset:0; background:radial-gradient(900px 480px at 50% -80px, rgba(244,196,48,.16), transparent 70%); -webkit-mask-image:linear-gradient(#000 30%, transparent 92%); mask-image:linear-gradient(#000 30%, transparent 92%); opacity:.55; pointer-events:none; }
+  .hero .wrap{ position:relative; text-align:center; }
+  .pill{ display:inline-flex; align-items:center; gap:9px; padding:6px 14px; border:1px solid var(--line-2); border-radius:999px; background:rgba(16,16,21,.8); font-size:13px; color:var(--mid); }
+  .pill i{ width:7px; height:7px; border-radius:50%; background:#3ddc6f; box-shadow:0 0 0 4px rgba(61,220,111,.16); }
+  h1{ margin:26px auto 20px; max-width:880px; color:var(--text); font-family:var(--sans); font-size:clamp(38px, 6vw, 68px); font-weight:700; line-height:1.06; letter-spacing:-.025em; text-wrap:balance; }
+  h1 em{ font-style:normal; color:var(--gold); }
+  .lead{ max-width:660px; margin:0 auto 34px; font-size:clamp(16px, 1.6vw, 19px); color:var(--mid); }
+  .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hero-note{ margin:20px 0 0; font-size:13.5px; color:var(--dim); }
+  .hero-shot{ margin:64px auto 0; max-width:1120px; }
+
+  .shot{ margin:0; border:1px solid var(--line-2); border-radius:12px; overflow:hidden; background:var(--panel); box-shadow:0 40px 90px rgba(0,0,0,.6); }
+  .shot img{ display:block; width:100%; height:auto; }
+  .shot-bar{ display:flex; align-items:center; gap:7px; height:34px; padding:0 14px; background:#15151b; border-bottom:1px solid var(--line); }
+  .shot-bar i{ width:10px; height:10px; border-radius:50%; background:#2f2f39; }
+  .shot-bar span{ margin:0 auto; padding-right:44px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--dim); }
+  .shot.narrow{ max-width:400px; margin:0 auto; }
+  .hero-shot .shot{ border-bottom:0; border-radius:14px 14px 0 0; box-shadow:0 -10px 120px rgba(244,196,48,.10), 0 40px 90px rgba(0,0,0,.6); }
+
+  .facts{ position:relative; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel); }
+  .facts .wrap{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .fact{ padding:34px 12px; text-align:center; border-left:1px solid var(--line); }
+  .fact:first-child{ border-left:0; }
+  .fact b{ display:block; font-family:var(--mono); font-size:36px; line-height:1; color:var(--text); margin-bottom:10px; }
+  .fact span{ font-size:13.5px; color:var(--dim); }
+
+  .section{ padding:104px 0 0; }
+  .section-head{ max-width:700px; margin:0 auto 54px; text-align:center; }
+  .eyebrow{ margin:0 0 14px; font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+  .eyebrow b{ margin-right:12px; color:var(--dim); font-weight:500; }
+  h2{ margin:0 0 16px; color:var(--text); font-size:clamp(26px, 3.2vw, 38px); font-weight:700; line-height:1.15; letter-spacing:-.02em; }
+  .section-head p{ margin:0; font-size:17px; }
+
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card{ padding:28px 26px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(180deg, #121218, #0c0c10); transition:border-color .2s, transform .2s; }
+  .card:hover{ border-color:var(--line-2); transform:translateY(-2px); }
+  .card-ico{ display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin-bottom:18px; border-radius:10px; border:1px solid rgba(244,196,48,.35); background:rgba(244,196,48,.08); color:var(--gold); }
+  .card-ico svg{ width:21px; height:21px; }
+  .card h3{ margin:0 0 8px; color:var(--text); font-size:18px; font-weight:600; letter-spacing:-.01em; }
+  .card p{ margin:0; font-size:15px; }
+  a.card{ display:block; text-decoration:none; }
+  .card .more{ display:inline-block; margin-top:14px; color:var(--gold); font-size:14px; font-weight:600; }
+
+  .row{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:64px; align-items:center; padding:96px 0 0; }
+  .row.first{ padding-top:0; }
+  .row.flip{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .row.flip .row-copy{ order:2; }
+  .row.flip .shot{ order:1; }
+  .row-copy p{ margin:0 0 14px; }
+  .row-copy p:last-child{ margin-bottom:0; }
+  .ticks{ list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px; }
+  .ticks li{ position:relative; padding-left:28px; font-size:15px; color:var(--text); }
+  .ticks li::before{ content:""; position:absolute; left:2px; top:.42em; width:12px; height:7px; border-left:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(-45deg); }
+
+  .cta{ margin:112px 0 0; padding:64px 28px; border:1px solid var(--line-2); border-radius:16px; text-align:center; background:radial-gradient(600px 260px at 50% 0, rgba(244,196,48,.14), transparent 70%), var(--panel); }
+  .cta p{ max-width:520px; margin:0 auto 28px; font-size:17px; }
+  footer{ margin-top:80px; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding-top:28px; padding-bottom:40px; font-size:13.5px; color:var(--dim); }
+  footer nav{ display:flex; gap:22px; }
+  footer a{ text-decoration:none; color:var(--mid); }
+  footer a:hover{ color:var(--text); }
+
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav .btn{ margin-left:auto; }
+    .hero{ padding-top:56px; }
+    .hero-shot{ margin-top:44px; }
+    .facts .wrap{ grid-template-columns:repeat(2,1fr); padding:0; }
+    .fact:nth-child(3){ border-left:0; }
+    .fact:nth-child(n+3){ border-top:1px solid var(--line); }
+    .cards{ grid-template-columns:1fr; }
+    .section{ padding-top:72px; }
+    .row, .row.flip{ grid-template-columns:1fr; gap:28px; padding-top:68px; }
+    .row.first{ padding-top:0; }
+    .row.flip .row-copy{ order:1; }
+    .row.flip .shot{ order:2; }
+    .cta{ margin-top:80px; padding:44px 20px; }
+    .wrap{ padding:0 18px; }
+    .shot-bar{ height:26px; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .btn, .card{ transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/introduction"><span class="brand-logo" aria-hidden="true"></span>JUST BUILD</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#community">Community</a>
+      <a href="#more">More</a>
+      <a href="/wiki">Wiki</a>
+    </nav>
+    <a class="btn small" href="/">Open the planner</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill"><i></i>Free, fan-made build planner for Just Loot</span>
+      <h1>Build the character <em>before</em> you grind for it</h1>
+      <p class="lead">
+        Put in the gear you have or the gear you are chasing, see the stats it
+        actually gives you, then send it into a fight and watch what happens,
+        round by round.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/">Open the planner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <p class="hero-note">No account needed to plan, craft, fight and save.</p>
+      <div class="hero-shot"><figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/equipment.jpg?v=<%= assetVersion %>" alt="The Equipment tab with a full three-kit Arena lineup" loading="lazy"></figure></div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b><%= stats.legendaryEffects %></b><span>Legendary effects</span></div>
+      <div class="fact"><b><%= stats.mythicEffects %></b><span>Mythic effects</span></div>
+      <div class="fact"><b><%= stats.petSpecies %></b><span>Pet species</span></div>
+      <div class="fact"><b><%= stats.themes %></b><span>Themes</span></div>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why it is worth your time</p>
+        <h2>The numbers the game would give you</h2>
+        <p>Stats and fights are worked out the way Just Loot does it, so what you see here is what you get in the game.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg></div><h3>Real stats</h3><p>Affix values, Defense, Power and every cap match what the game shows, not a rough estimate.</p></div>
+        <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4l5.5 5.5-9 9H5.5V13z"/><path d="M4 21h16"/></svg></div><h3>Real fights</h3><p>Depth bosses, the training dummy, dungeons and other players' builds, played out round by round.</p></div>
+        <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg></div><h3>Your own gear</h3><p>Paste a code from Just Loot and your character is here, slot for slot, ready to be improved.</p></div>
+      </div>
+
+  <section class="row">
+    <div class="row-copy">
+      <p class="eyebrow"><b>01</b>Equipment</p>
+      <h2>Your character, sixteen slots</h2>
+      <p>Fill the slots and the middle panel keeps up: Health, Attack, Defense, Resist, crit, masteries, the lot. Hover a stat and you get the formula behind it, your numbers inside that formula, and which items fed it.</p>
+      <ul class="ticks"><li>Capped stats are marked, so you stop stacking what no longer counts</li><li>Three kits side by side for an Arena lineup or a Dungeon party</li><li>Lock-in rules checked as you build</li></ul>
+    </div>
+    <figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/equipment.jpg?v=<%= assetVersion %>" alt="Equipment tab with stats and masteries" loading="lazy"></figure>
+  </section>
+  <section class="row flip">
+    <div class="row-copy">
+      <p class="eyebrow"><b>02</b>Items</p>
+      <h2>Craft anything, exactly as the game rolls it</h2>
+      <p>Pick a type, rarity, depth and quality. Affix values, Defense and Power follow from them, so a Legendary chest at depth 20,000 gets the numbers the game would have given it.</p>
+      <ul class="ticks"><li>Every Legendary and Mythic in the catalogue, one click to craft</li><li>Reforge an affix and see what it changes</li></ul>
+    </div>
+    <figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/items.jpg?v=<%= assetVersion %>" alt="Items tab with the crafting form and the catalogue" loading="lazy"></figure>
+  </section>
+  <section class="row">
+    <div class="row-copy">
+      <p class="eyebrow"><b>03</b>Battle Simulations</p>
+      <h2>Fights the game would have run</h2>
+      <p>Choose a depth, the training dummy, a dungeon, or another player's build in PvP, then hit Fight. The log reads out every round: what hit you, what you hit back with, which Legendary fired and what it did.</p>
+      <ul class="ticks"><li>Damage, healing and barrier split by source</li><li>Best of three against a full Arena lineup</li></ul>
+    </div>
+    <figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/battle-sims.jpg?v=<%= assetVersion %>" alt="A fight played out with the log and the damage breakdown" loading="lazy"></figure>
+  </section>
+  <section class="row flip">
+    <div class="row-copy">
+      <p class="eyebrow"><b>04</b>Pets</p>
+      <h2>All <%= stats.petSpecies %> species, and what they carry</h2>
+      <p>Set the species, rarity and level and you get the family bonus and mastery that come with it. Give the pet an item to carry and its effect joins the build.</p>
+      
+    </div>
+    <figure class="shot narrow"><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/pet.jpg?v=<%= assetVersion %>" alt="Pet panel with species, rarity, level and carried item" loading="lazy"></figure>
+  </section>
+    </div>
+  </section>
+
+  <section class="section" id="community">
+    <div class="wrap">
+
+  <section class="row first">
+    <div class="row-copy">
+      <p class="eyebrow"><b>05</b>Builds and community</p>
+      <h2>Keep them, share them, steal them</h2>
+      <p>Saved builds live in your browser, and you can load anything from Community Builds without signing in. Log in with Discord to publish your own, vote and use the chat.</p>
+      <ul class="ticks"><li>A share link that unfurls with the build's name, archetype, Power and effects</li><li>Import and export as a code, or straight to and from Just Loot</li><li>A leaderboard for the builders people upvote</li></ul>
+    </div>
+    <figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/community.jpg?v=<%= assetVersion %>" alt="Community Builds with two published lineups" loading="lazy"></figure>
+  </section>
+  <section class="row flip">
+    <div class="row-copy">
+      <p class="eyebrow"><b>06</b>Chat</p>
+      <h2>Somewhere to argue about it</h2>
+      <p>Global chat and direct messages, with builds sharable straight into a conversation. Open it fullscreen when a thread is worth reading properly.</p>
+      
+    </div>
+    <figure class="shot "><div class="shot-bar"><i></i><i></i><i></i><span>justbuild</span></div><img src="/images/intro/chat.jpg?v=<%= assetVersion %>" alt="Chat in fullscreen with the direct messages layout" loading="lazy"></figure>
+  </section>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Also here</p>
+        <h2>More than a planner</h2>
+      </div>
+      <div class="cards">
+        <a class="card" href="/wiki"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6"/><path d="M9 13h6"/></svg></div><h3>Wiki</h3><p>Items, effects, the Arena ladder, Depth, hunts and raids, all in one place.</p><span class="more">Open the wiki</span></a>
+        <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg></div><h3>On your phone</h3><p>Install it as an app from the browser menu. It updates itself, and <%= stats.themes %> themes make it yours.</p></div>
+      </div>
+
+      <div class="cta">
+        <h2>Ready when you are</h2>
+        <p>Open the planner and start with a blank character, or paste a code from the game.</p>
+        <div class="actions"><a class="btn" href="/">Open the planner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Just Build is fan-made and not affiliated with Marlo Interactive or Just Loot in any way.</span>
+    <nav aria-label="Footer"><a href="/">Planner</a><a href="/wiki">Wiki</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

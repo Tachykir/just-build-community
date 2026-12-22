@@ -1,0 +1,175 @@
+<div class="side-drawer" id="side-drawer">
+  <button type="button" class="side-drawer-toggle" id="side-drawer-toggle" aria-label="Menu" aria-expanded="false" aria-controls="side-drawer-panel" title="Profile, Options…">
+    <svg class="side-drawer-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8.2" r="3.6"/>
+      <path d="M4.8 20c0-3.9 3.2-6.8 7.2-6.8s7.2 2.9 7.2 6.8"/>
+    </svg>
+    <span class="side-drawer-toggle-label">Menu</span>
+    <span class="gift-dot gift-dot-toggle" id="side-drawer-gift-dot" hidden></span>
+    <svg class="side-drawer-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+
+  <div class="side-drawer-panel" id="side-drawer-panel">
+    <button type="button" class="side-drawer-item profile-btn" id="open-profile" aria-label="Profile" title="Profile">
+      <svg class="profile-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.2" r="3.6"/>
+        <path d="M4.8 20c0-3.9 3.2-6.8 7.2-6.8s7.2 2.9 7.2 6.8"/>
+      </svg>
+      <span class="side-drawer-label">Profile</span>
+    </button>
+
+    <button type="button" class="side-drawer-item options-btn" id="open-options" aria-label="Options" title="Options">
+      <svg class="options-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.7"/>
+        <g fill="currentColor">
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(45 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(90 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(135 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(180 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(225 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(270 12 12)"/>
+          <rect x="10.8" y="0.9" width="2.4" height="3.6" rx="0.7" transform="rotate(315 12 12)"/>
+        </g>
+      </svg>
+      <span class="side-drawer-label">Options</span>
+    </button>
+
+    <button type="button" class="side-drawer-item changelog-btn" id="open-changelog" aria-label="Changelog" title="Changelog">
+      <svg class="changelog-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2.8h8.4L18.4 7v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.8a1 1 0 0 1 1-1z"/>
+        <path d="M14.4 2.8V7h4"/>
+        <line x1="8" y1="11.2" x2="15" y2="11.2"/>
+        <line x1="8" y1="14.2" x2="15" y2="14.2"/>
+        <line x1="8" y1="17.2" x2="12.3" y2="17.2"/>
+      </svg>
+      <span class="side-drawer-label">Changelog</span>
+    </button>
+
+    <button type="button" class="side-drawer-item" id="open-redeem-btn" aria-label="Redeem Code" title="Redeem Code">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="7.5" width="18" height="11" rx="2"/>
+        <path d="M3 12h18"/>
+        <path d="M12 7.5v11"/>
+      </svg>
+      <span class="side-drawer-label">Redeem Code</span>
+    </button>
+
+    <%# Daily Login modal, any time (34-daily-reward.js); shown to players
+         with site access, marked while today's reward is unclaimed. %>
+    <button type="button" class="side-drawer-item side-drawer-daily" id="open-daily-reward-btn" aria-label="Daily Login" title="Daily Login" hidden>
+      <img class="side-drawer-coin" src="/images/coins/spin-coin.webp" alt="" aria-hidden="true">
+      <span class="side-drawer-label">Daily Login</span>
+      <span class="side-drawer-daily-dot" aria-hidden="true"></span>
+    </button>
+
+    <%# Shown to logged-in players with site access, even at 0 spins (28-spins.js). %>
+    <button type="button" class="side-drawer-item" id="open-spin-btn" aria-label="Spin" title="Spin" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="7.6"/>
+        <circle cx="12" cy="13" r="2"/>
+        <path d="M12 5.4v5.6M12 15v5.6M4.4 13H10M14 13h5.6"/>
+        <path d="M10 2.2h4L12 4.6z" fill="currentColor"/>
+      </svg>
+      <span class="side-drawer-label">Spin <span class="side-drawer-count" id="spin-drawer-count">0</span></span>
+    </button>
+
+    <button type="button" class="side-drawer-item" id="open-shop-btn" aria-label="Shop" title="Shop" style="display:none;">
+      <svg class="shop-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.2 7.4h15.6l-1.2 12.1a1 1 0 0 1-1 .9H6.4a1 1 0 0 1-1-.9L4.2 7.4z"/>
+        <path d="M8.6 9.6V6.3a3.4 3.4 0 0 1 6.8 0v3.3"/>
+      </svg>
+      <span class="side-drawer-label">Shop</span>
+    </button>
+
+    <%# Inventory and Marketplace (37-inventory-market.js): shown to
+         logged-in players with site access, like Spin and Shop. %>
+    <button type="button" class="side-drawer-item" id="open-inventory-btn" aria-label="Inventory" title="Inventory" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8.5h16v10.6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5z"/>
+        <path d="M3 5.2h18v3.3H3z"/>
+        <path d="M10 12h4"/>
+      </svg>
+      <span class="side-drawer-label">Inventory<span class="side-drawer-count side-drawer-count-gap" id="inventory-drawer-count" hidden>0</span><span class="gift-dot" id="inventory-gift-dot" hidden></span></span>
+    </button>
+
+    <button type="button" class="side-drawer-item" id="open-market-btn" aria-label="Marketplace" title="Marketplace" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9h16l-1.2-4.2a1 1 0 0 0-1-.8H6.2a1 1 0 0 0-1 .8L4 9z"/>
+        <path d="M5 9v10.2a.8.8 0 0 0 .8.8h12.4a.8.8 0 0 0 .8-.8V9"/>
+        <path d="M9.5 20v-5.5h5V20"/>
+        <path d="M4 9a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0"/>
+      </svg>
+      <span class="side-drawer-label">Marketplace</span>
+    </button>
+
+    <div class="side-drawer-divider" role="separator"></div>
+
+    <%# Glossary: retired from the menu - the Wiki replaces it (08-glossary.js stays as data). %>
+
+    <%# The Just Build Wiki (server/routes/wiki.js), in its own tab. %>
+    <a class="side-drawer-item" id="open-wiki-btn" href="/wiki" target="_blank" rel="noopener" aria-label="Wiki" title="Wiki">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.8"/>
+        <path d="M3.4 12h17.2M12 3.2c2.3 2.4 3.5 5.4 3.5 8.8s-1.2 6.4-3.5 8.8c-2.3-2.4-3.5-5.4-3.5-8.8s1.2-6.4 3.5-8.8z"/>
+      </svg>
+      <span class="side-drawer-label">Wiki</span>
+    </a>
+
+    <button type="button" class="side-drawer-item side-drawer-logout" id="logout-btn" aria-label="Log Out" title="Log Out" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.6 20.2H5.4a1.2 1.2 0 0 1-1.2-1.2V5a1.2 1.2 0 0 1 1.2-1.2h4.2"/>
+        <path d="M15.4 16.2 19.8 12l-4.4-4.2"/>
+        <line x1="19.8" y1="12" x2="9.6" y2="12"/>
+      </svg>
+      <span class="side-drawer-label">Log Out</span>
+    </button>
+
+    <a class="side-drawer-item side-drawer-login" id="account-discord-login-btn" href="/api/auth/discord/login" aria-label="Login with Discord" title="Login with Discord" style="display:none;">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 5.34a17.5 17.5 0 0 0-4.4-1.36 12.9 12.9 0 0 0-.57 1.17 16.3 16.3 0 0 0-4.87 0 12.9 12.9 0 0 0-.57-1.17 17.4 17.4 0 0 0-4.4 1.36C2.6 9.2 1.86 12.96 2.2 16.66a17.6 17.6 0 0 0 5.35 2.7c.43-.59.82-1.22 1.15-1.88a11.4 11.4 0 0 1-1.81-.87c.15-.11.3-.23.44-.34a12.5 12.5 0 0 0 10.6 0c.15.12.29.23.44.34-.58.34-1.19.63-1.82.87.34.66.72 1.29 1.15 1.88a17.5 17.5 0 0 0 5.36-2.7c.4-4.3-.68-8.02-2.76-11.32ZM9.36 14.4c-.9 0-1.63-.83-1.63-1.85s.72-1.85 1.63-1.85 1.65.84 1.63 1.85c0 1.02-.72 1.85-1.63 1.85Zm5.28 0c-.9 0-1.63-.83-1.63-1.85s.72-1.85 1.63-1.85 1.65.84 1.63 1.85c0 1.02-.72 1.85-1.63 1.85Z"/></svg>
+      <span class="side-drawer-label">Login with Discord</span>
+    </a>
+
+    <%# Buy me a coffee (server/lib/bmc.js): Admin Panel -> Site turns it on;
+         23-side-drawer.js fills the link and the live supporter count. %>
+    <%# The buymeacoffee.com button image; the icon + label below stay as the
+         fallback when it does not load. %>
+    <a class="side-drawer-item side-drawer-bmc" id="bmc-btn" href="https://buymeacoffee.com/" target="_blank" rel="noopener" aria-label="Support Just Build on Buy me a coffee" title="Support Just Build" hidden>
+      <img class="bmc-image" id="bmc-img" alt="Support Just Build" referrerpolicy="no-referrer" hidden>
+      <span class="bmc-fallback" id="bmc-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 9h11.5v5.5a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5V9z"/>
+          <path d="M16.5 10.5h1.3a2.4 2.4 0 0 1 0 4.8h-1.6"/>
+          <path d="M8.5 3.8c-.6.8.6 1.4 0 2.4M12 3.8c-.6.8.6 1.4 0 2.4"/>
+        </svg>
+        <span class="side-drawer-label">Support Just Build<span class="side-drawer-count side-drawer-count-gap bmc-count" id="bmc-count" hidden>0</span></span>
+      </span>
+    </a>
+    <%# Progress to the goal set in Admin Panel -> Site (no goal = no bar). %>
+    <div class="bmc-progress" id="bmc-progress" hidden>
+      <div class="bmc-progress-bar" role="progressbar" aria-label="Buy me a coffee goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bmc-progress-fill"></i></div>
+      <span class="bmc-progress-text" id="bmc-progress-text"></span>
+    </div>
+    <%# Short description from Admin Panel -> Site -> Buy me a coffee. %>
+    <p class="bmc-note" id="bmc-note" hidden></p>
+
+    <div class="side-drawer-footer">
+      <span class="side-drawer-version" id="side-drawer-loot-version">
+        <span class="side-drawer-version-label">Just Loot</span>
+        <span class="side-drawer-version-number" id="side-drawer-loot-version-number"></span>
+      </span>
+      <span class="side-drawer-version" id="side-drawer-build-version">
+        <span class="side-drawer-version-label">Just Build</span>
+        <span class="side-drawer-version-number" id="side-drawer-build-version-number"></span>
+      </span>
+      <%# Filled by 23-side-drawer.js from POST /api/presence. %>
+      <span class="side-drawer-online" id="side-drawer-online" hidden>
+        <span class="side-drawer-online-dot" aria-hidden="true"></span>
+        <span id="side-drawer-online-count">0</span> <span id="side-drawer-online-label">Builders Online</span>
+      </span>
+    </div>
+  </div>
+</div>

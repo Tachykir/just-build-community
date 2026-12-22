@@ -1,0 +1,31 @@
+  <%# =========================== MODAL: RAID (from the Leaderboard) ===========================
+       Opened by clicking a Raid row on the Leaderboard. Same modal
+       pattern as the Builder Profile, so a row on that list always
+       opens a window rather than pushing the rows below it around.
+       Filled by 13-best-builders.js from the leaderboard row itself -
+       there is no per-Raid endpoint, and the ranking query already
+       carries everything shown here. %>
+  <div class="modal-overlay" id="raid-detail-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="raid-detail-title">Raid</h3>
+        <button class="modal-close" id="raid-detail-close">✕</button>
+      </div>
+
+      <div class="builder-profile-stats">
+        <span class="builder-profile-upvotes-icon" aria-hidden="true">▲</span>
+        <span class="builder-profile-upvotes-count" id="raid-detail-upvotes">0</span>
+        <span class="builder-profile-upvotes-label">combined upvotes</span>
+      </div>
+
+      <div class="opt-section">
+        <p class="opt-section-title">Raid</p>
+        <p class="raid-detail-facts" id="raid-detail-facts"></p>
+      </div>
+
+      <div class="opt-section">
+        <div class="raid-detail-actions" id="raid-detail-actions"></div>
+        <p class="raid-detail-note" id="raid-detail-note"></p>
+      </div>
+    </div>
+  </div>

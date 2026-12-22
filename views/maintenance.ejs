@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="60">
+<title>Just Build - Offline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=New+Rocker&display=swap" rel="stylesheet">
+<style>
+  <%# Standalone like banned.ejs: no app code while the site is offline. %>
+  *{ box-sizing: border-box; }
+  html, body{ margin: 0; background: #0a0a0d; }
+  body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: radial-gradient(ellipse at 50% 0%, #1a160b 0%, #0a0a0d 60%);
+    color: #9a9aa4;
+    font-family: "Kode Mono", "Consolas", monospace;
+    letter-spacing: 0.02em;
+  }
+  .card{
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, #16161b 0%, #0e0e12 100%);
+    border: 1px solid #4a3f1a;
+    border-radius: 4px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .brand{ font-family: "New Rocker", serif; font-size: 22px; letter-spacing: .08em; color: #f4c430; margin: 0 0 18px; }
+  .dot{ display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f4c430; margin-right: 8px; vertical-align: middle; animation: pulse 1.6s ease-in-out infinite; }
+  h1{ font-size: 17px; color: #e8e8ec; margin: 0 0 12px; letter-spacing: .06em; text-transform: uppercase; }
+  p{ margin: 0; line-height: 1.6; color: #c8c8d0; }
+  .small{ margin-top: 18px; font-size: 12px; color: #6b6b76; }
+  a{ color: #7aa2ff; text-decoration: none; }
+  a:hover, a:focus-visible{ text-decoration: underline; }
+  @keyframes pulse{ 0%, 100%{ opacity: .35; } 50%{ opacity: 1; } }
+  @media (prefers-reduced-motion: reduce){ .dot{ animation: none; } }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="brand">Just Build</p>
+    <h1><span class="dot" aria-hidden="true"></span>Just Build is currently Offline</h1>
+    <p>We're doing some maintenance. Please check back soon.</p>
+    <p class="small"><% if (!loggedIn) { %><a href="/api/auth/discord/login">Admin login</a> · <% } %>This page refreshes by itself.</p>
+  </main>
+</body>
+</html>

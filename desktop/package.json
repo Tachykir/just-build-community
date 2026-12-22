@@ -1,0 +1,48 @@
+{
+  "name": "just-build-desktop",
+  "productName": "Just Build Offline",
+  "version": "1.1.0",
+  "description": "Just Build and its wiki as one offline desktop app - no login, no internet.",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js --native && electron build/app",
+    "dist:win": "node scripts/prepare.js --win && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "38.8.6",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "xyz.justbuild.offline",
+    "productName": "Just Build Offline",
+    "directories": {
+      "app": "build/app",
+      "output": "dist"
+    },
+    "asar": false,
+    "npmRebuild": false,
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": true,
+      "artifactName": "JustBuildOffline-Setup-${version}.${ext}",
+      "icon": "build/app/public/icons/app/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Just Build Offline",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": null
+  }
+}

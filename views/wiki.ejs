@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %> - Just Build Wiki</title>
+<meta name="description" content="<%= og.desc %>">
+<% if (typeof noindex !== 'undefined' && noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Just Build Wiki">
+<meta property="og:title" content="<%= title %> - Just Build Wiki">
+<meta property="og:description" content="<%= og.desc %>">
+<meta property="og:url" content="<%= og.url %>">
+<meta property="og:image" content="<%= og.image %>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Just Build Wiki - The Just Loot Compendium">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= title %> - Just Build Wiki">
+<meta name="twitter:description" content="<%= og.desc %>">
+<meta name="twitter:image" content="<%= og.image %>">
+<link rel="icon" href="/icons/app/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wiki-assets/wiki.css?v=<%= wikiAssetVersion %>">
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="logo"><a href="/wiki/Main_Page"><span class="wlogo" role="img" aria-label="Just Build logo"></span><span>Just Build<br><b>Wiki</b></span></a><button class="mbtn" type="button" id="wiki-menu">☰ Menu</button></div>
+    <form class="sbox" action="/wiki/Special:Search"><input name="q" placeholder="Search the wiki..." aria-label="Search the wiki"></form>
+    <a class="dlink" href="https://discord.com/invite/KVKQrpWDau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.6.1 18.1A19.9 19.9 0 0 0 6.2 21l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6.1-2.9c.5-5.2-.8-9.8-3.6-13.7ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Just Loot Discord</a><nav><%- nav %></nav>
+  </aside>
+  <main>
+    <div class="top"><div class="crumbs"><%- crumbs %></div><div class="tools"><%- tabs %><%- me %></div></div>
+    <%- body %>
+  </main>
+</div>
+<script src="/wiki-assets/wiki.js?v=<%= wikiAssetVersion %>"></script>
+</body>
+</html>

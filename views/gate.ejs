@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-name="gold" data-font="kode" data-border="gold" data-corners="none">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Just Build - Closed Beta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=New+Rocker&display=swap" rel="stylesheet">
+<style>
+  <%# Standalone theme tokens for the gate screen - deliberately not
+     loading /css/style.css here, since that stylesheet is only served
+     to sessions with confirmed site access (see server/index.js). %>
+  :root{
+    --font-body: "Kode Mono", "Consolas", monospace;
+    --radius: 4px;
+    --bg: #0a0a0d;
+    --bg-radial: #101014;
+    --panel: #121216;
+    --panel-grad-a: #16161b;
+    --panel-grad-b: #0e0e12;
+    --panel-border: #7a5f10;
+    --text-dim: #6b6b76;
+    --text-mid: #9a9aa4;
+    --text-bright: #e8e8ec;
+    --accent: #f4c430;
+  }
+  *{ box-sizing: border-box; }
+  html, body{
+    margin: 0;
+    background: var(--bg);
+  }
+  body{
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-radial) 0%, var(--bg) 55%);
+    color: var(--text-mid);
+    font-family: var(--font-body);
+    letter-spacing: 0.02em;
+  }
+  .gate-wrap{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .gate-card{
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, var(--panel-grad-a) 0%, var(--panel-grad-b) 100%);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .gate-brand{
+    font-family: "New Rocker", serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  .gate-subtitle{
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 0 0 28px;
+  }
+  .gate-user{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .gate-user img{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--panel-border);
+  }
+  .gate-user span{
+    font-size: 13px;
+    color: var(--text-bright);
+  }
+  .gate-message{
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin: 0 0 24px;
+  }
+  .gate-error{
+    font-size: 12px;
+    color: #ff6b6b;
+    margin: 0 0 16px;
+  }
+  .discord-login-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 20px;
+    background: #5865F2;
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .discord-login-btn:hover{ background: #4752c4; }
+
+  .gate-discord-link{
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .gate-discord-link:hover{ color: var(--text-bright); }
+
+  .gate-code-form{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gate-code-input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    color: var(--text-bright);
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .gate-code-input:focus{ outline: none; border-color: var(--accent); }
+  .gate-submit-btn{
+    padding: 12px 20px;
+    background: var(--accent);
+    color: #14100a;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .gate-submit-btn:hover{ filter: brightness(1.08); }
+
+  .gate-logout-link{
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+  }
+  .gate-logout-link:hover{ color: var(--text-mid); }
+</style>
+</head>
+<body>
+  <div class="gate-wrap">
+    <div class="gate-card">
+      <p class="gate-brand">Just Build</p>
+      <p class="gate-subtitle"><%= (session.loggedIn && !requireInviteCode) ? 'Access Revoked' : 'Closed Beta Access' %></p>
+
+      <% if (loginError) { %>
+        <p class="gate-error"><%= loginError %></p>
+      <% } %>
+
+      <% if (!session.loggedIn) { %>
+        <p class="gate-message">
+          This build is currently in closed testing.<br>
+          Log in with Discord to continue.
+        </p>
+        <a class="discord-login-btn" href="/api/auth/discord/login">Log in with Discord</a>
+      <% } else if (requireInviteCode) { %>
+        <div class="gate-user">
+          <% if (session.avatar) { %><img src="<%= session.avatar %>" alt=""><% } %>
+          <span><%= session.username %></span>
+        </div>
+        <p class="gate-message">
+          You're logged in, but this account doesn't have access yet.<br>
+          Enter your invite code below.
+        </p>
+        <form class="gate-code-form" id="redeem-form">
+          <input type="text" class="gate-code-input" id="redeem-code-input" placeholder="CODE-XXXXXXXX" autocomplete="off" autofocus>
+          <button type="submit" class="gate-submit-btn">Redeem Code</button>
+        </form>
+        <p class="gate-error" id="redeem-error" style="display:none;"></p>
+        <button type="button" class="gate-logout-link" id="gate-logout-btn">Log out</button>
+      <% } else { %>
+        <div class="gate-user">
+          <% if (session.avatar) { %><img src="<%= session.avatar %>" alt=""><% } %>
+          <span><%= session.username %></span>
+        </div>
+        <p class="gate-message">
+          Your access to the Just Build app has been revoked.<br>
+          Please contact the admin of this site.
+        </p>
+        <button type="button" class="gate-logout-link" id="gate-logout-btn">Log out</button>
+      <% } %>
+    </div>
+  </div>
+
+  <script src="/js/gate.js"></script>
+</body>
+</html>

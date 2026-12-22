@@ -1,0 +1,244 @@
+  <%# =========================== VIEW: EQUIPMENT =========================== %>
+  <section class="tab-view active" id="view-equipment">
+
+  <%# Shown only while the workspace holds a build loaded from Community
+       Builds (see __setNowViewingBuild in 12-community-builds.js). Any
+       other load - a local build, a chat snapshot, New Build - clears
+       it, so it never claims to be showing something it isn't. %>
+  <div class="now-viewing" id="now-viewing" hidden>
+    <p class="now-viewing-text">
+      <span class="now-viewing-line">
+        Now viewing
+        <span class="now-viewing-name"></span>
+        <span class="now-viewing-mastery"></span>
+      </span>
+      <span class="now-viewing-line now-viewing-byline">
+        Build by
+        <span class="now-viewing-author"></span>
+      </span>
+    </p>
+    <div class="community-build-vote-row now-viewing-votes">
+      <button type="button" class="community-vote-btn community-vote-up" title="Upvote" aria-label="Upvote">
+        <span aria-hidden="true">▲</span>
+      </button>
+      <span class="community-vote-score">0</span>
+      <button type="button" class="community-vote-btn community-vote-down" title="Downvote" aria-label="Downvote">
+        <span aria-hidden="true">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <%# PvP / Dungeon lineup: 3 kit tabs + the game's lock-in rule check
+       (46-equipment-lineup.js). Shown only while the switch is on PvP or Dungeon. %>
+  <div class="lineup-tabs" id="lineup-tabs" hidden></div>
+
+  <div class="build-layout">
+
+    <%# LEFT COLUMN %>
+    <div class="slot-column" id="left-column">
+      <div class="slot rarity-Mythic" data-slot="mythic"><span class="slot-label">Mythic</span><span class="slot-icon">✦</span></div>
+      <div class="slot" data-slot="helm"><span class="slot-label">Helm</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="shield"><span class="slot-label">Shoulders</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="chest"><span class="slot-label">Chest</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="bracers"><span class="slot-label">Bracers</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="gloves"><span class="slot-label">Gloves</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="ring1"><span class="slot-label">Ring</span><span class="slot-icon">○</span></div>
+      <div class="slot" data-slot="ring2"><span class="slot-label">Ring</span><span class="slot-icon">○</span></div>
+    </div>
+
+    <%# CENTER - STATS %>
+    <div class="center-panel themed-panel">
+
+      <h1 class="mastery-heading" id="build-archetype-heading" data-default="DUNGEON DELVER">DUNGEON DELVER</h1>
+
+      <div class="pvp-mode-switch-row">
+        <%# Stat normalization: PvP (left) / off (middle) / Dungeon (right).
+            Both sides rescale gear to Depth 10000 like the game - see
+            setNormMode() in 04-equipment-slots.js. %>
+        <div class="norm-mode-col">
+          <div class="norm-mode" id="norm-mode" data-mode="off">
+            <button type="button" class="norm-mode-label" data-norm="pvp" aria-pressed="false" title="Arena: gear at Depth 10000, Arena HP, 90% resist cap">PvP</button>
+            <button type="button" class="pvp-mode-switch norm-mode-switch" id="pvp-mode-switch" role="slider" aria-label="Stat normalization: PvP, off or Dungeon" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Off" title="PvP · off · Dungeon">
+              <span class="pvp-mode-switch-knob"></span>
+            </button>
+            <button type="button" class="norm-mode-label" data-norm="dungeon" aria-pressed="false" title="Dungeon kit: gear at Depth 10000, quality power and the party HP / attack multiplier">Dungeon</button>
+          </div>
+          <div class="norm-mode-btns">
+            <button type="button" class="build-roll-btn" id="build-roll-btn" aria-expanded="false" aria-controls="build-roll-panel" title="Set one Depth and Quality for the items in your build">Depth · Quality</button>
+            <%# Raid Wars lineup: 5 kits (Tank, Healer, 3 Damage), the raid's
+                own gear - 46-equipment-lineup.js. %>
+            <button type="button" class="build-roll-btn raid-lineup-btn" id="raid-lineup-btn" aria-pressed="false" title="Raid Wars lineup: 5 kits - Tank, Healer and 3 Damage - with their own gear">Raid Wars · 5 kits</button>
+            <button type="button" class="build-roll-btn raid-lineup-btn" id="map-lineup-btn" aria-pressed="false" title="Map lineup: 3 builds against a World Map boss, with their own gear">Map · 3 kits</button>
+          </div>
+        </div>
+        <div class="build-dpr" id="build-dpr" title="Damage per round against the Training Dummy (100 fights, 20 rounds, gear depth)">
+          <span class="build-dpr-label">DPR</span>
+          <span class="build-dpr-value" id="build-dpr-value">-</span>
+          <button type="button" class="build-dpr-calc-btn" id="build-dpr-calc-btn" style="display:none;">Calculate</button>
+        </div>
+      </div>
+      <%# One Depth / Quality for every item in the build (49-build-roll.js):
+          values rescaled with the game formulas, reforged lines kept. %>
+      <div class="build-roll-panel" id="build-roll-panel" hidden>
+        <div class="build-roll-fields">
+          <label class="build-roll-field"><span>Depth</span><input type="text" class="craft-input" id="build-roll-depth" inputmode="numeric" autocomplete="off" placeholder="unchanged"></label>
+          <label class="build-roll-field"><span>Quality (70-105%)</span><input type="text" class="craft-input" id="build-roll-quality" inputmode="decimal" autocomplete="off" placeholder="unchanged"></label>
+        </div>
+        <div class="build-roll-scope" role="radiogroup" aria-label="Items">
+          <label><input type="radio" name="build-roll-scope" value="all" checked> All items in your build</label>
+          <label><input type="radio" name="build-roll-scope" value="equipped"> Equipped only</label>
+        </div>
+        <div class="build-roll-actions">
+          <button type="button" class="craft-io-action-btn" id="build-roll-apply">Apply</button>
+          <button type="button" class="craft-io-action-btn" id="build-roll-close">Close</button>
+        </div>
+        <p class="build-roll-hint" id="build-roll-hint">Leave a field empty to keep each item's own value. Stat values are rescaled like the game does; reforged lines keep their roll.</p>
+      </div>
+      <p class="build-dpr-note" id="build-dpr-note"></p>
+      <div class="equip-rune-bar" id="equip-rune-bar" hidden></div>
+
+      <div class="stats-panel-wrap" id="stats-panel-wrap">
+      <div class="stats-panel-body" id="stats-panel-body">
+
+      <div class="build-mastery-tags" id="build-mastery-tags"></div>
+
+      <div class="stats-section" data-collapsible="true">
+        <h2 class="panel-heading section-heading">Main Stats</h2>
+        <div class="stat-columns cols-3">
+          <div class="stat-col">
+            <div class="stat-line build-power-line" data-stat-line="score"><span class="stat-name">Power</span><span class="stat-value" data-build-power>-</span><span class="stat-sub" data-build-power-fit hidden></span></div>
+            <div class="stat-line"><span class="stat-name">Defense</span><span class="stat-value" data-stat="defense">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Health</span><span class="stat-value" data-stat="health">-</span></div>
+            <div class="stat-line"><span class="stat-name">Armor</span><span class="stat-value" data-stat="armor">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Attack</span><span class="stat-value" data-stat="attack">-</span></div>
+            <div class="stat-line"><span class="stat-name">Resist</span><span class="stat-value" data-stat="resist">-</span></div>
+          </div>
+        </div>
+        <div class="effective-defense-row">
+          <span class="stat-name">Effective Defense</span>
+          <span class="stat-value effective-defense-value" data-stat="effective-defense">-</span>
+        </div>
+      </div>
+
+      <div class="stats-section" data-collapsible="true">
+        <h2 class="panel-heading section-heading">Secondary Stats</h2>
+        <div class="stat-columns cols-4">
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Dodge Chance</span><span class="stat-value" data-stat="dodge-chance">-</span></div>
+            <div class="stat-line"><span class="stat-name">Block Chance</span><span class="stat-value" data-stat="block-chance">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Crit Chance</span><span class="stat-value" data-stat="crit-chance">-</span></div>
+            <div class="stat-line"><span class="stat-name">Crit Damage</span><span class="stat-value" data-stat="crit-damage">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Attack Speed</span><span class="stat-value" data-stat="attack-speed">-</span></div>
+            <div class="stat-line"><span class="stat-name">Life Steal</span><span class="stat-value" data-stat="life-steal">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Barrier</span><span class="stat-value">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section" data-collapsible="true">
+        <h2 class="panel-heading section-heading">Build Masteries</h2>
+        <div class="stat-columns cols-3 mastery-columns">
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Frost Mastery</span><span class="stat-value" data-stat="frost-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Fire Mastery</span><span class="stat-value" data-stat="fire-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Lightning Mastery</span><span class="stat-value" data-stat="lightning-mastery">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Execute Mastery</span><span class="stat-value" data-stat="execute-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Bleed Mastery</span><span class="stat-value" data-stat="bleed-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Vampire Mastery</span><span class="stat-value" data-stat="vampire-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Thorns Mastery</span><span class="stat-value" data-stat="thorns-mastery">-</span></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-line"><span class="stat-name">Shadow Mastery</span><span class="stat-value" data-stat="shadow-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Holy Mastery</span><span class="stat-value" data-stat="holy-mastery">-</span></div>
+            <div class="stat-line"><span class="stat-name">Poison Mastery</span><span class="stat-value" data-stat="poison-mastery">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section" id="equipped-effects-section" style="display:none;">
+        <h2 class="panel-heading section-heading">Active Effects</h2>
+        <div class="equipped-effects-tags" id="equipped-effects-tags"></div>
+      </div>
+
+      </div>
+      </div>
+
+    </div>
+
+    <%# RIGHT COLUMN %>
+    <div class="slot-column" id="right-column">
+      <div class="slot" data-slot="amulet"><span class="slot-label">Amulet</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="waist"><span class="slot-label">Waist</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="legs"><span class="slot-label">Legs</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="boots"><span class="slot-label">Boots</span><span class="slot-icon">◈</span></div>
+      <div class="slot" data-slot="trinket1"><span class="slot-label">Trinket</span><span class="slot-icon">○</span></div>
+      <div class="slot" data-slot="trinket2"><span class="slot-label">Trinket</span><span class="slot-icon">○</span></div>
+      <div class="slot" data-slot="mainhand"><span class="slot-label">Main Hand</span><span class="slot-icon">⚔</span></div>
+      <div class="slot" data-slot="offhand"><span class="slot-label">Off Hand</span><span class="slot-icon">⚔</span></div>
+      <%# ============ PET - used by Battle Simulations ============ %>
+      <div class="pet-panel themed-panel" id="pet-panel">
+        <h2 class="panel-heading">Pet</h2>
+        <div class="pet-panel-grid">
+          <div class="pet-field pet-field-pick">
+            <span class="pet-field-label">Pet</span>
+            <button type="button" class="pet-pick-card" id="pet-pick-btn" aria-haspopup="dialog">
+              <span class="pet-pick-icon" id="pet-pick-icon"></span>
+              <span class="pet-pick-text">
+                <span class="pet-pick-name" id="pet-pick-name">Choose a pet…</span>
+                <span class="pet-pick-sub" id="pet-pick-sub">Family bonus applies in Battle Simulations</span>
+              </span>
+            </button>
+          </div>
+          <label class="pet-field">
+            <span class="pet-field-label">Rarity</span>
+            <select class="login-input pet-select" id="pet-rarity-select">
+              <option value="common">Common</option>
+              <option value="rare">Rare</option>
+              <option value="epic">Epic</option>
+              <option value="legendary">Legendary</option>
+              <option value="mythic">Mythic</option>
+            </select>
+          </label>
+          <label class="pet-field">
+            <span class="pet-field-label">Level</span>
+            <input type="number" class="login-input pet-level-input" id="pet-level-input" min="1" max="50" step="1" value="1" inputmode="numeric">
+          </label>
+          <div class="pet-field pet-field-pick">
+            <span class="pet-field-label">Item Carry</span>
+            <button type="button" class="pet-pick-card" id="pet-carry-btn" aria-haspopup="dialog" disabled>
+              <span class="pet-pick-icon pet-pick-icon-item" id="pet-carry-icon"></span>
+              <span class="pet-pick-text">
+                <span class="pet-pick-name" id="pet-carry-name">Nothing carried</span>
+                <span class="pet-pick-sub" id="pet-carry-sub">Any Legendary effect - no stats</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="pet-summary" id="pet-summary">
+          <p class="pet-summary-line" id="pet-summary-perk">No pet selected - pets add their family bonus to Battle Simulations.</p>
+          <p class="pet-summary-line pet-summary-dim" id="pet-summary-mastery"></p>
+          <p class="pet-summary-line pet-summary-dim" id="pet-summary-carry"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notes-panel themed-panel">
+    <h2 class="panel-heading">Notes</h2>
+    <textarea class="notes-textarea" id="build-notes-textarea" placeholder="Write build notes, strategy, or reminders here..."></textarea>
+  </div>
+
+  </section>

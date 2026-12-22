@@ -1,0 +1,174 @@
+/* =========================================================
+   JUST BUILD - LANDSCAPE PHONE LAYOUT
+   Loaded LAST (after redesign.css) with
+     media="(orientation: landscape) and (max-height: 500px) and (pointer: coarse)"
+   so it only applies to a handset turned sideways, and so it wins the
+   cascade against redesign.css, which restyles the same elements at
+   desktop scope. Tablets in landscape (iPad is 768px+ tall) and short
+   desktop windows (no coarse pointer) stay on the desktop layout.
+
+   mobile.css is loaded for this case too, so everything
+   orientation-independent is inherited from there. What changes here is
+   the one thing landscape reverses: the screen is wide and very short -
+   roughly 844x390 - so vertical space is scarce and horizontal space is
+   the surplus. Rules below either buy height back or spend the width on
+   panels that were stacked.
+
+   Colours, borders and corners still come from the theme variables in
+   style.css, so cosmetics keep working untouched.
+   ========================================================= */
+
+/* ---------- page frame ----------
+   viewport-fit=cover means the page is laid out under the notch and the
+   home indicator, which sideways sit on the LEFT and RIGHT edges, so
+   the insets keep content clear of them. Deliberately NO background on
+   html: that would paint over the themed photo on body::before, which
+   sits at z-index -2 and so renders behind the root element's
+   background - see the note above body{background} in style.css. */
+body{
+  padding:
+    6px
+    calc(12px + env(safe-area-inset-right))
+    calc(var(--footer-banner-height, 0px) + 20px)
+    calc(12px + env(safe-area-inset-left));
+}
+
+/* ---------- header ----------
+   The phone rules already put the tabs into a side panel and leave one
+   short row of burger, brand and actions; sideways it only needs to be
+   a little tighter. */
+.page-topbar.app-header{
+  margin-bottom: 8px;
+  padding-top: 2px;
+}
+.app-header-tabs{
+  width: min(264px, 42vw);
+}
+.app-header-tabs .tab-btn,
+.app-header-tabs .new-build-btn{ min-height: 34px; font-size: calc(8px * var(--font-scale, 1)); }
+
+/* ---------- Equipment ----------
+   Stats stay ABOVE the gear, exactly as in portrait: side by side the
+   stat cards get too narrow to read. The 4x4 grid inherited from the
+   phone rules is kept; only the slot height comes down, since four rows
+   of 86px on a 390px screen means scrolling past the whole grid. */
+.slot{ height: 66px; }
+.slot-label{ font-size: calc(8px * var(--font-scale, 1)); }
+.pet-panel,
+.notes-panel{ margin-top: 10px; padding: 12px; }
+.pet-panel-grid{ grid-template-columns: repeat(3, 1fr); }
+.mastery-heading{ font-size: calc(13px * var(--font-scale, 1)); letter-spacing: 0.18em; }
+.build-mastery-tags{ margin: 4px 0 12px; }
+
+/* ---------- Items: two lists side by side ---------- */
+.items-columns{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Build cards stay one per row - two across makes the name, archetype,
+   DPR and Score chips collide. */
+.local-builds-list,
+.community-builds-list{
+  display: block;
+}
+
+/* ---------- Battle Simulations ----------
+   Enemy setup across the top, then the two stat panels side by side,
+   then log beside damage breakdown. The three sidebar panels are
+   grid items of the layout itself (display: contents on the aside), so
+   each can be placed in its own cell. */
+.battle-sims-layout{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.battle-sims-sidebar{ display: contents; }
+.enemy-setup-panel{ grid-column: 1 / -1; grid-row: 1; }
+.battle-sims-main{ grid-column: 1; grid-row: 2; }
+.enemy-stats-panel{ grid-column: 2; grid-row: 2; }
+.combat-log-panel{ grid-column: 1; grid-row: 3; }
+.dmg-breakdown-panel{ grid-column: 2; grid-row: 3; }
+.enemy-setup-controls{ grid-template-columns: repeat(4, 1fr); }
+/* dvh caps written for a tall screen are far too generous here. */
+.combat-log-body{ max-height: 46dvh; }
+.dmg-breakdown-panel-inner{ max-height: 46dvh; overflow-y: auto; }
+.combat-log-total-dmg{ font-size: calc(16px * var(--font-scale, 1)); }
+.dmg-breakdown-total{ font-size: calc(20px * var(--font-scale, 1)); }
+
+/* ---------- modals: a side sheet, not a full screen ----------
+   A full-bleed sheet on an 844px-wide screen is a very long line
+   length, and the phone rules force it to at least 100dvh. Sideways it
+   becomes a panel on the right, full height, with its own scroll. */
+.modal-overlay{
+  justify-content: flex-end;
+  align-items: stretch;
+}
+.modal{
+  width: min(460px, 68vw);
+  max-width: none;
+  min-height: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    calc(14px + env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom))
+    14px;
+}
+.modal-header{
+  top: calc(-12px - env(safe-area-inset-top));
+  margin: -12px -14px 12px;
+  padding: 12px 14px;
+}
+.modal .opt-section{ margin-bottom: 14px; }
+
+/* The spin strip is the exception to the narrow sheet: several cards
+   side by side under the marker is the whole effect, and at 460px only
+   one and a half fit. Smaller cards, as in portrait, keep it within the
+   short height without scrolling. */
+.spin-modal{ width: min(760px, 92vw); }
+.spin-strip{ --card-w: 150px; --card-h: 112px; }
+.spin-card-name{ font-size: calc(13px * var(--font-scale, 1)); }
+
+/* ---------- drawers ----------
+   Both float at the bottom-right in portrait. Sideways the bottom edge
+   is only a few pixels below the content, so they move to the middle of
+   the right edge and the chat opens as a half-width panel. */
+.side-drawer{
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-90%);
+  align-items: flex-end;
+}
+.chat-drawer{
+  top: 50%;
+  bottom: auto;
+  margin-top: 0;
+  transform: translateY(10%);
+  align-items: flex-end;
+}
+.side-drawer-panel{ max-height: calc(100dvh - 40px); }
+.chat-drawer-panel{ height: calc(100dvh - 40px); }
+.chat-drawer.open .chat-drawer-panel{ width: min(560px, 62vw); }
+
+/* ---------- footer ----------
+   The disclaimer is a block of small print; sideways it is pure height,
+   so it collapses to a single line the page can scroll past. */
+.footer-note.site-disclaimer{
+  margin-top: 18px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  font-size: calc(7px * var(--font-scale, 1));
+}
+
+/* ---------- Craft form: Depth / Quality / Score row ----------
+   Three columns share ~283 px here, leaving each input 92 px wide with
+   the phone's 16 px text: 6 digits fit exactly, and Depth now takes 7
+   (up to 9999999). Less side padding gives the 7th digit room. */
+#craft-stats-row .craft-input{
+  padding-left: 8px;
+  padding-right: 8px;
+}

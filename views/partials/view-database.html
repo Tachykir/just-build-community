@@ -1,0 +1,715 @@
+  <%# =========================== VIEW: ADMIN PANEL =========================== %>
+  <section class="tab-view" id="view-database">
+
+    <div class="db-page admin-page">
+
+      <div class="admin-shell">
+
+        <nav class="db-tabs admin-section-tabs admin-nav" aria-label="Admin sections">
+          <div class="admin-nav-brand">
+            <span class="admin-nav-brand-title">Admin Panel</span>
+            <span class="admin-nav-brand-sub">Just Build</span>
+          </div>
+          <button type="button" class="db-tab admin-nav-btn active" data-section="overview" id="admin-section-overview-btn">
+            <span class="admin-nav-label">Overview</span>
+            <span class="admin-nav-desc">Traffic and who is online</span>
+          </button>
+          <span class="admin-nav-group">People</span>
+          <button type="button" class="db-tab admin-nav-btn" data-section="users" id="admin-section-users-btn">
+            <span class="admin-nav-label">Users</span>
+            <span class="admin-nav-desc">Accounts, grants, spins</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="codes" id="admin-section-codes-btn">
+            <span class="admin-nav-label">Codes</span>
+            <span class="admin-nav-desc">Generate, active, used</span>
+          </button>
+          <span class="admin-nav-group">Game data</span>
+          <button type="button" class="db-tab admin-nav-btn" data-section="catalog" id="admin-section-catalog-btn">
+            <span class="admin-nav-label">Item Catalog</span>
+            <span class="admin-nav-desc">Legendary &amp; Mythic items</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="formulas" id="admin-section-formulas-btn">
+            <span class="admin-nav-label">Stat Formulas</span>
+            <span class="admin-nav-desc">Equipment stats</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="pools" id="admin-section-pools-btn">
+            <span class="admin-nav-label">Affix Pools</span>
+            <span class="admin-nav-desc">Craftable affixes per type</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="glossary" id="admin-section-glossary-btn" hidden>
+            <span class="admin-nav-label">Glossary</span>
+            <span class="admin-nav-desc">Glossary entries</span>
+          </button>
+          <span class="admin-nav-group">Site</span>
+          <button type="button" class="db-tab admin-nav-btn" data-section="site" id="admin-section-site-btn">
+            <span class="admin-nav-label">Site Settings</span>
+            <span class="admin-nav-desc">Version, access, app</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="shop" id="admin-section-shop-btn">
+            <span class="admin-nav-label">Praise Shop</span>
+            <span class="admin-nav-desc">Prices, custom items</span>
+          </button>
+          <button type="button" class="db-tab admin-nav-btn" data-section="spins" id="admin-section-spins-btn">
+            <span class="admin-nav-label">Spins &amp; Rewards</span>
+            <span class="admin-nav-desc">Odds, tiers, daily login</span>
+          </button>
+          <button type="button" class="logout-btn admin-nav-logout" id="db-logout-btn">Log Out</button>
+        </nav>
+
+        <div class="admin-content">
+
+          <%# ---- OVERVIEW ---- %>
+          <div class="admin-section" id="admin-section-overview">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Overview</h2>
+                <p class="admin-section-desc">How the site is doing right now.</p>
+              </div>
+            </header>
+
+            <%# Site traffic (server/lib/site-activity.js), refreshed with the section. %>
+            <div class="admin-visit-stats" id="admin-visit-stats">
+                <div class="admin-visit-stat"><span class="admin-visit-stat-label">Visits this month</span><span class="admin-visit-stat-value" id="admin-visits-month">–</span><span class="admin-visit-stat-sub" id="admin-visits-month-unique"></span></div>
+                <div class="admin-visit-stat"><span class="admin-visit-stat-label">Visits in last 24h</span><span class="admin-visit-stat-value" id="admin-visits-day">–</span><span class="admin-visit-stat-sub" id="admin-visits-day-unique"></span></div>
+                <div class="admin-visit-stat"><span class="admin-visit-stat-label">Builders Online</span><span class="admin-visit-stat-value" id="admin-visits-online">–</span><span class="admin-visit-stat-sub">last 2.5 min</span></div>
+              </div>
+
+            <div class="admin-overview-tiles">
+              <button type="button" class="admin-overview-tile" data-go-section="users">
+                <span class="admin-overview-tile-label">Accounts</span>
+                <span class="admin-overview-tile-value" data-mirror="access-users-count">-</span>
+                <span class="admin-overview-tile-sub">Open Users</span>
+              </button>
+              <button type="button" class="admin-overview-tile" data-go-section="codes">
+                <span class="admin-overview-tile-label">Active codes</span>
+                <span class="admin-overview-tile-value" data-mirror="access-codes-count">-</span>
+                <span class="admin-overview-tile-sub">Open Codes</span>
+              </button>
+              <button type="button" class="admin-overview-tile" data-go-section="site">
+                <span class="admin-overview-tile-label">App version</span>
+                <span class="admin-overview-tile-value admin-overview-tile-value-text" data-mirror="app-version-value">-</span>
+                <span class="admin-overview-tile-sub">Open Site Settings</span>
+              </button>
+            </div>
+
+            <div class="admin-card admin-online-card">
+              <h3 class="admin-card-title">Online now</h3>
+              <div class="admin-online-list" id="admin-online-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <%# ---- CATALOG ---- %>
+          <div class="admin-section" id="admin-section-catalog" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Item Catalog</h2>
+                <p class="admin-section-desc">Legendary and Mythic items.</p>
+              </div>
+              <div class="admin-section-actions">
+                <button type="button" class="login-btn admin-btn-primary" id="db-add-item">+ Add Item</button>
+              </div>
+            </header>
+
+            <div class="admin-toolbar">
+              <div class="db-tabs admin-segmented">
+                <button type="button" class="db-tab active" data-rarity="Legendary" id="db-tab-legendary">Legendary</button>
+                <button type="button" class="db-tab" data-rarity="Mythic" id="db-tab-mythic">Mythic</button>
+              </div>
+              <input type="search" class="login-input admin-search" id="db-item-search" placeholder="Search by name, effect, type or element…" data-placeholder-phone="Name, effect, type, element" aria-label="Search the item catalog by name, effect, type or element" autocomplete="off">
+              <span class="admin-count" id="db-item-count"></span>
+            </div>
+            <p class="db-hint admin-status" id="db-hint" role="status"></p>
+
+            <div class="db-list admin-list" id="db-item-list"></div>
+
+            <div class="admin-danger-row">
+              <button type="button" class="login-btn admin-btn-quiet" id="db-reset">Reset catalog to defaults</button>
+            </div>
+          </div>
+
+          <%# ---- STAT FORMULAS ---- %>
+          <div class="admin-section" id="admin-section-formulas" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Stat Formulas</h2>
+                <p class="admin-section-desc">Equipment stat formulas.</p>
+              </div>
+              <div class="admin-section-actions">
+                <button type="button" class="login-btn admin-btn-quiet" id="formulas-reset-all">Reset all</button>
+              </div>
+            </header>
+            <p class="db-hint admin-status" id="formulas-hint" role="status"></p>
+            <div class="db-list admin-list" id="formulas-list"></div>
+          </div>
+
+          <%# ---- AFFIX POOLS ---- %>
+          <div class="admin-section" id="admin-section-pools" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Affix Pools</h2>
+                <p class="admin-section-desc">Craftable affixes per item type.</p>
+              </div>
+              <div class="admin-section-actions">
+                <button type="button" class="login-btn admin-btn-quiet" id="affix-pools-reset-all">Reset all</button>
+              </div>
+            </header>
+            <p class="db-hint admin-status" id="affix-pools-hint" role="status"></p>
+            <div class="db-list admin-list" id="affix-pools-list"></div>
+          </div>
+
+          <%# ---- GLOSSARY ---- %>
+          <div class="admin-section" id="admin-section-glossary" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Glossary Text</h2>
+                <p class="admin-section-desc">Glossary entries.</p>
+              </div>
+              <div class="admin-section-actions">
+                <button type="button" class="login-btn admin-btn-quiet" id="admin-glossary-reset-all">Reset all text</button>
+              </div>
+            </header>
+            <div class="admin-toolbar">
+              <input type="search" class="login-input admin-search" id="admin-glossary-search" placeholder="Search entries…" autocomplete="off">
+            </div>
+            <p class="db-hint admin-status" id="admin-glossary-hint" role="status"></p>
+            <div class="db-list admin-list" id="admin-glossary-list"></div>
+          </div>
+
+          <%# ---- CODES & USERS ---- %>
+          <div class="admin-section" id="admin-section-codes" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Codes</h2>
+                <p class="admin-section-desc">Generate codes; active and used codes.</p>
+              </div>
+            </header>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Generate codes</h3>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Unlocks</span>
+                  <select id="access-code-grants" class="login-input" title="What this code unlocks">
+            <option value="access">Site Access</option>
+            <option value="bloodweb">BLOODWEB Cosmetic</option>
+            <option value="battlesims">PLUS (Battle Simulations)</option>
+            <option value="spins">Spins</option>
+            <option value="bundle:supporter">SUPPORTER (all 7 Supporter styles)</option>
+            <option value="cosmetic:matrixcore">MATRIX CORE Cosmetic</option>
+            <option value="cosmetic:neonsakura">NEON SAKURA Cosmetic</option>
+            <option value="cosmetic:interstellar">INTERSTELLAR Cosmetic</option>
+            <option value="cosmetic:bloodknight">BLOOD KNIGHT Cosmetic</option>
+            <option value="cosmetic:arcanecosmos">ARCANE COSMOS Cosmetic</option>
+            <option value="cosmetic:ancientwilds">ANCIENT WILDS Cosmetic</option>
+            <option value="cosmetic:cyberglitch">CYBER GLITCH Cosmetic</option>
+            <option value="cosmetic:blazingembers">BLAZING EMBERS Cosmetic</option>
+            <option value="cosmetic:etchedrunes">ETCHED RUNES Cosmetic</option>
+            <option value="cosmetic:stormcaller">STORMCALLER Cosmetic</option>
+            <option value="cosmetic:midashoard">MIDAS HOARD Cosmetic</option>
+            <option value="cosmetic:holofoil">HOLO FOIL Cosmetic</option>
+            <option value="cosmetic:glacialshatter">GLACIAL SHATTER Cosmetic</option>
+            <option value="cosmetic:abyssaltide">ABYSSAL TIDE Cosmetic</option>
+            <option value="cosmetic:solareclipse">SOLAR ECLIPSE Cosmetic</option>
+            <option value="cosmetic:phantomveil">PHANTOM VEIL Cosmetic</option>
+            <option value="cosmetic:clockwork">CLOCKWORK Cosmetic</option>
+            <option value="cosmetic:toxichazard">TOXIC HAZARD Cosmetic</option>
+            <option value="cosmetic:sourcecode">SOURCE CODE Cosmetic</option>
+            <option value="cosmetic:inkbrush">INK AND BRUSH Cosmetic</option>
+            <option value="cosmetic:ironsentinel">IRON SENTINEL Cosmetic</option>
+            <option value="cosmetic:borealis">AURORA BOREALIS Cosmetic</option>
+            <option value="cosmetic:lanternfest">LANTERN FESTIVAL Cosmetic</option>
+            <option value="cosmetic:openingnight">OPENING NIGHT Cosmetic</option>
+            <option value="cosmetic:origami">ORIGAMI Cosmetic</option>
+            <option value="cosmetic:sugarrush">SUGAR RUSH Cosmetic</option>
+            <option value="cosmetic:vinyllounge">VINYL LOUNGE Cosmetic</option>
+            <option value="cosmetic:chalkboard">CHALKBOARD Cosmetic</option>
+            <option value="cosmetic:blueprint">BLUEPRINT Cosmetic</option>
+            <option value="cosmetic:dune">DUNE Cosmetic</option>
+            <option value="cosmetic:seraphim">SERAPHIM Cosmetic</option>
+            <option value="cosmetic:zodiac">ZODIAC Cosmetic</option>
+            <option value="cosmetic:eventhorizon">EVENT HORIZON Cosmetic</option>
+            <option value="cosmetic:tsukuyomi">TSUKUYOMI Cosmetic</option>
+            <option value="cosmetic:terrazzo">TERRAZZO Cosmetic</option>
+            <option value="cosmetic:outrun">OUTRUN Cosmetic</option>
+            <option value="cosmetic:pharaoh">PHARAOH Cosmetic</option>
+            <option value="cosmetic:overseer">OVERSEER Cosmetic</option>
+            <option value="cosmetic:prismaticvoid">PRISMATIC VOID Cosmetic</option>
+            <option value="cosmetic:koipond">KOI POND Cosmetic</option>
+            <option value="cosmetic:fireflymeadow">FIREFLY MEADOW Cosmetic</option>
+            <option value="cosmetic:butterflygarden">BUTTERFLY GARDEN Cosmetic</option>
+            <option value="cosmetic:forestspirits">FOREST SPIRITS Cosmetic</option>
+            <option value="cosmetic:cozycats">COZY CATS Cosmetic</option>
+            <option value="cosmetic:winterbirds">WINTER BIRDS Cosmetic</option>
+            <option value="cosmetic:murmuration">STARLING MURMURATION Cosmetic</option>
+            <option value="cosmetic:glowingtide">GLOWING TIDE Cosmetic</option>
+          </select>
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Expires <em>(optional)</em></span>
+                  <input type="date" id="access-code-expiry" class="login-input" title="Expiration date (optional)">
+                </label>
+                <label class="admin-field admin-field-narrow">
+                  <span class="admin-field-label">How many</span>
+                  <input type="number" id="access-code-count" class="login-input access-count-input" title="How many codes to generate" value="1" min="1" max="100" step="1">
+                </label>
+                <label class="admin-field admin-field-narrow" id="access-code-spins-field" hidden>
+                  <span class="admin-field-label">Spins per use</span>
+                  <input type="number" id="access-code-spins" class="login-input access-count-input" title="Spins added each time the code is redeemed" value="1" min="1" max="1000" step="1">
+                </label>
+                <label class="admin-field admin-field-narrow">
+                  <span class="admin-field-label">Uses per code</span>
+                  <input type="number" id="access-code-uses" class="login-input access-count-input" title="How many players can redeem each code (each player only once)" value="1" min="1" max="10000" step="1">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn admin-btn-primary" id="access-generate-btn">Generate</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="access-generate-hint" role="status"></p>
+              <div class="access-export-row" id="access-export-row" style="display:none;">
+                <p class="db-hint" id="access-generated-summary"></p>
+                <button type="button" class="login-btn" id="access-export-btn">Export as .txt</button>
+              </div>
+            </div>
+
+            <div class="access-section" id="access-codes-section">
+              <button type="button" class="access-section-header themed-panel" id="access-codes-toggle" aria-expanded="true">
+                <span class="access-section-chevron">▾</span>
+                <span class="access-section-label">Active Codes</span>
+                <span class="access-section-count" id="access-codes-count"></span>
+              </button>
+              <div class="access-section-body" id="access-codes-body">
+                <div class="access-section-body-inner">
+                  <input type="search" id="access-codes-search" class="login-input access-search-input"
+                         placeholder="Filter codes…" autocomplete="off">
+                  <div class="db-list" id="access-codes-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="access-section" id="access-used-codes-section">
+              <button type="button" class="access-section-header themed-panel" id="access-used-codes-toggle" aria-expanded="true">
+                <span class="access-section-chevron">▾</span>
+                <span class="access-section-label">Used Codes</span>
+                <span class="access-section-count" id="access-used-codes-count"></span>
+              </button>
+              <div class="access-section-body" id="access-used-codes-body">
+                <div class="access-section-body-inner">
+                  <input type="search" id="access-used-codes-search" class="login-input access-search-input"
+                         placeholder="Filter codes…" autocomplete="off">
+                  <div class="db-list" id="access-used-codes-list"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="admin-section" id="admin-section-users" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Users</h2>
+                <p class="admin-section-desc">Direct grants and every account.</p>
+              </div>
+            </header>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Grant directly</h3>
+              <div class="admin-form-grid access-grant-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">User</span>
+                  <input type="text" id="access-grant-user" class="login-input" list="access-grant-user-list"
+                         placeholder="Username or Discord ID" autocomplete="off" spellcheck="false">
+                  <datalist id="access-grant-user-list"></datalist>
+                </label>
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Grant</span>
+                  <select id="access-grant-what" class="login-input"></select>
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn admin-btn-primary" id="access-grant-btn">Grant</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="access-grant-hint" role="status"></p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Grant spins</h3>
+              <div class="admin-form-grid access-grant-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">User</span>
+                  <input type="text" id="spin-grant-user" class="login-input" list="access-grant-user-list"
+                         placeholder="Username or Discord ID" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Spins</span>
+                  <input type="number" id="spin-grant-amount" class="login-input" value="1" min="1" max="1000" step="1">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn admin-btn-primary" id="spin-grant-btn">Grant</button>
+                </div>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="spin-grant-all-btn">Grant to all</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="spin-grant-hint" role="status"></p>
+            </div>
+
+            <div class="access-section" id="access-users-section">
+              <button type="button" class="access-section-header themed-panel" id="access-users-toggle" aria-expanded="true">
+                <span class="access-section-chevron">▾</span>
+                <span class="access-section-label">Users</span>
+                <span class="access-section-count" id="access-users-count"></span>
+              </button>
+              <div class="access-section-body" id="access-users-body">
+                <div class="access-section-body-inner">
+                  <input type="search" id="access-users-search" class="login-input access-search-input"
+                         placeholder="Filter users…" autocomplete="off">
+                  <div class="db-list" id="access-users-list"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <%# ---- SITE SETTINGS ---- %>
+          <div class="admin-section" id="admin-section-site" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Site Settings</h2>
+                <p class="admin-section-desc">Version, footer, introduction, access and app updates.</p>
+              </div>
+            </header>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Version &amp; footer</h3>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Just Loot version</span>
+                  <input type="text" id="site-version-input" class="login-input" placeholder="e.g. 1.4.2" maxlength="40">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="site-version-save-btn">Save</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="site-version-hint" role="status">Max 40 characters.</p>
+
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Build tag</span>
+                  <input type="text" id="site-build-tag-input" class="login-input" placeholder="e.g. Season 2" maxlength="30">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="site-build-tag-save-btn">Save</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="site-build-tag-hint" role="status">Max 30 characters. Builds saved from now on.</p>
+
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field">
+                  <span class="admin-field-label">Hunt number</span>
+                  <input type="number" id="site-hunt-number-input" class="login-input" placeholder="e.g. 12" min="1" max="9999" step="1">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="site-hunt-next-btn" title="Next week's Hunt: +1 and save">Next Hunt (+1)</button>
+                </div>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="site-hunt-number-save-btn">Save</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="site-hunt-number-hint" role="status">Builds saved with the HUNT tag from now on show "HUNT &lt;number&gt;"; older ones keep theirs.</p>
+
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field">
+                  <span class="admin-field-label">Footer tag 1</span>
+                  <input type="text" id="footer-tag1-input" class="login-input" placeholder="e.g. Alpha" maxlength="20">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Footer tag 2</span>
+                  <input type="text" id="footer-tag2-input" class="login-input" placeholder="e.g. V1.2.1a" maxlength="20">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="footer-tags-save-btn">Save</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="footer-tags-hint" role="status">Max 20 characters each.</p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Introduction</h3>
+              <div class="shop-price-admin-grid" id="intro-stats-grid">
+                <div class="shop-price-admin-row">
+                  <label for="intro-stat-legendaryEffects">Legendary effects</label>
+                  <input type="number" min="0" max="9999" step="1" class="login-input" id="intro-stat-legendaryEffects" data-stat="legendaryEffects">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="intro-stat-mythicEffects">Mythic effects</label>
+                  <input type="number" min="0" max="9999" step="1" class="login-input" id="intro-stat-mythicEffects" data-stat="mythicEffects">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="intro-stat-petSpecies">Pet species</label>
+                  <input type="number" min="0" max="9999" step="1" class="login-input" id="intro-stat-petSpecies" data-stat="petSpecies">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="intro-stat-themes">Themes</label>
+                  <input type="number" min="0" max="9999" step="1" class="login-input" id="intro-stat-themes" data-stat="themes">
+                </div>
+              </div>
+              <div class="admin-card-actions">
+                <button type="button" class="login-btn" id="intro-stats-save-btn">Save</button>
+              </div>
+              <p class="db-hint admin-status" id="intro-stats-hint" role="status"></p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Maintenance</h3>
+              <label class="admin-toggle-row" for="maintenance-checkbox">
+                <input type="checkbox" class="craft-reforge-checkbox" id="maintenance-checkbox">
+                <span>
+                  <span class="admin-toggle-label">Maintenance mode</span>
+                  <span class="db-hint admin-status" id="maintenance-hint">On: everyone except admins sees "Just Build is currently Offline". Open pages switch to it within a minute.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Buy me a coffee</h3>
+              <label class="admin-toggle-row" for="bmc-checkbox">
+                <input type="checkbox" class="craft-reforge-checkbox" id="bmc-checkbox">
+                <span>
+                  <span class="admin-toggle-label">Show in the menu</span>
+                  <span class="db-hint admin-status">The last item of the Menu, with the live total raised ($) and a progress bar to the goal (empty goal = no bar). The total = Raised before + payments from the buymeacoffee.com webhook (POST /api/bmc/webhook, needs BMC_WEBHOOK_SECRET).</span>
+                </span>
+              </label>
+              <label class="admin-toggle-row" for="bmc-monthly-checkbox">
+                <input type="checkbox" class="craft-reforge-checkbox" id="bmc-monthly-checkbox">
+                <span>
+                  <span class="admin-toggle-label">Reset every month</span>
+                  <span class="db-hint admin-status">Counts only this month's payments (from the 1st, UTC); Raised before is left out.</span>
+                </span>
+              </label>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">buymeacoffee.com page</span>
+                  <input type="text" id="bmc-username-input" class="login-input" placeholder="e.g. justbuild" maxlength="80">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Goal ($)</span>
+                  <input type="number" id="bmc-goal-input" class="login-input" placeholder="e.g. 20" min="0" step="1">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Raised before ($)</span>
+                  <input type="number" id="bmc-base-input" class="login-input" placeholder="0" min="0" step="0.01" title="Added to the webhook payments: what the page had raised before the webhook was set up">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="bmc-save-btn">Save</button>
+                </div>
+              </div>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Description (under the button, optional)</span>
+                  <input type="text" id="bmc-note-input" class="login-input" placeholder="e.g. Keeps the servers running - thank you!" maxlength="140">
+                </label>
+              </div>
+              <p class="db-hint admin-status" id="bmc-hint" role="status"></p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Access control</h3>
+              <label class="admin-toggle-row" for="require-invite-code-checkbox">
+                <input type="checkbox" class="craft-reforge-checkbox" id="require-invite-code-checkbox">
+                <span>
+                  <span class="admin-toggle-label">Require an invite code for new players</span>
+                  <span class="db-hint admin-status" id="require-invite-code-hint">New accounts only.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">App updates (PWA)</h3>
+              <p class="db-hint">Every deploy that changes the app is a new version: installed apps and open tabs reload into it by themselves. Force app update makes a new version without a deploy, for when players are stuck on an old copy.</p>
+              <div class="admin-form-grid access-generate-row">
+                <div class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Current app version</span>
+                  <code id="app-version-value">-</code>
+                </div>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="app-force-update-btn">Force app update</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="app-force-update-hint" role="status"></p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Cyber Glitch theme timing</h3>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field">
+                  <span class="admin-field-label">Min delay (ms)</span>
+                  <input type="number" id="cyberglitch-min-ms-input" class="login-input" placeholder="9000" min="500" max="300000" step="500">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Max delay (ms)</span>
+                  <input type="number" id="cyberglitch-max-ms-input" class="login-input" placeholder="23000" min="500" max="300000" step="500">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn" id="cyberglitch-timing-save-btn">Save</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="cyberglitch-timing-hint" role="status">Milliseconds. Defaults 9000 / 23000.</p>
+            </div>
+
+            <div class="admin-card admin-card-danger">
+              <h3 class="admin-card-title">Danger zone</h3>
+              <p class="db-hint">Applies to every account.</p>
+              <div class="admin-card-actions">
+                <button type="button" class="login-btn danger-btn" id="revoke-all-access-btn">Revoke all access</button>
+                <button type="button" class="login-btn" id="grant-all-access-btn">Grant all access</button>
+              </div>
+              <p class="db-hint admin-status" id="bulk-access-hint" role="status"></p>
+            </div>
+
+          </div>
+
+          <div class="admin-section" id="admin-section-shop" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Praise Shop</h2>
+                <p class="admin-section-desc">Prices by tier and custom items.</p>
+              </div>
+            </header>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Praise Shop</h3>
+              <p class="db-hint">Price in Praise. Blank = not for sale.</p>
+              <div class="shop-price-admin-grid" id="shop-price-admin-grid"></div>
+              <div class="admin-card-actions">
+                <button type="button" class="login-btn" id="shop-prices-save-btn">Save prices</button>
+              </div>
+              <p class="db-hint admin-status" id="shop-prices-hint" role="status"></p>
+
+              <h4 class="admin-subtitle">Custom items</h4>
+              <p class="db-hint">Items without a cosmetic. Limit = how many one player can buy (blank = no limit).</p>
+              <div id="shop-custom-items-admin-list" class="shop-custom-items-admin-list"></div>
+              <div class="admin-form-grid access-generate-row">
+                <label class="admin-field admin-field-wide">
+                  <span class="admin-field-label">Name</span>
+                  <input type="text" id="shop-item-new-name" class="login-input" placeholder="Item name" maxlength="60">
+                </label>
+                <label class="admin-field admin-field-narrow">
+                  <span class="admin-field-label">Price</span>
+                  <input type="number" id="shop-item-new-price" class="login-input" placeholder="Praise" min="1" max="100000" step="1">
+                </label>
+                <label class="admin-field admin-field-narrow">
+                  <span class="admin-field-label">Limit</span>
+                  <input type="number" id="shop-item-new-limit" class="login-input" placeholder="None" min="1" max="1000" step="1" title="How many one player can buy. Blank = no limit.">
+                </label>
+                <label class="admin-field admin-field-full">
+                  <span class="admin-field-label">Description <em>(optional)</em></span>
+                  <input type="text" id="shop-item-new-description" class="login-input" placeholder="What the player gets" maxlength="200">
+                </label>
+                <div class="admin-field admin-field-action">
+                  <button type="button" class="login-btn admin-btn-primary" id="shop-item-add-btn">Add item</button>
+                </div>
+              </div>
+              <p class="db-hint admin-status" id="shop-item-add-hint" role="status"></p>
+            </div>
+
+          </div>
+
+          <div class="admin-section" id="admin-section-spins" style="display:none;">
+            <header class="admin-section-head">
+              <div>
+                <h2 class="admin-section-title">Spins &amp; Rewards</h2>
+                <p class="admin-section-desc">Spin odds, tiers and prizes; daily login reward.</p>
+              </div>
+            </header>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Spins</h3>
+              <div class="admin-form-grid access-generate-row spin-settings-row">
+                <label class="admin-field">
+                  <span class="admin-field-label">#1 spins</span>
+                  <input type="number" id="spin-set-r1" class="login-input" min="0" max="100" step="1">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">#2 spins</span>
+                  <input type="number" id="spin-set-r2" class="login-input" min="0" max="100" step="1">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">#3 spins</span>
+                  <input type="number" id="spin-set-r3" class="login-input" min="0" max="100" step="1">
+                </label>
+                <label class="admin-field">
+                  <span class="admin-field-label">Shop price (0 = off)</span>
+                  <input type="number" id="spin-set-price" class="login-input" min="0" max="100000" step="1">
+                </label>
+              </div>
+              <h4 class="admin-subtitle">Praise prizes</h4>
+              <p class="db-hint">Chance per spin. Tiers + all prizes ≤ 100%.</p>
+              <div class="shop-price-admin-grid" id="spin-praise-grid">
+                <div class="shop-price-admin-row">
+                  <label for="spin-praise-5">+5 Praise (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-praise-5" data-amount="5">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="spin-praise-20">+20 Praise (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-praise-20" data-amount="20">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="spin-praise-50">+50 Praise (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-praise-50" data-amount="50">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="spin-praise-100">+100 Praise (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-praise-100" data-amount="100">
+                </div>
+              </div>
+              <h4 class="admin-subtitle">Spin prizes</h4>
+              <p class="db-hint">Chance per spin of winning more Spins. Tiers + Praise + Spin prizes ≤ 100%.</p>
+              <div class="shop-price-admin-grid" id="spin-spins-grid">
+                <div class="shop-price-admin-row">
+                  <label for="spin-spins-1">+1 Spin (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-spins-1" data-spins="1">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="spin-spins-2">+2 Spins (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-spins-2" data-spins="2">
+                </div>
+                <div class="shop-price-admin-row">
+                  <label for="spin-spins-3">+3 Spins (%)</label>
+                  <input type="number" min="0" max="100" step="0.01" class="login-input" id="spin-spins-3" data-spins="3">
+                </div>
+              </div>
+              <p class="db-hint spin-odds-summary" id="spin-odds-summary"></p>
+              <h4 class="admin-subtitle">Tiers</h4>
+              <p class="db-hint">Drag packs between tiers. Tier % = chance per spin. Dup = Praise paid when the pack won is already owned. Weight = share within the tier, 0 = never. Unique = code only: never in a spin or for sale in the Shop (Bloodweb is always Unique).</p>
+              <div class="spin-tier-board" id="spin-tier-board"></div>
+              <div class="admin-card-actions">
+                <button type="button" class="login-btn" id="spin-settings-save-btn">Save</button>
+              </div>
+              <p class="db-hint admin-status" id="spin-settings-hint" role="status"></p>
+            </div>
+
+            <div class="admin-card">
+              <h3 class="admin-card-title">Daily Login Reward</h3>
+              <p class="db-hint" style="margin-bottom:10px;">Offered once a day (Europe/Warsaw) in a modal; the player collects it with Claim. Consecutive days walk the 7-day table, then repeat it with a bigger multiplier each week: week 1 x1, week 2 x2, then x1.5 more every week (x3, x4.5, x6.75…). Rewards are rounded to whole numbers. A missed day resets to Day 1 (x1). All zeros = off.</p>
+              <div class="daily-reward-table" id="daily-reward-table">
+                <span class="admin-field-label"></span>
+                <span class="admin-field-label">Spins</span>
+                <span class="admin-field-label">Praise</span>
+              </div>
+              <label class="admin-field daily-reward-cap">
+                <span class="admin-field-label">Max multiplier (0 = no cap)</span>
+                <input type="number" id="daily-reward-max-mult" class="login-input" min="0" max="1000" step="1">
+              </label>
+              <div class="admin-card-actions">
+                <button type="button" class="login-btn" id="daily-reward-save-btn">Save</button>
+              </div>
+              <p class="db-hint admin-status" id="daily-reward-hint" role="status"></p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>

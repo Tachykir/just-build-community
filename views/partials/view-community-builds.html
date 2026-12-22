@@ -1,0 +1,116 @@
+  <%# =========================== VIEW: COMMUNITY BUILDS =========================== %>
+  <section class="tab-view" id="view-community-builds">
+
+    <div class="local-builds-header themed-panel">
+      <h2 class="panel-heading section-heading">Community Builds</h2>
+    </div>
+
+    <div class="community-builds-filters">
+      <input
+        type="text"
+        class="items-search community-builds-search"
+        id="community-builds-search"
+        placeholder="Search tags, effects, mastery, PvP/PvE..."
+        data-placeholder-phone="Tags, effects, mastery, PvP…"
+        aria-label="Search community builds by tag, effect, mastery or PvP/PvE">
+      <div class="community-builds-sort" role="group" aria-label="Sort community builds">
+        <button type="button" class="community-builds-sort-btn active" data-sort="newest">Latest</button>
+        <button type="button" class="community-builds-sort-btn" data-sort="popularity">Most Popular</button>
+        <button type="button" class="community-builds-sort-btn" data-sort="votes">Top Voted</button>
+      </div>
+    </div>
+
+    <div class="local-builds-list" id="community-builds-list">
+      <div class="local-builds-empty" id="community-builds-no-match" style="display:none;">
+        <p class="local-builds-empty-title">No builds match your search</p>
+        <p class="local-builds-empty-sub">Try a different tag, effect, or mastery name.</p>
+      </div>
+      <div class="local-builds-empty" id="community-builds-empty">
+        <span class="local-builds-empty-icon" aria-hidden="true">☐</span>
+        <p class="local-builds-empty-title">No community builds yet</p>
+        <p class="local-builds-empty-sub">Builds made public from the Local Builds tab will show up here for everyone to see.</p>
+      </div>
+      <div class="local-builds-empty" id="community-builds-loading" style="display:none;">
+        <p class="local-builds-empty-title">Loading community builds…</p>
+      </div>
+      <div class="local-builds-empty" id="community-builds-error" style="display:none;">
+        <p class="local-builds-empty-title">Couldn't load community builds</p>
+        <p class="local-builds-empty-sub" id="community-builds-error-detail"></p>
+      </div>
+    </div>
+
+    <div class="community-builds-load-more-row">
+      <button type="button" class="local-build-action-btn" id="community-builds-load-more" style="display:none;">
+        <span id="community-builds-load-more-label">Load more</span>
+        <span id="community-builds-load-more-count"></span>
+      </button>
+    </div>
+
+    <section class="community-archive" id="community-archive-section" style="display:none;">
+      <button type="button" class="community-archive-toggle" id="community-archive-toggle" aria-expanded="false">
+        <span class="community-archive-title">Archived builds</span>
+        <span class="community-archive-count" id="community-archive-count"></span>
+      </button>
+      <div class="community-archive-body" id="community-archive-body" hidden>
+        <div class="local-builds-list" id="community-archive-list"></div>
+        <div class="local-builds-empty" id="community-archive-empty" style="display:none;">
+          <p class="local-builds-empty-title">Nothing archived</p>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <template id="community-build-card-template">
+    <article class="local-build-card community-build-card themed-panel" data-build-id="">
+      <span class="community-build-version-tag"></span>
+      <header class="local-build-card-head">
+        <div class="local-build-card-title-group">
+          <h3 class="local-build-card-name"></h3>
+          <span class="local-build-card-mastery"></span>
+          <span class="local-build-lineup-badge" style="display:none;" title="PvP / Dungeon lineup: 3 kits">LINEUP</span>
+          <span class="local-build-tag-badge" data-tag="" style="display:none;"></span>
+          <span class="build-site-tag" style="display:none;"></span>
+        </div>
+        <div class="local-build-card-actions">
+          <button type="button" class="local-build-action-btn local-build-load-btn community-build-load-btn" title="Load this build">Load</button>
+          <button type="button" class="local-build-action-btn community-build-share-btn" title="Copy a direct link to this build">Copy Link</button>
+          <button type="button" class="local-build-action-btn community-build-share-chat-btn" title="Share this build to chat">Share to Chat</button>
+          <button type="button" class="local-build-action-btn community-build-archive-btn" title="Move this build to the archive" style="display:none;">Archive</button>
+          <button type="button" class="local-build-action-btn local-build-delete-btn community-build-delete-btn" title="Delete this build" style="display:none;">Delete</button>
+        </div>
+      </header>
+
+      <p class="local-build-card-meta">
+        <span class="local-build-card-dpr" style="display:none;"></span>
+        <span class="local-build-card-score" style="display:none;"></span>
+        <span class="community-build-card-author"></span>
+        <span class="local-build-card-date"></span>
+        <span class="community-build-card-popularity" title=""></span>
+      </p>
+
+      <div class="local-build-lineup-kits" style="display:none;"></div>
+      <p class="local-build-card-description"></p>
+
+      <div class="local-build-card-section">
+        <h4 class="local-build-card-section-heading">Active Effects</h4>
+        <div class="local-build-card-effects"></div>
+        <div class="local-build-card-pet-row" style="display:none;"></div>
+      </div>
+
+      <div class="local-build-card-section local-build-card-mastery-tags-section" style="display:none;">
+        <h4 class="local-build-card-section-heading">Build Masteries</h4>
+        <div class="local-build-card-mastery-tags"></div>
+      </div>
+
+      <div class="community-build-vote-row">
+        <button type="button" class="community-vote-btn community-vote-up" title="Upvote" aria-label="Upvote">
+          <span aria-hidden="true">▲</span>
+        </button>
+        <span class="community-vote-score">0</span>
+        <button type="button" class="community-vote-btn community-vote-down" title="Downvote" aria-label="Downvote">
+          <span aria-hidden="true">▼</span>
+        </button>
+      </div>
+    </article>
+  </template>

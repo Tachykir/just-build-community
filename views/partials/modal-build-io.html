@@ -1,0 +1,50 @@
+  <%# Import / Export, one window over whichever tab is open
+       (05-build-import-export.js). The two panels keep the ids the
+       code has always used. %>
+  <div class="modal-overlay" id="build-io-overlay">
+    <div class="modal build-io-modal" role="dialog" aria-modal="true" aria-labelledby="build-io-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="build-io-title">Import / Export</h3>
+        <button class="modal-close" id="build-io-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="build-io-bar">
+        <div class="build-io-tabs" role="tablist">
+          <button type="button" class="build-io-tab" data-io-tab="import" role="tab">Import</button>
+          <button type="button" class="build-io-tab" data-io-tab="export" role="tab">Export</button>
+        </div>
+        <div class="build-io-sources" role="group" aria-label="Code format">
+          <button type="button" class="build-io-source" data-io-source="justbuild" title="A Just Build code or share link">Just Build</button>
+          <button type="button" class="build-io-source" data-io-source="justloot" title="A code from the game">Just Loot</button>
+        </div>
+      </div>
+
+      <div class="craft-io-panel build-io-panel" id="build-import-panel">
+        <p class="craft-io-label">Import - paste your code</p>
+        <textarea class="craft-io-textarea" id="build-import-input" placeholder="Paste a build code or a share link here..." spellcheck="false"></textarea>
+        <div class="build-io-preview" id="build-import-preview" hidden></div>
+        <p class="craft-io-hint" id="build-import-hint"></p>
+        <div class="craft-io-actions">
+          <button type="button" class="craft-io-action-btn build-io-primary" id="build-import-confirm">Import</button>
+        </div>
+      </div>
+
+      <div class="craft-io-panel build-io-panel" id="build-export-panel">
+        <p class="craft-io-label">Export - copy this code</p>
+        <div class="build-io-preview" id="build-export-summary" hidden></div>
+        <textarea class="craft-io-textarea" id="build-export-output" readonly spellcheck="false"></textarea>
+        <p class="craft-io-hint" id="build-export-hint"></p>
+        <div class="craft-io-actions">
+          <button type="button" class="craft-io-action-btn build-io-primary" id="build-export-copy">Copy code</button>
+          <span class="craft-io-share" id="build-export-share">
+            <button type="button" class="craft-io-action-btn craft-io-share-btn" id="build-export-share-btn">Copy share link</button>
+          </span>
+        </div>
+        <div class="craft-io-share-result" id="build-export-share-result" hidden>
+          <input type="text" class="craft-io-share-input" id="build-export-share-link" readonly>
+          <button type="button" class="craft-io-action-btn" id="build-export-share-copy">Copy</button>
+        </div>
+        <p class="craft-io-hint" id="build-export-share-hint"></p>
+      </div>
+    </div>
+  </div>

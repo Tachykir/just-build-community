@@ -1,0 +1,233 @@
+  <%# =========================== VIEW: ITEMS =========================== %>
+  <section class="tab-view" id="view-items">
+
+    <%# Build items (the lists + craft column) / Inventory (items read from
+        game screenshots, kept on this device - 48-items-inventory.js). %>
+    <div class="items-subtabs" role="tablist" aria-label="Items">
+      <button type="button" class="items-subtab-btn active" data-items-tab="build" role="tab" aria-selected="true">Build items</button>
+      <button type="button" class="items-subtab-btn" data-items-tab="inventory" role="tab" aria-selected="false">Inventory <span class="items-subtab-count" id="inv-count"></span></button>
+    </div>
+
+    <div class="items-inventory" id="items-inventory" hidden>
+      <div class="inv-drop themed-panel" id="inv-drop" tabindex="0" aria-label="Add items from screenshots">
+        <p class="inv-drop-title">Add items from screenshots</p>
+        <p class="inv-drop-hint">Drop screenshots here <span class="inv-drop-time">· about 5 s per screenshot on a computer, longer on a phone · Avoid Light style for best results</span></p>
+        <input type="file" id="inv-file" accept="image/*" multiple hidden>
+        <div class="inv-bar" id="inv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+        <div class="inv-progress" id="inv-progress" hidden></div>
+      </div>
+      <div class="inv-report" id="inv-report" hidden></div>
+      <div class="inv-toolbar">
+        <input type="text" class="items-search" id="inv-search" placeholder="Search name, stat, effect..." autocomplete="off">
+        <select class="inv-select" id="inv-rarity" aria-label="Rarity">
+          <option value="">All rarities</option><option value="mythic">Mythic</option><option value="legendary">Legendary</option>
+          <option value="epic">Epic</option><option value="rare">Rare</option><option value="common">Common</option>
+        </select>
+        <select class="inv-select" id="inv-sort" aria-label="Sort">
+          <option value="new">Newest</option><option value="rarity">Rarity</option><option value="ilvl">Depth</option><option value="power">Power</option><option value="name">Name</option>
+        </select>
+        <button type="button" class="inv-tool-btn" id="inv-clear">Remove all</button>
+      </div>
+      <div class="inv-list" id="inv-list"><div class="items-list-empty">No items yet - add screenshots above.</div></div>
+    </div>
+
+    <div class="items-columns">
+
+      <div class="items-left-group">
+
+        <div class="items-column">
+          <label class="items-col-label" for="your-depth-input">Your depth</label>
+          <input type="text" class="items-search" id="your-depth-input" placeholder="10000" value="10000">
+          <label class="items-col-label">Items in your build</label>
+          <div class="items-search-row">
+            <input type="text" class="items-search" id="build-items-search" placeholder="Search...">
+            <button type="button" class="items-filter-toggle" id="build-items-equipped-only" aria-pressed="false">No Equip Filter</button>
+          </div>
+          <div class="items-list themed-panel" id="build-items-list">
+            <div class="items-list-empty">No items yet - craft one to add it here.</div>
+          </div>
+        </div>
+
+        <div class="items-column items-stack">
+          <%# The Mythic and Legendary catalog in one list: Mythics first, each
+              rarity under its own heading; filters by rarity and by variant
+              family (06-catalog-browse.js). %>
+          <div class="items-stack-row items-catalog-row">
+            <div class="catalog-head">
+              <label class="items-col-label" for="catalog-items-search"><span class="items-label-mythic">Mythic</span> &amp; <span class="items-label-legendary">Legendary</span></label>
+              <span class="catalog-count" id="catalog-items-count"></span>
+            </div>
+            <input type="text" class="items-search" id="catalog-items-search" placeholder="Search name, effect, stat..." autocomplete="off">
+            <div class="catalog-filter" id="catalog-items-filter" role="group" aria-label="Show">
+              <button type="button" data-filter="" class="active">All</button>
+              <button type="button" data-filter="mythic" class="catalog-filter-mythic">Mythic</button>
+              <button type="button" data-filter="legendary" class="catalog-filter-legendary">Legendary</button>
+              <span class="catalog-filter-sep" aria-hidden="true"></span>
+              <button type="button" data-filter="ancient" style="--c:#E8C77A"><i class="variant-icon variant-icon-ancient" style="--vc:#E8C77A" aria-hidden="true"></i>Ancient</button>
+              <button type="button" data-filter="fused" style="--c:#A78BFA"><i class="variant-icon variant-icon-fused" style="--vc:#A78BFA" aria-hidden="true"></i>Fused</button>
+              <button type="button" data-filter="cursed" style="--c:#C0392B"><i class="variant-icon variant-icon-cursed" style="--vc:#C0392B" aria-hidden="true"></i>Cursed</button>
+              <button type="button" data-filter="capstone" style="--c:#7DE3FF"><i class="variant-icon variant-icon-capstone" style="--vc:#7DE3FF" aria-hidden="true"></i>Capstone</button>
+            </div>
+            <div class="items-list items-list-stack items-list-catalog themed-panel" id="catalog-items-list"></div>
+          </div>
+
+          <div class="items-stack-row">
+            <label class="items-col-label">Crafted</label>
+            <input type="text" class="items-search" id="other-items-search" placeholder="Search...">
+            <div class="items-list items-list-stack themed-panel" id="other-items-list">
+              <div class="items-list-empty">No items yet.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="items-craft-column">
+        <div class="craft-btn-row">
+          <button class="craft-btn" id="open-craft">+ Craft an Item</button>
+          <button type="button" class="craft-io-btn" id="build-export-btn" title="Export build (base64)">&#8593;</button>
+          <button type="button" class="craft-io-btn" id="build-import-btn" title="Import build (base64)">&#8595;</button>
+        </div>
+
+        <button type="button" class="craft-io-action-btn include-uniques-btn" id="include-uniques-btn">Include all unique items</button>
+
+        <%# Adds every Legendary / Mythic catalog item to the build at one Depth and Quality (06-catalog-browse.js). %>
+        <div class="craft-io-panel themed-panel" id="include-uniques-panel">
+          <p class="craft-io-label">Include all unique items</p>
+          <div class="include-uniques-fields">
+            <label class="include-uniques-field">
+              <span class="craft-label">Depth</span>
+              <input type="text" class="craft-input" id="include-uniques-depth" inputmode="numeric" autocomplete="off">
+            </label>
+            <label class="include-uniques-field">
+              <span class="craft-label">Quality (70-105%)</span>
+              <input type="text" class="craft-input" id="include-uniques-quality" inputmode="decimal" value="100%" autocomplete="off">
+            </label>
+          </div>
+          <label class="include-uniques-skip"><input type="checkbox" id="include-uniques-skip" checked> Skip items already in your build</label>
+          <div class="craft-io-actions">
+            <button type="button" class="craft-io-action-btn" id="include-uniques-confirm">Add</button>
+            <button type="button" class="craft-io-action-btn" id="include-uniques-close">Close</button>
+          </div>
+          <p class="craft-io-hint" id="include-uniques-hint"></p>
+        </div>
+
+        <%# Shown in the editor column while the craft panel is closed. %>
+        <div class="craft-empty-hint themed-panel">
+          <p class="craft-empty-title">Item editor</p>
+          <p class="craft-empty-text">Craft a new item with the button above, or double-click an item in your list (or in the catalog) to open it here.</p>
+        </div>
+
+        <div class="craft-panel themed-panel" id="craft-panel">
+          <div class="craft-form">
+
+            <div class="craft-field">
+              <div class="craft-name-label-row">
+                <label class="craft-label" for="craft-name">Name</label>
+                <button type="button" class="craft-name-reroll" id="craft-name-reroll" title="Random name (same rules as the game)">🎲 Random</button>
+              </div>
+              <div class="craft-combo" id="combo-name">
+                <input type="text" id="craft-name" class="craft-input" placeholder="Item name..." autocomplete="off">
+                <span class="combo-arrow">▾</span>
+                <div class="combo-dropdown"></div>
+              </div>
+            </div>
+
+            <div class="craft-row-2">
+              <div class="craft-field">
+                <label class="craft-label" for="craft-type">Type</label>
+                <div class="craft-combo" id="combo-type">
+                  <input type="text" id="craft-type" class="craft-input" placeholder="Select type..." autocomplete="off">
+                  <span class="combo-arrow">▾</span>
+                  <div class="combo-dropdown"></div>
+                </div>
+              </div>
+
+              <div class="craft-field">
+                <label class="craft-label" for="craft-rarity">Rarity</label>
+                <div class="craft-combo" id="combo-rarity">
+                  <input type="text" id="craft-rarity" class="craft-input" placeholder="Select rarity..." autocomplete="off">
+                  <span class="combo-arrow">▾</span>
+                  <div class="combo-dropdown"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="craft-row-3" id="craft-stats-row">
+              <div class="craft-field">
+                <div class="craft-label-row">
+                  <label class="craft-label" for="craft-depth">Depth</label>
+                  <label class="craft-depth-custom-label" for="craft-depth-custom">
+                    <input type="checkbox" id="craft-depth-custom" class="craft-depth-custom-checkbox">
+                    Custom
+                  </label>
+                </div>
+                <input type="text" id="craft-depth" class="craft-input" value="10000" disabled>
+              </div>
+
+              <div class="craft-field">
+                <div class="craft-label-row">
+                  <label class="craft-label" for="craft-quality">Quality</label>
+                </div>
+                <input type="text" id="craft-quality" class="craft-input" placeholder="70%–105%">
+              </div>
+
+              <%# Hidden: the item's score is still computed here and saved with it. %>
+              <div class="craft-field" hidden>
+                <div class="craft-label-row">
+                  <label class="craft-label" for="craft-score" title="Drop depth + a bonus for quality. Reforging never changes it (the game's old Score).">Item Level</label>
+                  <label class="craft-depth-custom-label" for="craft-score-exact">
+                    <input type="checkbox" id="craft-score-exact" class="craft-depth-custom-checkbox">
+                    Exact
+                  </label>
+                </div>
+                <input type="text" id="craft-score" class="craft-input" placeholder="25000" disabled>
+              </div>
+
+              <div class="craft-field">
+                <label class="craft-label" for="craft-power" title="The depth this item's stats play like, for the kit on screen: weighted toward your top 1-2 schools, so the same item can read higher in one build than another.">Power</label>
+                <input type="text" id="craft-power" class="craft-input" placeholder="-" disabled>
+                <%# UPGRADE / DOWNGRADE against the item in its slot, as the game compares (02-craft-form.js). %>
+                <span class="craft-power-gain" id="craft-power-gain" hidden></span>
+              </div>
+            </div>
+
+            <div class="craft-affixes">
+              <div class="craft-label-row">
+                <label class="craft-label craft-affixes-label">Affixes</label>
+                <button type="button" class="craft-name-reroll craft-affix-reroll" id="craft-affix-reroll" title="Roll affixes like a game drop (same odds as the game)">🎲 Roll</button>
+                <label class="craft-depth-custom-label" for="craft-exact-item">
+                  <input type="checkbox" id="craft-exact-item" class="craft-depth-custom-checkbox">
+                  Exact
+                </label>
+              </div>
+              <div class="craft-affix-list" id="craft-affix-list">
+                <div class="craft-affix-empty">Select an item type and rarity to see affix slots.</div>
+              </div>
+            </div>
+
+            <div class="craft-effects" id="craft-effects"></div>
+
+            <%# Live "what changes if I equip this" (04-equipment-slots.js renderEquipPreview). %>
+            <div class="craft-equip-preview" id="craft-equip-preview" aria-live="polite">
+              <div class="craft-equip-preview-title">Stats if equipped</div>
+              <div id="craft-equip-preview-body"></div>
+            </div>
+
+            <div class="craft-submit-row">
+              <p class="craft-submit-hint" id="craft-submit-hint"></p>
+              <div class="craft-submit-actions">
+                <button type="button" class="craft-cancel-btn" id="craft-cancel">Cancel</button>
+                <button type="button" class="craft-add-to-build-btn" id="craft-add-to-build" hidden>Add to Build</button>
+                <button type="button" class="craft-submit-btn" id="craft-submit">Add to Build</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+

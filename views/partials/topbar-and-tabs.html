@@ -1,0 +1,70 @@
+  <header class="page-topbar app-header">
+    <div class="app-banner app-brand">
+      <span class="banner-logo" role="img" aria-label="Just Loot logo"></span>
+      <div class="app-brand-text">
+        <p class="banner-brand">Just Build</p>
+        <p class="banner-tagline">Just Loot Build Planner</p>
+      </div>
+    </div>
+    <div class="app-header-tabs" id="app-header-tabs">
+      <%# Install, once the install banner was closed: phones and tablets
+           in the browser only, never inside the installed app (36-pwa.js).
+           Moved below the tabs, which 26-redesign.js puts in here. %>
+      <button type="button" class="tabs-install-btn" id="open-install-app" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="2"/>
+          <line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>
+          <path d="M12 6.5v7"/>
+          <path d="M9.2 11l2.8 2.8 2.8-2.8"/>
+        </svg>
+        <span>Install App</span>
+      </button>
+    </div>
+    <div class="app-header-actions">
+      <%# Build actions, compact (desktop; phones keep the Build group in
+           the side menu). Each button runs the same action as its
+           counterpart there - see 05-build-import-export.js. %>
+      <div class="build-tools" role="toolbar" aria-label="Build">
+        <button type="button" class="bt-new" data-act="new" title="New build" aria-label="New build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+        <button type="button" class="bt-io" data-io="import" title="Import a build code or share link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Import</span></button>
+        <button type="button" class="bt-io" data-io="export" title="Export this build as a code or a link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M5 19.5h14"/></svg><span>Export</span></button>
+      </div>
+      <div class="app-current-build">
+        <span class="app-current-build-label">Current build</span>
+        <span class="app-current-build-name" id="app-current-build-name">Unsaved build</span>
+      </div>
+      <button type="button" class="app-header-save-btn" id="app-header-save-btn" title="Save this build to Local Builds">Save</button>
+      <a class="app-header-help-btn" href="/introduction" title="What is Just Build?" aria-label="What is Just Build?">?</a>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <%# Build: its actions always in view (it used to be a hover dropdown). %>
+    <div class="build-group" id="build-menu" role="group" aria-label="Build">
+      <span class="build-group-label">Build</span>
+      <button type="button" class="build-group-btn" id="new-build-btn" title="Start a new build">New</button>
+      <%# Import / Export straight to the source - no choice window
+           (05-build-import-export.js runs the same actions). %>
+      <div class="build-io" role="group" aria-label="Import">
+        <span class="build-io-label">Import</span>
+        <span class="build-io-row"><button type="button" class="build-group-btn" data-io="import" data-source="justbuild" title="Import a Just Build code">Just Build</button><button type="button" class="build-group-btn" data-io="import" data-source="justloot" title="Import a Just Loot code">Just Loot</button></span>
+      </div>
+      <div class="build-io" role="group" aria-label="Export">
+        <span class="build-io-label">Export</span>
+        <span class="build-io-row"><button type="button" class="build-group-btn" data-io="export" data-source="justbuild" title="Export this build as a Just Build code">Just Build</button><button type="button" class="build-group-btn" data-io="export" data-source="justloot" title="Export this build as a Just Loot code">Just Loot</button></span>
+      </div>
+      <%# Save lives in the header now (#app-header-save-btn clicks this). %>
+      <button type="button" class="build-group-btn" id="save-build-btn" title="Save this build to Local Builds" hidden>Save</button>
+    </div>
+    <div class="tab-scroll">
+    <button class="tab-btn active" data-tab="equipment">Equipment</button>
+    <button class="tab-btn" data-tab="items">Items</button>
+    <%# Opens the view; Simulator / Calculations are the switch at its top. %>
+    <button class="tab-btn" data-tab="battle-simulations" id="battle-sims-tab-btn">Battle Simulations</button>
+    <button class="tab-btn" data-tab="builds">Local Builds</button>
+    <button class="tab-btn" data-tab="community-builds">Community Builds</button>
+    <button class="tab-btn" data-tab="best-builders">Leaderboard</button>
+    <% if (session && session.isAdmin) { %><button class="tab-btn" data-tab="database" id="database-tab-btn" style="display:none;">Admin Panel</button><% } %>
+    </div>
+  </nav>
+

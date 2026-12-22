@@ -1,0 +1,43 @@
+  <%# =========================== MODAL: COSMETIC SPIN =========================== %>
+  <%# Opened from "Spin" in the side drawer (under Redeem Code). The draw
+       happens on the server (server/routes/spins.js); 28-spins.js builds
+       the case-style strip so it stops on the result it was sent. %>
+  <div class="modal-overlay" id="spin-overlay">
+    <div class="modal spin-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Cosmetic Spin</h3>
+        <button class="modal-close" id="spin-close">✕</button>
+      </div>
+
+      <div class="opt-section">
+        <%# One reel per spin (up to 3 at once): 28-spins.js copies this one. %>
+        <div class="spin-strips" id="spin-strips" data-count="1">
+          <div class="spin-strip" id="spin-strip" aria-hidden="true">
+            <div class="spin-track" id="spin-track"></div>
+            <div class="spin-marker" id="spin-marker"></div>
+          </div>
+        </div>
+        <p class="spin-result" id="spin-result" aria-live="polite"></p>
+        <div class="spin-controls">
+          <span class="spin-left"><img class="coin-icon" src="/images/coins/spin-coin.webp" alt="" aria-hidden="true">Spins left <span class="spin-left-count" id="spin-left-count">0</span></span>
+          <div class="spin-actions">
+            <div class="spin-qty" role="group" aria-label="Spins at once">
+              <button type="button" class="spin-qty-btn" id="spin-qty-minus" aria-label="One spin fewer">−</button>
+              <span class="spin-qty-value" id="spin-qty-value" aria-live="polite">1</span>
+              <button type="button" class="spin-qty-btn" id="spin-qty-plus" aria-label="One spin more">+</button>
+            </div>
+            <button type="button" class="spin-auto-btn" id="spin-auto" aria-pressed="false" title="Keep spinning until you stop it or run out of spins">Auto</button>
+            <button type="button" class="login-btn spin-btn" id="spin-btn">Spin</button>
+          </div>
+        </div>
+        <%# Auto spin (28-spins.js): spins again after each result. %>
+        <label class="spin-auto-stop"><input type="checkbox" id="spin-auto-stop" checked> Stop auto spin on a new style</label>
+        <%# The player's last 10 wins (GET /api/spins recentWins). %>
+        <div class="spin-log" id="spin-log">
+          <p class="opt-section-title spin-log-title">Last wins</p>
+          <ol class="spin-log-list" id="spin-log-list"></ol>
+          <p class="spin-log-empty" id="spin-log-empty">No wins yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>

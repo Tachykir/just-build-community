@@ -1,0 +1,40 @@
+  <%# =========================== MODAL: SHARE BUILD TO CHAT =========================== %>
+  <div class="modal-overlay" id="share-build-chat-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Share Build to Chat</h3>
+        <button class="modal-close" id="share-build-chat-close">✕</button>
+      </div>
+
+      <p class="db-hint" id="share-build-chat-build-name" style="margin-bottom:14px;"></p>
+
+      <div class="opt-section">
+        <p class="opt-section-title">Send to</p>
+        <div class="chat-room-tabs" role="tablist" aria-label="Share destination">
+          <button type="button" class="chat-room-tab active" data-share-dest="global">Global</button>
+          <button type="button" class="chat-room-tab" data-share-dest="raid" id="share-build-chat-raid-tab">Raid</button>
+          <button type="button" class="chat-room-tab" data-share-dest="dm">Direct</button>
+        </div>
+      </div>
+
+      <p class="db-hint" id="share-build-chat-no-guild" style="display:none;">You're not in a Raid - join or create one from the RAID menu first.</p>
+
+      <div class="opt-section" id="share-build-chat-dm-picker" style="display:none;">
+        <form id="share-build-chat-dm-search-form" autocomplete="off">
+          <input type="text" class="login-input" id="share-build-chat-dm-search-input" placeholder="Find a player…" autocomplete="off">
+        </form>
+        <div id="share-build-chat-dm-search-results" class="raid-member-list" style="display:none; margin-top:8px;"></div>
+        <p class="db-hint" id="share-build-chat-dm-selected" style="display:none; margin-top:8px;"></p>
+      </div>
+
+      <div class="opt-section">
+        <p class="opt-section-title">Caption (optional)</p>
+        <textarea class="notes-textarea modal-field-textarea" id="share-build-chat-caption" placeholder="Say something about it…" maxlength="500"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="login-btn modal-secondary-btn" id="share-build-chat-cancel">Cancel</button>
+        <button type="button" class="login-btn modal-primary-btn" id="share-build-chat-submit" disabled>Send</button>
+      </div>
+    </div>
+  </div>

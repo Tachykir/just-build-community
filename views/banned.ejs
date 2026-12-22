@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Just Build - Access Revoked</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=New+Rocker&display=swap" rel="stylesheet">
+<style>
+  <%# Standalone like gate.ejs: a banned account gets no app code. %>
+  *{ box-sizing: border-box; }
+  html, body{ margin: 0; background: #0a0a0d; }
+  body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: radial-gradient(ellipse at 50% 0%, #1a0d10 0%, #0a0a0d 60%);
+    color: #9a9aa4;
+    font-family: "Kode Mono", "Consolas", monospace;
+    letter-spacing: 0.02em;
+  }
+  .card{
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, #16161b 0%, #0e0e12 100%);
+    border: 1px solid #7a2020;
+    border-radius: 4px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .brand{ font-family: "New Rocker", serif; font-size: 22px; letter-spacing: .08em; color: #f4c430; margin: 0 0 18px; }
+  h1{ font-size: 18px; color: #ff5b5b; margin: 0 0 10px; letter-spacing: .06em; text-transform: uppercase; }
+  p{ margin: 0; line-height: 1.6; color: #c8c8d0; }
+  a{ color: #7aa2ff; font-weight: 700; text-decoration: none; }
+  a:hover, a:focus-visible{ text-decoration: underline; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="brand">Just Build</p>
+    <h1>Access Revoked</h1>
+    <p>Please contact <a href="<%= contactUrl %>" target="_blank" rel="noopener noreferrer">Tachykir</a>.</p>
+  </main>
+</body>
+</html>

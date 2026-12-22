@@ -1,0 +1,112 @@
+<div class="chat-drawer" id="chat-drawer">
+  <button type="button" class="chat-drawer-toggle" id="chat-drawer-toggle" aria-label="Chat" aria-expanded="false" aria-controls="chat-drawer-panel" title="Chat">
+    <span class="chat-drawer-toggle-label">Chat</span>
+    <span class="chat-unread-dot chat-drawer-toggle-dot" id="chat-drawer-toggle-dot" style="display:none;"></span>
+  </button>
+
+  <div class="chat-drawer-panel" id="chat-drawer-panel">
+
+    <div class="chat-drawer-header">
+      <p class="opt-section-title" style="margin:0;">Chat</p>
+      <div class="chat-drawer-header-actions">
+        <button type="button" class="chat-fullscreen-btn" id="chat-fullscreen-btn" aria-label="Expand chat to fullscreen" aria-pressed="false" title="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="chat-fullscreen-icon-open"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="chat-fullscreen-icon-close"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+        <button type="button" class="modal-close" id="chat-drawer-close" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-drawer-body" id="chat-logged-out" style="display:none;">
+      <p class="db-hint">Log in with Discord to use chat.</p>
+      <a class="discord-login-btn" href="/api/auth/discord/login" style="margin-top:10px;">
+        <svg class="discord-login-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 5.34a17.5 17.5 0 0 0-4.4-1.36 12.9 12.9 0 0 0-.57 1.17 16.3 16.3 0 0 0-4.87 0 12.9 12.9 0 0 0-.57-1.17 17.4 17.4 0 0 0-4.4 1.36C2.6 9.2 1.86 12.96 2.2 16.66a17.6 17.6 0 0 0 5.35 2.7c.43-.59.82-1.22 1.15-1.88a11.4 11.4 0 0 1-1.81-.87c.15-.11.3-.23.44-.34a12.5 12.5 0 0 0 10.6 0c.15.12.29.23.44.34-.58.34-1.19.63-1.82.87.34.66.72 1.29 1.15 1.88a17.5 17.5 0 0 0 5.36-2.7c.4-4.3-.68-8.02-2.76-11.32ZM9.36 14.4c-.9 0-1.63-.83-1.63-1.85s.72-1.85 1.63-1.85 1.65.84 1.63 1.85c0 1.02-.72 1.85-1.63 1.85Zm5.28 0c-.9 0-1.63-.83-1.63-1.85s.72-1.85 1.63-1.85 1.65.84 1.63 1.85c0 1.02-.72 1.85-1.63 1.85Z"/></svg>
+        <span class="discord-login-btn-divider"></span>
+        Login with Discord
+      </a>
+    </div>
+
+    <div class="chat-drawer-body" id="chat-logged-in" style="display:none;">
+
+      <div class="chat-room-tabs" role="tablist" aria-label="Chat rooms">
+        <button type="button" class="chat-room-tab active" data-chat-room="global">
+          Global
+          <span class="chat-unread-dot" id="chat-unread-dot-global" style="display:none;"></span>
+        </button>
+        <button type="button" class="chat-room-tab" data-chat-room="raid" hidden>
+          Raid
+          <span class="chat-unread-dot" id="chat-unread-dot-raid" style="display:none;"></span>
+        </button>
+        <button type="button" class="chat-room-tab" data-chat-room="dm">
+          Direct
+          <span class="chat-unread-dot" id="chat-unread-dot-dm" style="display:none;"></span>
+        </button>
+      </div>
+
+      <%# GLOBAL %>
+      <div class="chat-room-panel active" id="chat-room-global">
+        <div class="chat-messages" id="chat-messages-global"></div>
+        <form class="chat-input-row" id="chat-form-global" autocomplete="off">
+          <input type="text" class="login-input chat-input" id="chat-input-global" placeholder="Message everyone…" maxlength="500">
+          <button type="submit" class="login-btn">Send</button>
+        </form>
+      </div>
+
+      <%# RAID %>
+      <div class="chat-room-panel" id="chat-room-raid">
+        <p class="db-hint" id="chat-raid-no-guild" style="display:none;">You're not in a Raid yet - join or create one from the RAID menu to chat with your Raid.</p>
+        <div class="chat-messages" id="chat-messages-raid" style="display:none;"></div>
+        <form class="chat-input-row" id="chat-form-raid" autocomplete="off" style="display:none;">
+          <input type="text" class="login-input chat-input" id="chat-input-raid" placeholder="Message your Raid…" maxlength="500">
+          <button type="submit" class="login-btn">Send</button>
+        </form>
+      </div>
+
+      <%# DIRECT (1-on-1) %>
+      <div class="chat-room-panel" id="chat-room-dm">
+        <div class="chat-dm-layout" id="chat-dm-layout">
+          <div class="chat-dm-sidebar" id="chat-dm-sidebar">
+            <form class="access-generate-row" id="chat-dm-search-form" autocomplete="off">
+              <input type="text" class="login-input" id="chat-dm-search-input" placeholder="Find a player…" autocomplete="off">
+            </form>
+            <div id="chat-dm-search-results" class="raid-member-list" style="display:none;"></div>
+
+            <p class="opt-section-title" style="margin-top:10px;">Conversations</p>
+            <div id="chat-dm-threads" class="raid-member-list">
+              <p class="db-hint" id="chat-dm-threads-empty">No conversations yet - search for a player above to start one.</p>
+            </div>
+          </div>
+
+          <div class="chat-dm-main">
+            <button type="button" class="chat-dm-back-btn" id="chat-dm-back-btn" style="display:none;">‹ Conversations</button>
+
+            <div class="chat-dm-open-tabs" id="chat-dm-open-tabs" style="display:none;"></div>
+
+            <p class="db-hint" id="chat-dm-no-selection">Pick a conversation, or search for a player to start a new one.</p>
+            <div class="chat-dm-active" id="chat-dm-active" style="display:none;">
+              <div class="chat-dm-active-header" id="chat-dm-active-header"></div>
+              <div class="chat-messages" id="chat-messages-dm"></div>
+              <form class="chat-input-row" id="chat-form-dm" autocomplete="off">
+                <input type="text" class="login-input chat-input" id="chat-input-dm" placeholder="Message…" maxlength="500">
+                <button type="submit" class="login-btn">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<%# Template for a single chat message bubble, cloned by 24-chat.js. %>
+<template id="chat-message-template">
+  <div class="chat-message">
+    <img class="chat-message-avatar" src="" alt="">
+    <div class="chat-message-body">
+      <p class="chat-message-meta"><span class="chat-message-name"></span><span class="chat-message-time"></span></p>
+      <p class="chat-message-text"></p>
+    </div>
+  </div>
+</template>

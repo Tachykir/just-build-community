@@ -1,0 +1,31 @@
+  <%# =========================== MODAL: JUST LOOT IMPORT ROLL ===========================
+      Just Loot codes carry no Depth or Quality, so the import asks for
+      one of each, used for every imported item (05-build-import-export.js). %>
+  <div class="modal-overlay" id="justloot-roll-overlay">
+    <div class="modal justloot-roll-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Import from Just Loot</h3>
+        <button type="button" class="modal-close" id="justloot-roll-close">✕</button>
+      </div>
+
+      <form id="justloot-roll-form" novalidate>
+        <p class="db-hint justloot-roll-intro">Used for every imported item.</p>
+        <div class="justloot-roll-fields">
+          <div class="opt-section">
+            <label class="opt-section-title" for="justloot-roll-depth">Depth</label>
+            <input type="text" inputmode="numeric" class="login-input modal-field-input" id="justloot-roll-depth" maxlength="7" autocomplete="off">
+          </div>
+          <div class="opt-section">
+            <label class="opt-section-title" for="justloot-roll-quality">Quality</label>
+            <input type="text" inputmode="decimal" class="login-input modal-field-input" id="justloot-roll-quality" placeholder="70%–105%" maxlength="7" autocomplete="off">
+          </div>
+        </div>
+        <p class="craft-io-hint" id="justloot-roll-hint" role="status"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="login-btn modal-secondary-btn" id="justloot-roll-cancel">Cancel</button>
+          <button type="submit" class="login-btn modal-primary-btn" id="justloot-roll-submit">Import</button>
+        </div>
+      </form>
+    </div>
+  </div>

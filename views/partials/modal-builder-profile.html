@@ -1,0 +1,77 @@
+  <%# =========================== MODAL: BUILDER PROFILE =========================== %>
+  <div class="modal-overlay" id="builder-profile-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="builder-profile-title">Builder</h3>
+        <button class="modal-close" id="builder-profile-close">✕</button>
+      </div>
+
+      <div class="builder-profile-stats">
+        <span class="builder-profile-upvotes-icon" aria-hidden="true">▲</span>
+        <span class="builder-profile-upvotes-count" id="builder-profile-upvotes-count">0</span>
+        <span class="builder-profile-upvotes-label">total upvotes</span>
+        <span class="builder-profile-trophies" id="builder-profile-trophies" style="display:none;">
+          <span class="builder-profile-trophies-icon" aria-hidden="true">🏆</span>
+          <span class="trophy-places" id="builder-profile-trophy-places"></span>
+        </span>
+      </div>
+
+      <div class="opt-section" id="builder-profile-bio-section">
+        <p class="opt-section-title">About</p>
+        <p class="builder-profile-bio-text" id="builder-profile-bio-text"></p>
+      </div>
+
+      <div class="opt-section">
+        <p class="opt-section-title">Published builds</p>
+        <div class="local-builds-list" id="builder-profile-builds-list">
+          <div class="local-builds-empty" id="builder-profile-loading">
+            <p class="local-builds-empty-title">Loading builds…</p>
+          </div>
+          <div class="local-builds-empty" id="builder-profile-error" style="display:none;">
+            <p class="local-builds-empty-title">Couldn't load this builder's profile</p>
+            <p class="local-builds-empty-sub" id="builder-profile-error-detail"></p>
+          </div>
+          <div class="local-builds-empty" id="builder-profile-no-builds" style="display:none;">
+            <p class="local-builds-empty-title">No published builds yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template id="builder-profile-build-card-template">
+    <article class="local-build-card themed-panel">
+      <header class="local-build-card-head">
+        <div class="local-build-card-title-group">
+          <h3 class="local-build-card-name"></h3>
+          <span class="local-build-card-mastery"></span>
+          <span class="local-build-tag-badge" data-tag="" style="display:none;"></span>
+          <span class="build-site-tag" style="display:none;"></span>
+        </div>
+        <div class="local-build-card-actions">
+          <button type="button" class="local-build-action-btn local-build-load-btn builder-profile-build-load-btn" title="Load this build">Load</button>
+        </div>
+      </header>
+
+      <p class="local-build-card-meta">
+        <span class="local-build-card-dpr" style="display:none;"></span>
+        <span class="local-build-card-score" style="display:none;"></span>
+        <span class="local-build-card-date"></span>
+        <span class="builder-profile-build-score">
+          <span class="leaderboard-upvotes-icon" aria-hidden="true">▲</span>
+          <span class="builder-profile-build-score-count"></span>
+        </span>
+      </p>
+
+      <div class="local-build-card-section">
+        <h4 class="local-build-card-section-heading">Active Effects</h4>
+        <div class="local-build-card-effects"></div>
+        <div class="local-build-card-pet-row" style="display:none;"></div>
+      </div>
+
+      <div class="local-build-card-section local-build-card-mastery-tags-section" style="display:none;">
+        <h4 class="local-build-card-section-heading">Build Masteries</h4>
+        <div class="local-build-card-mastery-tags"></div>
+      </div>
+    </article>
+  </template>

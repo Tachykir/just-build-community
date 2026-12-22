@@ -1,0 +1,53 @@
+  <%# =========================== MODAL: PROFILE =========================== %>
+  <div class="modal-overlay" id="profile-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Profile</h3>
+        <button class="modal-close" id="profile-close">✕</button>
+      </div>
+
+      <div class="opt-section" id="account-section">
+        <div class="account-info-row account-info-row-clickable" id="account-info-row" title="View your profile" role="button" tabindex="0" style="display:none;">
+          <img id="account-avatar" class="account-avatar" src="" alt="" style="display:none;">
+          <span id="account-username" class="account-username">-</span>
+        </div>
+
+        <div class="praise-balance-row" id="praise-balance-row" style="display:none;">
+          <span class="praise-balance-label"><img class="coin-icon" src="/images/coins/praise-coin.webp" alt="" aria-hidden="true">Praise</span>
+          <span class="praise-balance-value" id="praise-balance-value">0</span>
+        </div>
+        <div class="praise-balance-row trophy-balance-row" id="trophy-balance-row" style="display:none;">
+          <span class="praise-balance-label">Trophies</span>
+          <span class="trophy-places" id="trophy-balance-value"></span>
+        </div>
+        <div class="praise-balance-row spin-balance-row" id="spin-balance-row" style="display:none;">
+          <span class="praise-balance-label"><img class="coin-icon" src="/images/coins/spin-coin.webp" alt="" aria-hidden="true">Spins</span>
+          <span class="praise-balance-value" id="spin-balance-value">0</span>
+        </div>
+        <button type="button" class="logout-btn" id="view-your-builds-btn" style="display:none; color: var(--text-mid);">View your builds</button>
+
+        <p class="db-hint" id="profile-logged-out-hint" style="display:none; margin-top:10px;">
+          Log in to save builds to your account, join a Raid, and post to Community Builds.
+        </p>
+      </div>
+
+      <div class="opt-section" id="profile-nickname-section" style="display:none;">
+        <p class="opt-section-title">Nickname</p>
+        <p class="db-hint" id="profile-discord-username-hint"></p>
+        <input type="text" class="login-input modal-field-input" id="profile-nickname-input" placeholder="Leave blank to show your Discord name" maxlength="32" autocomplete="off">
+        <p class="db-hint modal-field-counter" id="profile-nickname-counter">0 / 32</p>
+        <div class="modal-actions">
+          <button type="button" class="login-btn modal-primary-btn" id="profile-nickname-save">Save</button>
+        </div>
+      </div>
+
+      <div class="opt-section" id="profile-bio-section" style="display:none;">
+        <p class="opt-section-title">About</p>
+        <textarea class="notes-textarea modal-field-textarea" id="profile-bio-input" placeholder="Say something about yourself…" maxlength="200"></textarea>
+        <p class="db-hint modal-field-counter" id="profile-bio-counter">0 / 200</p>
+        <div class="modal-actions">
+          <button type="button" class="login-btn modal-primary-btn" id="profile-bio-save">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>

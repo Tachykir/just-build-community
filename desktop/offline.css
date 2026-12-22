@@ -1,0 +1,17 @@
+/* Just Build Offline: what needs the internet or an account is hidden
+   (proxy.js adds this file to the page). */
+.tab-btn[data-tab="community-builds"],
+.tab-btn[data-tab="best-builders"],
+#chat-drawer, #chat-drawer-toggle,
+#open-profile, #open-changelog, #open-redeem-btn, #open-daily-reward-btn,
+#open-spin-btn, #open-shop-btn, #open-inventory-btn, #open-market-btn,
+#open-optimizer-btn, #logout-btn, #account-discord-login-btn,
+#bmc-btn, #bmc-progress, #bmc-note,
+#side-drawer-online, #side-drawer-gift-dot,
+#open-install-app,
+#local-builds-sync, #local-builds-views,
+.jb-offline-hide { display: none !important; }
+
+/* The Optimizer tab (offline.js) */
+.tab-btn.jb-offline-optimizer { display: inline-flex; align-items: center; gap: 6px; }
+.tab-btn.jb-offline-optimizer::after { content: "↗"; font-size: .85em; opacity: .7; }

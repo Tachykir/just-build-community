@@ -1,0 +1,22 @@
+  <%# =========================== MODAL: DAILY LOGIN REWARD =========================== %>
+  <%# public/js/34-daily-reward.js fills and opens it when session.dailyReward
+       is set; Claim pays it (POST /api/daily-reward/claim). %>
+  <div class="modal-overlay" id="daily-reward-overlay">
+    <div class="modal daily-reward-modal" role="dialog" aria-modal="true" aria-labelledby="daily-reward-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="daily-reward-title">Daily Login</h3>
+        <button class="modal-close" id="daily-reward-close" aria-label="Close">✕</button>
+      </div>
+      <div class="opt-section daily-reward-body">
+        <p class="daily-reward-day">
+          <span id="daily-reward-day-label">Day 1</span>
+          <span class="daily-reward-mult" id="daily-reward-mult" hidden></span>
+        </p>
+        <div class="daily-reward-coins" id="daily-reward-coins"></div>
+        <ol class="daily-reward-week" id="daily-reward-week" aria-label="This week"></ol>
+        <p class="db-hint daily-reward-note" id="daily-reward-note">Come back every day: the streak raises the rewards each week. Miss a day and it starts again from Day 1.</p>
+        <p class="daily-reward-status" id="daily-reward-status" role="status"></p>
+        <button type="button" class="login-btn daily-reward-claim" id="daily-reward-claim">Claim</button>
+      </div>
+    </div>
+  </div>
